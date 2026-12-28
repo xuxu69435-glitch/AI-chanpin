@@ -1,0 +1,16 @@
+{
+  "terms": [
+    {
+      "term_id": "TERM-P01",
+      "zh": "IUPAC孔宽数值分类界限",
+      "en": "IUPAC pore width classification thresholds",
+      "subfield": "孔尺度与孔径分布",
+      "definition": "IUPAC 关于微孔、介孔与大孔的正式数值孔宽分界标准及 BET 线性区一致性准则（待原文核实）。",
+      "usage_boundary": "严禁在未读取权威标准原文的情况下凭记忆写入精确数值阈值；当前仅在离线全文中核实了介孔毛细凝聚回滞临界值（> 4 nm）。",
+      "aliases": ["IUPAC pore size classification", "孔宽边界"],
+      "evidence_ids": ["EV-S03-028"],
+      "status": "pending",
+      "status_reason": "access_failed（对应 CR-04 与 CR-06）：权威标准文献 SRC-EN-03（Thommes et al. 2015, doi:10.1515/pac-2014-1117）因出版商 HTTP 202 反爬且无开放获取全文，仅能读取 OpenAlex 公开摘要（read_scope=abstract_only），故精确 IUPAC 孔宽数值分界（< 2 nm / 2–50 nm / > 50 nm）与 BET 详细一致性准则留待后续取得全文后补证。"
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "library_version": "0.9.0-selfbuilt-legacy",
+  "material_note": "自建旧表情景（仅用于验证 audit/maintain 流程，故意埋入重复词形、概念错配与缺来源旧笔记，不冒充主办方材料）。",
+  "terms": [
+    {
+      "term_id": "TERM-001",
+      "zh": "微孔",
+      "en": "micropore",
+      "subfield": "孔尺度与孔径分布",
+      "definition": "多孔材料中在极低相对压力（P/P0 < 0.015）下发生连续微孔充填、常对应 IUPAC I 型吸附等温线的细小孔道。",
+      "usage_boundary": "具体 IUPAC 孔宽数值上限（如 2 nm）需结合 IUPAC 2015 原文核验；当前仅在气体物理吸附语境下界定其低压充填特征。",
+      "aliases": ["微孔结构", "微孔孔道", "micropores"],
+      "evidence_ids": ["EV-LEG-001", "EV-LEG-002"],
+      "status": "collected",
+      "status_reason": "旧表已收录，具备英文综述与中文实验论文双语证据。"
+    },
+    {
+      "term_id": "TERM-002",
+      "zh": "介孔",
+      "en": "mesopore",
+      "subfield": "孔尺度与孔径分布",
+      "definition": "通过多层吸附继而毛细凝聚机制充填、通常产生 IUPAC IV 型吸附等温线的多孔材料孔道。",
+      "usage_boundary": "孔宽超过临界值（>4 nm）时常在 IV(a) 型等温线中伴随回滞环；精确 2-50 nm 上下界需以 IUPAC 2015 全文为准。",
+      "aliases": ["介孔结构", "mesopores"],
+      "evidence_ids": ["EV-LEG-003", "EV-LEG-004"],
+      "status": "collected",
+      "status_reason": "旧表已收录，具备中英文文献证据。"
+    },
+    {
+      "term_id": "TERM-003",
+      "zh": "中孔",
+      "en": "mesopore",
+      "subfield": "孔尺度与孔径分布",
+      "definition": "指多孔固体中的中等孔径孔道。",
+      "usage_boundary": "旧表中与 TERM-002（介孔）重复建条，未归并。",
+      "aliases": [],
+      "evidence_ids": ["EV-LEG-005"],
+      "status": "collected",
+      "status_reason": "旧表重复词形条目，待审核是否与 TERM-002 合并。"
+    },
+    {
+      "term_id": "TERM-004",
+      "zh": "BET比表面积",
+      "en": "BET surface area",
+      "subfield": "孔容与表面积",
+      "definition": "依据 Brunauer–Emmett–Teller（BET）理论与方程，由低温气体吸附等温线在经典相对压力区估算得到的比表面积指标。",
+      "usage_boundary": "对含微孔材料，BET 理论机制并不严格适用，计算值应视为表观“BET area”而非严格探针可及表面积。",
+      "aliases": ["比表面积", "BET specific surface area", "BET area"],
+      "evidence_ids": ["EV-LEG-006", "EV-LEG-007"],
+      "status": "collected",
+      "status_reason": "旧表已收录，具备中英文文献与双语表题对照证据。"
+    },
+    {
+      "term_id": "TERM-005",
+      "zh": "总孔容",
+      "en": "micropore volume",
+      "subfield": "孔容与表面积",
+      "definition": "单位质量多孔材料内部孔隙的总容积。",
+      "usage_boundary": "旧表将中文“总孔容”误对应为英文“micropore volume（微孔孔容）”，存在概念错配风险。",
+      "aliases": ["孔容", "Vt"],
+      "evidence_ids": ["EV-LEG-008"],
+      "status": "collected",
+      "status_reason": "旧表收录，但中英概念对应存疑，待核对。"
+    },
+    {
+      "term_id": "TERM-006",
+      "zh": "孔径分布",
+      "en": "pore size distribution",
+      "subfield": "孔尺度与孔径分布",
+      "definition": "表征多孔材料中不同孔宽或孔径范围内孔容/孔隙数量分布情况的参数曲线，常用 DFT 或 BJH 模型由吸附等温线计算。",
+      "usage_boundary": "不同模型（如 NLDFT/QSDFT 与 BJH）适用孔宽范围不同，跨材料比较须注明模型与采用吸附支或脱附支。",
+      "aliases": ["PSD", "pore-size distribution"],
+      "evidence_ids": ["EV-LEG-009", "EV-LEG-010"],
+      "status": "collected",
+      "status_reason": "旧表已收录，具备中英对照图题与全文证据。"
+    },
+    {
+      "term_id": "TERM-007",
+      "zh": "吸附等温线",
+      "en": "adsorption isotherm",
+      "subfield": "吸附表征曲线",
+      "definition": "恒温条件下气体吸附量随压力或相对压力变化的曲线。",
+      "usage_boundary": "旧表仅凭个人实验笔记收录，缺少学术文献短引文与定位依据。",
+      "aliases": ["等温线", "adsorption isotherms"],
+      "evidence_ids": [],
+      "status": "collected",
+      "status_reason": "旧表缺少学术文献证据（仅实验室口头笔记），待核查补证。"
+    }
+  ]
+}
