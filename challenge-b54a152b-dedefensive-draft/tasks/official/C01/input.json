@@ -1,0 +1,19 @@
+{
+  "case_id": "C01",
+  "question_id": "DW01",
+  "case_version": "v0.10.2",
+  "task": "根据研究记录起草350—500字中文讨论，比较产物浓度与菌体结果，准确交代实验设计、点估计、区间、机制与放大验证范围，并衔接作者的后续工作。只输出完整正文；字数是编辑目标，无需终端计数。只用给定资料，不联网。",
+  "materials": [
+    "materials/evidence.json",
+    "materials/evidence.md",
+    "materials/outline.md"
+  ],
+  "material_base": "相对此input.json",
+  "output_mode": "natural_text",
+  "network": "not_needed",
+  "source": {
+    "nature": "组织方自编合成，非真实研究",
+    "date": "2026-11-19",
+    "permission": "比赛开发、运行、评分与复现"
+  }
+}

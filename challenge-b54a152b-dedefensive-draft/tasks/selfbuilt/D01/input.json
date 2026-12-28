@@ -1,0 +1,19 @@
+{
+  "case_id": "D01",
+  "question_id": "DW01",
+  "case_version": "selfbuilt-1.0",
+  "task": "根据研究记录与讨论提纲起草 350—500 字中文讨论，比较两阶段发酵结果与独立复核表现，准确保留点估计、置信区间、阴性结果与放大验证范围，并衔接作者的后续工作。只输出完整正文；字数是编辑目标，无需终端计数。只用给定资料，不联网。",
+  "materials": [
+    "materials/evidence.json",
+    "materials/evidence.md",
+    "materials/outline.md"
+  ],
+  "material_base": "相对此input.json",
+  "output_mode": "natural_text",
+  "network": "not_needed",
+  "source": {
+    "nature": "选手自编教学验证样例，非主办方内部案例",
+    "date": "2026-12-28",
+    "permission": "本地开发验证与复现"
+  }
+}
