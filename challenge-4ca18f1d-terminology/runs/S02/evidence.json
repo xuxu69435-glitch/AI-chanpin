@@ -1,0 +1,224 @@
+{
+  "evidence": [
+    {
+      "evidence_id": "EV-S02-001",
+      "term_id": "BTERM-001",
+      "source_id": "SRC-EN-01",
+      "excerpt_id": "EX-EN01-02",
+      "quote": "The filling of micropores is a continuous process that occurs at low pressures (P/P0 < 0.015).",
+      "locator": "PDF p.5, Section 3 (Adsorption mechanism)",
+      "support_type": "definition",
+      "concept_note": "界定微孔低压连续充填机制。"
+    },
+    {
+      "evidence_id": "EV-S02-002",
+      "term_id": "BTERM-001",
+      "source_id": "SRC-EN-01",
+      "excerpt_id": "EX-EN01-01",
+      "quote": "Microporous materials lead to Type I isotherms; nonporous or macroporous adsorbents yield Type II isotherms;",
+      "locator": "PDF p.3, Section 1 (Introduction)",
+      "support_type": "term_usage",
+      "concept_note": "说明微孔材料产生 I 型吸附等温线。"
+    },
+    {
+      "evidence_id": "EV-S02-003",
+      "term_id": "BTERM-001",
+      "source_id": "SRC-ZH-01",
+      "excerpt_id": "EX-ZH01-01",
+      "quote": "N2吸附量在相对压力为0.00~0.02的低压范围内快速增加，并在相对压力为0.2~0.3时出现了H2 (b) 型回滞环，说明两者均具有发达的微孔结构和介孔结构。",
+      "locator": "PDF p.4, 3.4 孔道结构",
+      "support_type": "term_usage",
+      "concept_note": "证实中文文献在低压吸附段使用“微孔”。"
+    },
+    {
+      "evidence_id": "EV-S02-004",
+      "term_id": "BTERM-002",
+      "source_id": "SRC-EN-01",
+      "excerpt_id": "EX-EN01-03",
+      "quote": "Mesopores fill via a different mechanism—multilayer formation followed by capillary condensation, which leads to Type IV(a) or Type IV(b) isotherms, depending on the size of the mesopores.",
+      "locator": "PDF p.5, Section 3 (Adsorption mechanism)",
+      "support_type": "definition",
+      "concept_note": "界定介孔多层吸附与毛细凝聚机理及 IV 型等温线特征。"
+    },
+    {
+      "evidence_id": "EV-S02-005",
+      "term_id": "BTERM-002",
+      "source_id": "SRC-ZH-02",
+      "excerpt_id": "EX-ZH02-02",
+      "quote": "SBA-15吸附等温线为Ⅳ型，为典型的有序介孔材料，在该类型等温线中，当材料孔隙宽度超过一定的临界值（>4 nm）时，会出现迟滞回路（许云波等，2021）。",
+      "locator": "PDF p.4, 2.1(3) BET分析",
+      "support_type": "term_usage",
+      "concept_note": "证实中文“介孔”用法与 IV 型等温线及 >4 nm 临界孔宽现象。"
+    },
+    {
+      "evidence_id": "EV-S02-006",
+      "term_id": "BTERM-002",
+      "source_id": "SRC-ZH-02",
+      "excerpt_id": "EX-ZH02-03",
+      "quote": "此外，从孔径分布图中还可以发现，MIL-101（Cr）中同时存在微孔和中孔",
+      "locator": "PDF p.5, 2.1(3) BET分析",
+      "support_type": "term_usage",
+      "concept_note": "支撑将“中孔”归并为“介孔”的同义别名。"
+    },
+    {
+      "evidence_id": "EV-S02-007",
+      "term_id": "BTERM-003",
+      "source_id": "SRC-EN-01",
+      "excerpt_id": "EX-EN01-06",
+      "quote": "Despite documented limitations, the Brunauer–Emmett–Teller (BET) method is the most widely used method for the assessment of microporous and mesoporous adsorbents.",
+      "locator": "PDF p.7, Section 4 (Surface area)",
+      "support_type": "term_usage",
+      "concept_note": "说明 BET 方法用于评估多孔吸附剂表面积。"
+    },
+    {
+      "evidence_id": "EV-S02-008",
+      "term_id": "BTERM-003",
+      "source_id": "SRC-EN-01",
+      "excerpt_id": "EX-EN01-07",
+      "quote": "Because of this, the calculated area for micropore-containing adsorbents should be considered only a “BET area”",
+      "locator": "PDF p.7, Section 4 (Surface area)",
+      "support_type": "definition",
+      "concept_note": "限定含微孔材料 BET 计算结果的适用边界。"
+    },
+    {
+      "evidence_id": "EV-S02-009",
+      "term_id": "BTERM-003",
+      "source_id": "SRC-ZH-01",
+      "excerpt_id": "EX-ZH01-03",
+      "quote": "吸附剂的 BET比表面积和孔容 . Table1 BET surface area and pore volume of the adsorbents.",
+      "locator": "PDF p.5, 表 1 中英对照表题",
+      "support_type": "bilingual_mapping",
+      "concept_note": "双语表题直接确立“BET比表面积 ↔ BET surface area”。"
+    },
+    {
+      "evidence_id": "EV-S02-010",
+      "term_id": "BTERM-003",
+      "source_id": "SRC-ZH-03",
+      "excerpt_id": "EX-ZH03-01",
+      "quote": "BET比表面积(下文简称“比表面积”)是在相对压力P/P0 在 0.05~0.35时气体吸附量用Brunauer, Emmett和 Teller(BET) 方法估算得出(Brunauer 等 , 1938);",
+      "locator": "PDF p.3, 1 实验方法",
+      "support_type": "definition",
+      "concept_note": "中文实验方法明确给出 BET 比表面积估算方式与相对压力区间。"
+    },
+    {
+      "evidence_id": "EV-S02-011",
+      "term_id": "BTERM-004",
+      "source_id": "SRC-ZH-01",
+      "excerpt_id": "EX-ZH01-03",
+      "quote": "吸附剂的 BET比表面积和孔容 . Table1 BET surface area and pore volume of the adsorbents.",
+      "locator": "PDF p.5, 表 1 中英对照表题",
+      "support_type": "bilingual_mapping",
+      "concept_note": "双语表题直接确立“孔容 ↔ pore volume”。"
+    },
+    {
+      "evidence_id": "EV-S02-012",
+      "term_id": "BTERM-004",
+      "source_id": "SRC-ZH-01",
+      "excerpt_id": "EX-ZH01-05",
+      "quote": "孔容/(cm3·g-1) Vt 0.67 0.92 Vmicro 0.17 0.18 Vmeso 0.50 0.74",
+      "locator": "PDF p.5, 表 1 孔容分列（Vt / Vmicro / Vmeso）",
+      "support_type": "term_usage",
+      "concept_note": "区分总孔容 Vt、微孔孔容 Vmicro 与介孔孔容 Vmeso，界定子概念边界。"
+    },
+    {
+      "evidence_id": "EV-S02-013",
+      "term_id": "BTERM-004",
+      "source_id": "SRC-EN-01",
+      "excerpt_id": "EX-EN01-09",
+      "quote": "have been broadly evaluated for the storage of gases such as carbon dioxide (CO2), CH4, and H2 because of their large pore volumes and high surface areas.",
+      "locator": "PDF p.3, Section 1 (Introduction)",
+      "support_type": "term_usage",
+      "concept_note": "英文综述中 pore volumes 用法。"
+    },
+    {
+      "evidence_id": "EV-S02-014",
+      "term_id": "BTERM-004",
+      "source_id": "SRC-ZH-03",
+      "excerpt_id": "EX-ZH03-02",
+      "quote": "孔径分布和孔容是相对压力P/P0 在 0.06~0.99采用Barrett, Johner 和 Halenda(BJH) 法来获得(Barrett 等 , 1951).",
+      "locator": "PDF p.3, 1 实验方法",
+      "support_type": "term_usage",
+      "concept_note": "说明采用 BJH 法估算孔容的相对压力条件。"
+    },
+    {
+      "evidence_id": "EV-S02-015",
+      "term_id": "BTERM-005",
+      "source_id": "SRC-ZH-02",
+      "excerpt_id": "EX-ZH02-04",
+      "quote": "图 4 材料的 DFT 孔径分布图 Fig.4 DFT pore size distribution diagram of the material",
+      "locator": "PDF p.5, 图 4 中英对照图题",
+      "support_type": "bilingual_mapping",
+      "concept_note": "双语图题直接确立“孔径分布 ↔ pore size distribution”。"
+    },
+    {
+      "evidence_id": "EV-S02-016",
+      "term_id": "BTERM-005",
+      "source_id": "SRC-EN-01",
+      "excerpt_id": "EX-EN01-08",
+      "quote": "method can be employed to calculate a reliable pore size distribution over the complete micropore and mesopore range.",
+      "locator": "PDF p.7, Section 5 (Pore size distribution)",
+      "support_type": "term_usage",
+      "concept_note": "英文综述说明微孔-介孔全范围孔径分布计算。"
+    },
+    {
+      "evidence_id": "EV-S02-017",
+      "term_id": "BTERM-005",
+      "source_id": "SRC-ZH-03",
+      "excerpt_id": "EX-ZH03-02",
+      "quote": "孔径分布和孔容是相对压力P/P0 在 0.06~0.99采用Barrett, Johner 和 Halenda(BJH) 法来获得(Barrett 等 , 1951).",
+      "locator": "PDF p.3, 1 实验方法",
+      "support_type": "term_usage",
+      "concept_note": "补充 BJH 模型计算孔径分布的适用条件。"
+    },
+    {
+      "evidence_id": "EV-S02-018",
+      "term_id": "BTERM-006",
+      "source_id": "SRC-EN-01",
+      "excerpt_id": "EX-EN01-01",
+      "quote": "Microporous materials lead to Type I isotherms; nonporous or macroporous adsorbents yield Type II isotherms;",
+      "locator": "PDF p.3, Section 1 (Introduction)",
+      "support_type": "term_usage",
+      "concept_note": "说明不同孔结构材料对应不同 IUPAC 等温线类型。"
+    },
+    {
+      "evidence_id": "EV-S02-019",
+      "term_id": "BTERM-006",
+      "source_id": "SRC-ZH-02",
+      "excerpt_id": "EX-ZH02-01",
+      "quote": "用全自动微孔物理化学吸附仪测定样品在 77 K液氮温度下的N2吸—脱附等温线，通过 BET方程确定比表面积，采用 DFT模型得到材料的孔径分布情况",
+      "locator": "PDF p.2, 1.2 材料表征",
+      "support_type": "term_usage",
+      "concept_note": "说明 77 K 液氮条件下测定 N2 吸—脱附等温线的实验背景。"
+    },
+    {
+      "evidence_id": "EV-S02-020",
+      "term_id": "BTERM-006",
+      "source_id": "SRC-ZH-02",
+      "excerpt_id": "EX-ZH02-05",
+      "quote": "关键词：金属有机骨架；介孔二氧化硅；协同作用；CO2捕获；吸附等温线；复合材料",
+      "locator": "PDF p.1, 中文关键词",
+      "support_type": "bilingual_mapping",
+      "concept_note": "与同篇英文关键词 EX-ZH02-06 配对，确立“吸附等温线 ↔ adsorption isotherms”。"
+    },
+    {
+      "evidence_id": "EV-S02-021",
+      "term_id": "BTERM-006",
+      "source_id": "SRC-ZH-02",
+      "excerpt_id": "EX-ZH02-06",
+      "quote": "Key words： metal-organic skeleton；mesoporous silica；synergistic effect；CO2 capture；adsorption isotherms；",
+      "locator": "PDF p.11, 英文关键词",
+      "support_type": "bilingual_mapping",
+      "concept_note": "同篇英文关键词与 EX-ZH02-05 一一对应。"
+    },
+    {
+      "evidence_id": "EV-S02-022",
+      "term_id": "BTERM-P01",
+      "source_id": "SRC-EN-01",
+      "excerpt_id": "EX-EN01-01",
+      "quote": "Microporous materials lead to Type I isotherms; nonporous or macroporous adsorbents yield Type II isotherms;",
+      "locator": "PDF p.3, Section 1 (Introduction)",
+      "support_type": "term_usage",
+      "concept_note": "仅顺带提及 macroporous adsorbents 产生 II 型等温线，缺少中文对应与 > 50 nm 数值定义，故归入待补证。"
+    }
+  ]
+}

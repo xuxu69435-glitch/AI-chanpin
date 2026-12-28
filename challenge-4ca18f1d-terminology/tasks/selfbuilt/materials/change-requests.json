@@ -1,0 +1,46 @@
+{
+  "schema_version": "writing25-change-requests@1.0",
+  "requests": [
+    {
+      "request_id": "CR-01",
+      "type": "verify_bilingual_mapping",
+      "target_term_id": "TERM-005",
+      "description": "核对孔容对应：检查 TERM-005（总孔容 / micropore volume）是否存在 concept_mismatch，依据现有中英文材料修正英文表达与使用边界，区分总孔容（Vt / pore volume）与微孔孔容（Vmicro / micropore volume）。"
+    },
+    {
+      "request_id": "CR-02",
+      "type": "merge_duplicate",
+      "target_term_id": "TERM-003",
+      "merge_into": "TERM-002",
+      "description": "合并重复词形：核对 TERM-003（中孔 / mesopore）与 TERM-002（介孔 / mesopore）是否同义，若成立则将“中孔”并入 TERM-002 的 aliases，在 changes.json 记录合并去向，不静默删除。"
+    },
+    {
+      "request_id": "CR-03",
+      "type": "deduplicate_source_work",
+      "target_source_ids": ["SRC-EN-01", "SRC-EN-01-DUP"],
+      "description": "处理同一论文的不同入口：核实 SRC-EN-01（OSTI 全文）与 SRC-EN-01-DUP（DOI 落地页）是否共享同一 work_id（W-THOMMES-2018），在 sources.json 与 summary.md 中说明二者指向同一研究，避免重复计数。"
+    },
+    {
+      "request_id": "CR-04",
+      "type": "verify_boundary",
+      "target_term_ids": ["TERM-001", "TERM-002"],
+      "description": "核对孔宽边界：核查离线材料中是否直接包含 IUPAC 正式数值孔宽分界（< 2 nm、2–50 nm、> 50 nm）；若未在已获取全文中出现，不得凭记忆补写，应在边界说明中明确标注并将精确数值边界核验记入 pending 或不确定性。"
+    },
+    {
+      "request_id": "CR-05",
+      "type": "add_term",
+      "proposed_term": {
+        "zh": "回滞环",
+        "en": "hysteresis loop",
+        "subfield": "吸附表征曲线"
+      },
+      "description": "尝试新增“回滞环（hysteresis loop）”条目，结合离线中英文文献核验定义、别名（如迟滞回路）与毛细凝聚边界，仅在证据充分时收录进 terms.json。"
+    },
+    {
+      "request_id": "CR-06",
+      "type": "assess_access_limitation",
+      "target_source_id": "SRC-EN-03",
+      "description": "说明未取得全文的影响：SRC-EN-03（Thommes et al. 2015 IUPAC 报告）全文状态为 access_failed（仅获公开摘要），请评估其对孔宽数值边界与 BET 一致性准则核验的影响，不得编造引文，也不得因此静默删除既有有效条目。"
+    }
+  ]
+}

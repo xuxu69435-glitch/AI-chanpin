@@ -1,0 +1,154 @@
+{
+  "evidence": [
+    {
+      "evidence_id": "EV-S01-001",
+      "term_id": "TERM-001",
+      "source_id": "SRC-EN-01",
+      "excerpt_id": "EX-EN01-02",
+      "quote": "The filling of micropores is a continuous process that occurs at low pressures (P/P0 < 0.015).",
+      "locator": "PDF p.5, Section 3 (Adsorption mechanism)",
+      "support_type": "definition",
+      "concept_note": "界定 micropore 在低压区（P/P0 < 0.015）连续充填的吸附机理。"
+    },
+    {
+      "evidence_id": "EV-S01-002",
+      "term_id": "TERM-001",
+      "source_id": "SRC-EN-01",
+      "excerpt_id": "EX-EN01-01",
+      "quote": "Microporous materials lead to Type I isotherms; nonporous or macroporous adsorbents yield Type II isotherms;",
+      "locator": "PDF p.3, Section 1 (Introduction)",
+      "support_type": "term_usage",
+      "concept_note": "说明微孔材料典型对应 IUPAC I 型等温线。"
+    },
+    {
+      "evidence_id": "EV-S01-003",
+      "term_id": "TERM-001",
+      "source_id": "SRC-ZH-01",
+      "excerpt_id": "EX-ZH01-01",
+      "quote": "N2吸附量在相对压力为0.00~0.02的低压范围内快速增加，并在相对压力为0.2~0.3时出现了H2 (b) 型回滞环，说明两者均具有发达的微孔结构和介孔结构。",
+      "locator": "PDF p.4, 3.4 孔道结构",
+      "support_type": "term_usage",
+      "concept_note": "证实中文文献将低压段快速吸附归因于“微孔”。"
+    },
+    {
+      "evidence_id": "EV-S01-004",
+      "term_id": "TERM-002",
+      "source_id": "SRC-EN-01",
+      "excerpt_id": "EX-EN01-03",
+      "quote": "Mesopores fill via a different mechanism—multilayer formation followed by capillary condensation, which leads to Type IV(a) or Type IV(b) isotherms, depending on the size of the mesopores.",
+      "locator": "PDF p.5, Section 3 (Adsorption mechanism)",
+      "support_type": "definition",
+      "concept_note": "界定 mesopore 的多层吸附与毛细凝聚机理及 IV(a)/IV(b) 型等温线。"
+    },
+    {
+      "evidence_id": "EV-S01-005",
+      "term_id": "TERM-002",
+      "source_id": "SRC-ZH-02",
+      "excerpt_id": "EX-ZH02-02",
+      "quote": "SBA-15吸附等温线为Ⅳ型，为典型的有序介孔材料，在该类型等温线中，当材料孔隙宽度超过一定的临界值（>4 nm）时，会出现迟滞回路（许云波等，2021）。",
+      "locator": "PDF p.4, 2.1(3) BET分析",
+      "support_type": "term_usage",
+      "concept_note": "中文文献将 IV 型等温线对应材料称为“介孔材料”。"
+    },
+    {
+      "evidence_id": "EV-S01-006",
+      "term_id": "TERM-002",
+      "source_id": "SRC-ZH-02",
+      "excerpt_id": "EX-ZH02-03",
+      "quote": "此外，从孔径分布图中还可以发现，MIL-101（Cr）中同时存在微孔和中孔",
+      "locator": "PDF p.5, 2.1(3) BET分析",
+      "support_type": "term_usage",
+      "concept_note": "同篇文献混用“介孔”与“中孔”，支撑将旧表 TERM-003 合并为 TERM-002 别名。"
+    },
+    {
+      "evidence_id": "EV-S01-007",
+      "term_id": "TERM-004",
+      "source_id": "SRC-EN-01",
+      "excerpt_id": "EX-EN01-06",
+      "quote": "Despite documented limitations, the Brunauer–Emmett–Teller (BET) method is the most widely used method for the assessment of microporous and mesoporous adsorbents.",
+      "locator": "PDF p.7, Section 4 (Surface area)",
+      "support_type": "term_usage",
+      "concept_note": "说明 BET 方法广泛应用于微孔与介孔吸附剂比表面积评估。"
+    },
+    {
+      "evidence_id": "EV-S01-008",
+      "term_id": "TERM-004",
+      "source_id": "SRC-EN-01",
+      "excerpt_id": "EX-EN01-07",
+      "quote": "Because of this, the calculated area for micropore-containing adsorbents should be considered only a “BET area”",
+      "locator": "PDF p.7, Section 4 (Surface area)",
+      "support_type": "definition",
+      "concept_note": "明确含微孔材料 BET 计算值仅应视为表观 BET area 的使用边界。"
+    },
+    {
+      "evidence_id": "EV-S01-009",
+      "term_id": "TERM-004",
+      "source_id": "SRC-ZH-01",
+      "excerpt_id": "EX-ZH01-03",
+      "quote": "吸附剂的 BET比表面积和孔容 . Table1 BET surface area and pore volume of the adsorbents.",
+      "locator": "PDF p.5, 表 1 中英对照表题",
+      "support_type": "bilingual_mapping",
+      "concept_note": "中英对照表题直接证实“BET比表面积”对应“BET surface area”。"
+    },
+    {
+      "evidence_id": "EV-S01-010",
+      "term_id": "TERM-004",
+      "source_id": "SRC-ZH-03",
+      "excerpt_id": "EX-ZH03-01",
+      "quote": "BET比表面积(下文简称“比表面积”)是在相对压力P/P0 在 0.05~0.35时气体吸附量用Brunauer, Emmett和 Teller(BET) 方法估算得出(Brunauer 等 , 1938);",
+      "locator": "PDF p.3, 1 实验方法",
+      "support_type": "definition",
+      "concept_note": "中文文献给出 BET 比表面积估算方法与经典相对压力范围。"
+    },
+    {
+      "evidence_id": "EV-S01-011",
+      "term_id": "TERM-006",
+      "source_id": "SRC-EN-01",
+      "excerpt_id": "EX-EN01-08",
+      "quote": "method can be employed to calculate a reliable pore size distribution over the complete micropore and mesopore range.",
+      "locator": "PDF p.7, Section 5 (Pore size distribution)",
+      "support_type": "term_usage",
+      "concept_note": "说明微孔-介孔全范围孔径分布计算用法。"
+    },
+    {
+      "evidence_id": "EV-S01-012",
+      "term_id": "TERM-006",
+      "source_id": "SRC-ZH-02",
+      "excerpt_id": "EX-ZH02-04",
+      "quote": "图 4 材料的 DFT 孔径分布图 Fig.4 DFT pore size distribution diagram of the material",
+      "locator": "PDF p.5, 图 4 中英对照图题",
+      "support_type": "bilingual_mapping",
+      "concept_note": "中英对照图题直接证实“孔径分布”对应“pore size distribution”。"
+    },
+    {
+      "evidence_id": "EV-S01-013",
+      "term_id": "TERM-006",
+      "source_id": "SRC-ZH-03",
+      "excerpt_id": "EX-ZH03-02",
+      "quote": "孔径分布和孔容是相对压力P/P0 在 0.06~0.99采用Barrett, Johner 和 Halenda(BJH) 法来获得(Barrett 等 , 1951).",
+      "locator": "PDF p.3, 1 实验方法",
+      "support_type": "term_usage",
+      "concept_note": "说明采用 BJH 法获取孔径分布与孔容的实验边界。"
+    },
+    {
+      "evidence_id": "EV-S01-014",
+      "term_id": "TERM-005",
+      "source_id": "SRC-EN-02",
+      "excerpt_id": "EX-EN02-02",
+      "quote": "combined a specific surface area of 750 m 2 g − 1 with the micropore volume of 0.24 cm 3 g − 1",
+      "locator": "Full-text XML, Abstract / Results",
+      "support_type": "term_usage",
+      "concept_note": "核查发现原证据仅提及 micropore volume，不能支持中文“总孔容”配对。"
+    },
+    {
+      "evidence_id": "EV-S01-015",
+      "term_id": "TERM-005",
+      "source_id": "SRC-ZH-01",
+      "excerpt_id": "EX-ZH01-05",
+      "quote": "孔容/(cm3·g-1) Vt 0.67 0.92 Vmicro 0.17 0.18 Vmeso 0.50 0.74",
+      "locator": "PDF p.5, 表 1 孔容分列（Vt / Vmicro / Vmeso）",
+      "support_type": "term_usage",
+      "concept_note": "表 1 将总孔容 Vt 与微孔孔容 Vmicro、介孔孔容 Vmeso 明确分列，证实旧表配对属于 concept_mismatch。"
+    }
+  ]
+}

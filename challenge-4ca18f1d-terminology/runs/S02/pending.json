@@ -1,0 +1,16 @@
+{
+  "terms": [
+    {
+      "term_id": "BTERM-P01",
+      "zh": "大孔",
+      "en": "macropore",
+      "subfield": "孔尺度与孔径分布",
+      "definition": "与无孔吸附剂类似、常产生 IUPAC II 型吸附等温线的较大孔径孔道（精确数值下界待补证）。",
+      "usage_boundary": "当前离线材料未包含中文“大孔”摘录及 IUPAC 正式 > 50 nm 数值分界原文。",
+      "aliases": ["macroporous adsorbents"],
+      "evidence_ids": ["EV-S02-022"],
+      "status": "pending",
+      "status_reason": "missing & access_failed：SRC-EN-01（EX-EN01-01）仅顺带提及 macroporous adsorbents 对应 II 型等温线，缺少中文“大孔”双语对应摘录；且权威标准源 SRC-EN-03（Thommes et al. 2015）全文 access_failed，暂无法在离线材料内核实 > 50 nm 孔宽分界。"
+    }
+  ]
+}

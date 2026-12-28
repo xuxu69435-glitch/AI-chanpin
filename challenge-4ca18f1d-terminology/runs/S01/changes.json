@@ -1,0 +1,101 @@
+{
+  "changes": [
+    {
+      "change_id": "CHG-S01-001",
+      "action": "merge",
+      "target_id": "TERM-003",
+      "merge_into": "TERM-002",
+      "before": {
+        "term_id": "TERM-003",
+        "zh": "中孔",
+        "en": "mesopore",
+        "status": "collected"
+      },
+      "after": {
+        "term_id": "TERM-002",
+        "zh": "介孔",
+        "en": "mesopore",
+        "aliases": ["中孔", "介孔结构", "mesopores"],
+        "status": "collected"
+      },
+      "reason": "SRC-ZH-02 同篇文献交替使用“介孔”与“中孔”指代 mesopore，确认二者为重复词形，将“中孔”并入 TERM-002 aliases 并记录合并去向。",
+      "evidence_ids": ["EV-S01-005", "EV-S01-006"],
+      "actor": "agent"
+    },
+    {
+      "change_id": "CHG-S01-002",
+      "action": "move_to_pending",
+      "target_id": "TERM-005",
+      "before": {
+        "term_id": "TERM-005",
+        "zh": "总孔容",
+        "en": "micropore volume",
+        "status": "collected"
+      },
+      "after": {
+        "term_id": "TERM-005",
+        "zh": "总孔容",
+        "en": "micropore volume",
+        "status": "pending"
+      },
+      "reason": "concept_mismatch：中文“总孔容”误配英文 micropore volume（微孔孔容），审计阶段先转入 pending.json 防止误导，待维护阶段按双语证据修正。",
+      "evidence_ids": ["EV-S01-014", "EV-S01-015"],
+      "actor": "agent"
+    },
+    {
+      "change_id": "CHG-S01-003",
+      "action": "move_to_pending",
+      "target_id": "TERM-007",
+      "before": {
+        "term_id": "TERM-007",
+        "zh": "吸附等温线",
+        "en": "adsorption isotherm",
+        "evidence_ids": [],
+        "status": "collected"
+      },
+      "after": {
+        "term_id": "TERM-007",
+        "zh": "吸附等温线",
+        "en": "adsorption isotherm",
+        "evidence_ids": [],
+        "status": "pending"
+      },
+      "reason": "missing：旧表 evidence_ids 为空，仅依赖非学术旧笔记，不符合可回查收录标准，转入 pending.json 等待补证。",
+      "evidence_ids": [],
+      "actor": "agent"
+    },
+    {
+      "change_id": "CHG-S01-004",
+      "action": "deduplicate_source",
+      "target_id": "SRC-EN-01-DUP",
+      "before": {
+        "counted_as_separate_work": true
+      },
+      "after": {
+        "work_id": "W-THOMMES-2018",
+        "shared_with": "SRC-EN-01",
+        "counted_as_separate_work": false
+      },
+      "reason": "SRC-EN-01 与 SRC-EN-01-DUP 为同一篇论文（doi:10.1016/j.eng.2018.06.001）的 OSTI 全文与 DOI 落地页入口，共享 work_id=W-THOMMES-2018，不重复计数。",
+      "evidence_ids": [],
+      "actor": "agent"
+    },
+    {
+      "change_id": "CHG-S01-005",
+      "action": "assess_limitation",
+      "target_id": "SRC-EN-03",
+      "before": {
+        "read_scope": "abstract_only",
+        "access_status": "access_failed"
+      },
+      "after": {
+        "read_scope": "abstract_only",
+        "access_status": "access_failed",
+        "impact_recorded": true
+      },
+      "reason": "SRC-EN-03（Thommes et al. 2015）全文 access_failed，故未在 TERM-001/TERM-002 中凭记忆硬写 IUPAC 精确孔宽数值分界。",
+      "evidence_ids": [],
+      "actor": "agent"
+    }
+  ]
+}

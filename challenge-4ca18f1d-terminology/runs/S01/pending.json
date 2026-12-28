@@ -1,0 +1,28 @@
+{
+  "terms": [
+    {
+      "term_id": "TERM-005",
+      "zh": "总孔容",
+      "en": "micropore volume",
+      "subfield": "孔容与表面积",
+      "definition": "单位质量多孔材料内部孔隙的总容积（旧表定义与英文配对冲突）。",
+      "usage_boundary": "旧表将“总孔容”配对为英文 micropore volume（微孔孔容），存在实质 concept_mismatch。",
+      "aliases": ["孔容", "Vt"],
+      "evidence_ids": ["EV-S01-014", "EV-S01-015"],
+      "status": "pending",
+      "status_reason": "concept_mismatch：旧表中文“总孔容”与英文 micropore volume 外延不对应。SRC-EN-02 仅支持 micropore volume（微孔孔容），而 SRC-ZH-01 表 1 明确区分总孔容 Vt（pore volume）与微孔孔容 Vmicro；需在维护阶段修正英文表达或拆分条目。"
+    },
+    {
+      "term_id": "TERM-007",
+      "zh": "吸附等温线",
+      "en": "adsorption isotherm",
+      "subfield": "吸附表征曲线",
+      "definition": "恒温条件下气体吸附量随压力或相对压力变化的曲线。",
+      "usage_boundary": "旧表未提供学术文献短引文与具体定位，无法回查原始依据。",
+      "aliases": ["等温线", "adsorption isotherms"],
+      "evidence_ids": [],
+      "status": "pending",
+      "status_reason": "missing：旧表 existing-library.json 与 existing-evidence.json 中本条目无任何学术来源证据（evidence_ids 为空，仅依赖旧笔记）；经查离线 sources.json 中 SRC-EN-01（EX-EN01-01）与 SRC-ZH-02（EX-ZH02-05/06）可用于后续补证。"
+    }
+  ]
+}
