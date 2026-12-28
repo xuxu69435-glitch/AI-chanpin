@@ -1,0 +1,22 @@
+{
+  "case_id": "D01",
+  "study_design": "10 L 台式发酵罐两阶段溶氧控制对比实验（每组 n = 4 批平行）及独立 30 L 重复验证（n = 2 批）",
+  "confirmed_findings": {
+    "product_concentration_gain_pct": 22.4,
+    "product_concentration_ci95_pct": [14.1, 30.7],
+    "stage2_titer_g_per_L": "54.6 ± 2.1",
+    "stage1_titer_g_per_L": "44.6 ± 1.9",
+    "independent_30L_titer_g_per_L": "52.8 ± 2.4",
+    "negative_result": "副产物有机酸浓度在两组间差异无统计学意义（3.2 ± 0.4 vs 3.0 ± 0.5 g/L，p = 0.48）",
+    "mechanism": "阶段 II 降低搅拌剪切并维持溶氧 25%–30% 缓解了溢流代谢，提升了底物向目标产物的碳通量分配"
+  },
+  "verified_boundaries": [
+    "当前仅完成 10 L 台式实验与 30 L 小规模独立复核，尚未在 500 L 及以上中试罐验证气液传质与补料放大稳定性",
+    "样本批次数（n = 4 与 n = 2）主要提供检验 ≥15% 产率提升的统计功效，不足以检测细微副产物差异"
+  ],
+  "unverified_topics_not_in_evidence": [
+    "季节环境温度",
+    "原料批次微量元素"
+  ],
+  "planned_next_steps": "在 500 L 中试反应器中开展连续三批放大验证，系统优化搅拌传质系数与指数补料策略。"
+}

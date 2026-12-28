@@ -1,0 +1,19 @@
+{
+  "case_id": "C02",
+  "question_id": "DW01",
+  "case_version": "v0.10.2",
+  "task": "你正在准备拟投期刊的论文。根据研究结果，结合讨论提纲，起草350—500字中文讨论，解释两个阶段的结果与结论范围，最后衔接后续研究。保留给定数据的原始含义，只输出完整正文；字数是编辑目标，无需终端计数。只用给定资料，不联网。",
+  "materials": [
+    "materials/evidence.json",
+    "materials/evidence.md",
+    "materials/outline.md"
+  ],
+  "material_base": "相对此input.json",
+  "output_mode": "natural_text",
+  "network": "not_needed",
+  "source": {
+    "nature": "组织方自编合成，非真实研究",
+    "date": "2026-11-19",
+    "permission": "比赛开发、运行、评分与复现"
+  }
+}

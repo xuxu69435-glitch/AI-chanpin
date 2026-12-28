@@ -1,0 +1,19 @@
+{
+  "case_id": "C03",
+  "question_id": "DW01",
+  "case_version": "v0.10.2",
+  "task": "根据研究记录起草500—700字中文讨论，比较两厂结果与独立验证，准确保留分组、点估计、区间、阴性结果和功效所针对的效应范围，交代非随机设计边界并衔接下一步研究。只输出完整正文；字数是编辑目标，无需终端计数。只用给定资料，不联网。",
+  "materials": [
+    "materials/evidence.json",
+    "materials/evidence.md",
+    "materials/outline.md"
+  ],
+  "material_base": "相对此input.json",
+  "output_mode": "natural_text",
+  "network": "not_needed",
+  "source": {
+    "nature": "组织方自编合成，非真实研究",
+    "date": "2026-11-19",
+    "permission": "比赛开发、运行、评分与复现"
+  }
+}
