@@ -6,7 +6,8 @@
 
 | 赛题名称 | Challenge ID | 作品目录 | 独立分支 | 提交状态 | 平台得分 |
 |---|---|---|---|---|---|
-| 科研写作｜专业领域中英术语库建设 | `challenge-4ca18f1d` | [`challenge-4ca18f1d-terminology/`](./challenge-4ca18f1d-terminology/) | `task/challenge-4ca18f1d-terminology` | 待提交 | 待评测 |
+| 科研写作｜专业领域中英术语库建设 | `challenge-4ca18f1d` | [`challenge-4ca18f1d-terminology/`](./challenge-4ca18f1d-terminology/) | `task/challenge-4ca18f1d-terminology` | 已提交（Attempt `#185864`） | 评测中 |
+| 科研写作｜去除稿件中的冗余防御性表达 | `challenge-44dab433` | [`challenge-44dab433-dedefensive-edit/`](./challenge-44dab433-dedefensive-edit/) | `task/challenge-44dab433-dedefensive-edit` | 准备提交 | 待评测 |
 
 ## 仓库规范
 
