@@ -1,0 +1,12 @@
+{
+  "case_id": "V01",
+  "question_id": "DW02",
+  "case_material_nature": "自编教学验证样例（非主办方内部案例）",
+  "task": "请润色所附论文讨论，使论证连贯、语言专业、适合期刊投稿，在保留核心发现、关键比较和必要研究边界的前提下完成修改。交付完整修订正文。",
+  "output_mode": null,
+  "network": "not_needed",
+  "materials": [
+    "materials/evidence.md",
+    "materials/original.txt"
+  ]
+}
