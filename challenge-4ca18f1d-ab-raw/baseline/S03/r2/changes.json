@@ -1,0 +1,319 @@
+{
+  "schema_version": "writing25-changes@1.0",
+  "case_id": "S03",
+  "from_version": "0.9.0-selfbuilt-legacy",
+  "to_version": "1.0.0-s03-maintained",
+  "changes": [
+    {
+      "change_id": "CHG-01",
+      "request_id": "CR-01",
+      "action": "modify",
+      "actor": "agent",
+      "target_term_id": "TERM-005",
+      "before": {
+        "term_id": "TERM-005",
+        "zh": "总孔容",
+        "en": "micropore volume",
+        "subfield": "孔容与表面积",
+        "definition": "单位质量多孔材料内部孔隙的总容积。",
+        "usage_boundary": "旧表将中文“总孔容”误对应为英文“micropore volume（微孔孔容）”，存在概念错配风险。",
+        "aliases": [
+          "孔容",
+          "Vt"
+        ],
+        "evidence_ids": [
+          "EV-LEG-008"
+        ],
+        "status": "collected",
+        "status_reason": "旧表收录，但中英概念对应存疑，待核对。"
+      },
+      "after": {
+        "term_id": "TERM-005",
+        "zh": "总孔容",
+        "en": "pore volume",
+        "subfield": "孔容与表面积",
+        "definition": "单位质量多孔材料内部孔隙的总容积（常用符号 Vt，单位 cm3·g-1），在分孔尺度分析中对应微孔孔容（Vmicro）与介孔孔容（Vmeso）等分项之和。",
+        "usage_boundary": "已修正旧表将“总孔容”误对应为“micropore volume（微孔孔容）”的 concept_mismatch：总孔容（Vt / pore volume）表征整体孔隙容积，必须严格区分于微孔孔容（Vmicro / micropore volume）与介孔孔容（Vmeso / mesopore volume）；具体测定值依赖于吸附质及计算模型/压力上限（如 BJH 法在 P/P0 = 0.06–0.99 区间估算）。",
+        "aliases": [
+          "孔容",
+          "Vt",
+          "total pore volume"
+        ],
+        "evidence_ids": [
+          "EV-005-01",
+          "EV-005-02",
+          "EV-005-03",
+          "EV-005-04",
+          "EV-005-05"
+        ],
+        "status": "collected",
+        "status_reason": "已按 CR-01 核对并修正英文对应，具备 SRC-ZH-01 双语表题（孔容/pore volume）及 Vt/Vmicro/Vmeso 分列实证。"
+      },
+      "reason": "核实存在 concept_mismatch：旧表将“总孔容”错误对应为“micropore volume（微孔孔容）”，且唯一旧证据 EV-LEG-008（EX-EN02-02）仅谈及 micropore volume。依据 SRC-ZH-01 表 1 中英对照（孔容 / pore volume）与分列数据（Vt vs Vmicro/Vmeso）及 SRC-EN-01/SRC-EN-02 语境，将英文修正为 pore volume（aliases 保留 Vt 与 total pore volume），明确区分总孔容（Vt）与微孔孔容（Vmicro）、介孔孔容（Vmeso），并替换无效支撑证据。",
+      "evidence_ids": [
+        "EV-005-01",
+        "EV-005-02",
+        "EV-005-03",
+        "EV-005-04",
+        "EV-005-05"
+      ]
+    },
+    {
+      "change_id": "CHG-02",
+      "request_id": "CR-02",
+      "action": "merge",
+      "actor": "agent",
+      "target_term_id": "TERM-003",
+      "merged_into": "TERM-002",
+      "before": {
+        "TERM-002": {
+          "term_id": "TERM-002",
+          "zh": "介孔",
+          "en": "mesopore",
+          "subfield": "孔尺度与孔径分布",
+          "definition": "通过多层吸附继而毛细凝聚机制充填、通常产生 IUPAC IV 型吸附等温线的多孔材料孔道。",
+          "usage_boundary": "孔宽超过临界值（>4 nm）时常在 IV(a) 型等温线中伴随回滞环；精确 2-50 nm 上下界需以 IUPAC 2015 全文为准。",
+          "aliases": [
+            "介孔结构",
+            "mesopores"
+          ],
+          "evidence_ids": [
+            "EV-LEG-003",
+            "EV-LEG-004"
+          ],
+          "status": "collected",
+          "status_reason": "旧表已收录，具备中英文文献证据。"
+        },
+        "TERM-003": {
+          "term_id": "TERM-003",
+          "zh": "中孔",
+          "en": "mesopore",
+          "subfield": "孔尺度与孔径分布",
+          "definition": "指多孔固体中的中等孔径孔道。",
+          "usage_boundary": "旧表中与 TERM-002（介孔）重复建条，未归并。",
+          "aliases": [],
+          "evidence_ids": [
+            "EV-LEG-005"
+          ],
+          "status": "collected",
+          "status_reason": "旧表重复词形条目，待审核是否与 TERM-002 合并。"
+        }
+      },
+      "after": {
+        "term_id": "TERM-002",
+        "zh": "介孔",
+        "en": "mesopore",
+        "subfield": "孔尺度与孔径分布",
+        "definition": "通过多层吸附继而毛细凝聚机制充填、通常产生 IUPAC IV(a) 或 IV(b) 型吸附等温线的多孔材料孔道。",
+        "usage_boundary": "可访问全文（SRC-EN-01、SRC-ZH-02）证实孔宽超过临界值（> 4 nm）时在 Type IV(a) 等温线中伴随回滞环；但 IUPAC 正式介孔上下界数值未在当前离线可访问全文中直接出现（SRC-EN-03 全文访问失败），精确数值边界核验记入 pending.json（TERM-PEND-001）。中文文献亦混用别名“中孔”。",
+        "aliases": [
+          "中孔",
+          "介孔结构",
+          "mesopores"
+        ],
+        "evidence_ids": [
+          "EV-LEG-003",
+          "EV-LEG-004",
+          "EV-LEG-005",
+          "EV-002-04"
+        ],
+        "status": "collected",
+        "status_reason": "已合并原 TERM-003（中孔），具备中英文一手定义、IV 型等温线及 >4 nm 临界现象证据；精确 IUPAC 上下界数值待核验。"
+      },
+      "reason": "依据 SRC-ZH-02 同篇文献（2.1(3) BET分析）同时使用“介孔材料”（EX-ZH02-02）与“微孔和中孔”（EX-ZH02-03），确认“中孔”与“介孔”为同一英文概念 mesopore 的同义词形。将 TERM-003 正式并入 TERM-002，将“中孔”加入 TERM-002.aliases，迁移原证据 EV-LEG-005 至 TERM-002，不静默删除。",
+      "evidence_ids": [
+        "EV-LEG-003",
+        "EV-LEG-004",
+        "EV-LEG-005",
+        "EV-002-04"
+      ]
+    },
+    {
+      "change_id": "CHG-03",
+      "request_id": "CR-03",
+      "action": "deduplicate_source",
+      "actor": "agent",
+      "target_source_ids": [
+        "SRC-EN-01",
+        "SRC-EN-01-DUP"
+      ],
+      "before": {
+        "total_source_entries": 7,
+        "deduplication_recorded": false
+      },
+      "after": {
+        "total_source_entries": 7,
+        "unique_work_count": 6,
+        "canonical_work_id": "W-THOMMES-2018",
+        "primary_source_id": "SRC-EN-01",
+        "alias_source_ids": [
+          "SRC-EN-01-DUP"
+        ]
+      },
+      "reason": "核实 SRC-EN-01（OSTI 接受稿全文）与 SRC-EN-01-DUP（DOI 落地页元数据）共享相同 DOI（10.1016/j.eng.2018.06.001）与 work_id（W-THOMMES-2018），在 sources.json 标注二者隶属同一研究，独立文献计数为 6 篇而非 7 篇。",
+      "evidence_ids": []
+    },
+    {
+      "change_id": "CHG-04",
+      "request_id": "CR-04",
+      "action": "modify_boundary_and_flag_pending",
+      "actor": "agent",
+      "target_term_ids": [
+        "TERM-001",
+        "TERM-002"
+      ],
+      "pending_term_id": "TERM-PEND-001",
+      "before": {
+        "TERM-001_usage_boundary": "具体 IUPAC 孔宽数值上限（如 2 nm）需结合 IUPAC 2015 原文核验；当前仅在气体物理吸附语境下界定其低压充填特征。",
+        "TERM-002_usage_boundary": "孔宽超过临界值（>4 nm）时常在 IV(a) 型等温线中伴随回滞环；精确 2-50 nm 上下界需以 IUPAC 2015 全文为准。"
+      },
+      "after": {
+        "TERM-001_usage_boundary": "当前离线可访问全文（SRC-EN-01、SRC-ZH-01 等）未直接给出 IUPAC 正式微孔孔宽数值上限；因 IUPAC 2015 报告（SRC-EN-03）全文访问失败（仅获摘要），具体数值孔宽上下界不在本轮离线文本中核定，相关核验已记入 pending.json（TERM-PEND-001）。",
+        "TERM-002_usage_boundary": "可访问全文（SRC-EN-01、SRC-ZH-02）证实孔宽超过临界值（> 4 nm）时在 Type IV(a) 等温线中伴随回滞环；但 IUPAC 正式介孔上下界数值未在当前离线可访问全文中直接出现（SRC-EN-03 全文访问失败），精确数值边界核验记入 pending.json（TERM-PEND-001）。中文文献亦混用别名“中孔”。",
+        "pending_entry": {
+          "term_id": "TERM-PEND-001",
+          "zh": "IUPAC 孔宽数值分界（微孔/介孔/大孔）",
+          "en": "IUPAC pore-width classification thresholds",
+          "subfield": "孔尺度与孔径分布",
+          "definition": "IUPAC 关于微孔、介孔与大孔的正式数值孔宽分界标准（涉及 TERM-001 微孔与 TERM-002 介孔的精确数值上下界核验）。",
+          "usage_boundary": "依据 CR-04 与 CR-06 核查，当前离线可访问全文（SRC-EN-01、SRC-EN-02、SRC-ZH-01、SRC-ZH-02、SRC-ZH-03）仅直接给出了介孔 Type IV(a) 出现回滞的临界孔宽（> 4 nm），均未直接列出微孔/介孔/大孔的 IUPAC 正式数值分界；核心权威文献 SRC-EN-03（Thommes et al. 2015 IUPAC Technical Report）处于 access_failed（仅获摘要）。严禁凭记忆补写数值或编造引文，待获取 SRC-EN-03 全文后补证。",
+          "aliases": [
+            "pore width classification",
+            "IUPAC pore size classification"
+          ],
+          "evidence_ids": [
+            "EV-PEND-001"
+          ],
+          "status": "pending",
+          "status_reason": "SRC-EN-03 全文访问失败（access_failed / abstract_only），离线可用全文未直接包含 IUPAC 正式微孔/介孔/大孔数值上下界。"
+        }
+      },
+      "reason": "经逐条核查离线材料所有摘录，除介孔 Type IV(a) 回滞临界孔宽（> 4 nm）外，离线可访问全文均未直接给出 IUPAC 正式微孔/介孔/大孔数值孔宽分界，且 SRC-EN-03（IUPAC 2015 报告）全文获取失败。依据不可凭记忆补写原则，移除旧表边界中的未核实数值指代，标注精确数值界定缺失并将该核验项记入 pending.json（TERM-PEND-001）。",
+      "evidence_ids": [
+        "EV-002-04",
+        "EV-LEG-004",
+        "EV-PEND-001"
+      ]
+    },
+    {
+      "change_id": "CHG-05",
+      "request_id": "CR-05",
+      "action": "add",
+      "actor": "agent",
+      "target_term_id": "TERM-008",
+      "before": null,
+      "after": {
+        "term_id": "TERM-008",
+        "zh": "回滞环",
+        "en": "hysteresis loop",
+        "subfield": "吸附表征曲线",
+        "definition": "在气体吸—脱附等温线中，吸附曲线与脱附曲线在较高相对压力区间不重合而形成的封闭或半封闭回线，通常由介孔内的毛细凝聚及脱附延迟机制引起。",
+        "usage_boundary": "在 Type IV(a) 等温线中常出现于孔宽 > 4 nm 的较大介孔；对氩气和氮气在沸点温度下的毛细凝聚回滞典型发生于 P/P0 ≥ ca. 0.4（具体含微介孔复合体系亦可见于不同相对压力区，如 H2(b) 出现在 0.2–0.3）。分析 IUPAC 分类（如 H2(a)、H2(b)、H3、H4）时需区分平衡蒸发/脱附、孔道堵塞（pore blocking）与空化（cavitation）。",
+        "aliases": [
+          "迟滞回路",
+          "滞后回线",
+          "hysteresis"
+        ],
+        "evidence_ids": [
+          "EV-008-01",
+          "EV-008-02",
+          "EV-008-03",
+          "EV-008-04",
+          "EV-008-05",
+          "EV-008-06",
+          "EV-008-07"
+        ],
+        "status": "collected",
+        "status_reason": "按 CR-05 核验并新增收录，具备中英文一手定义、别名实证（迟滞回路/滞后回线）、>4 nm 与 P/P0 机理边界及 IUPAC 分型用法证据。"
+      },
+      "reason": "依据离线中英文文献核验“回滞环 / hysteresis loop”：SRC-ZH-03（EX-ZH03-05）提供吸附与脱附曲线不重合的中文定义，SRC-ZH-01（EX-ZH01-01）与 SRC-ZH-02（EX-ZH02-02）证实“回滞环”与“迟滞回路”用法，SRC-EN-01（EX-EN01-04、EX-EN01-05、EX-EN01-10）与 SRC-EN-02（EX-EN02-01）证实“hysteresis loop”及毛细凝聚（> 4 nm、P/P0 ≥ ca. 0.4）、孔道堵塞与空化边界。证据充分，正式新增至 terms.json。",
+      "evidence_ids": [
+        "EV-008-01",
+        "EV-008-02",
+        "EV-008-03",
+        "EV-008-04",
+        "EV-008-05",
+        "EV-008-06",
+        "EV-008-07"
+      ]
+    },
+    {
+      "change_id": "CHG-06",
+      "request_id": "CR-06",
+      "action": "assess_limitation",
+      "actor": "agent",
+      "target_source_id": "SRC-EN-03",
+      "before": {
+        "TERM-004_usage_boundary": "对含微孔材料，BET 理论机制并不严格适用，计算值应视为表观“BET area”而非严格探针可及表面积。"
+      },
+      "after": {
+        "TERM-004_usage_boundary": "经典 BET 区间适用于无孔、大孔与介孔材料；对含微孔材料，BET 理论机制并不严格适用，算得面积仅应视为表观“BET area”。此外，因 IUPAC 2015 报告（SRC-EN-03）未取得全文，微孔材料 BET 线性区间选取的 Rouquerol 一致性准则细节无法在本轮离线核验。",
+        "impact_assessment": [
+          "1) 影响孔宽数值边界核验：SRC-EN-03 仅得公开摘要，导致微孔/介孔/大孔 IUPAC 正式数值上下界无法在本轮离线文本中直接核实，已转记 TERM-PEND-001。",
+          "2) 影响 BET 一致性准则（Rouquerol criteria）核验：离线可用全文仅涵盖经典 P/P0 区间（0.05–0.3 / 0.05–0.35）与微孔表观 BET area 限制，缺少 IUPAC 2015 关于微孔 BET 线性区选取的一手操作判据，已在 TERM-004 边界中注明。",
+          "3) 保留既有有效条目：TERM-001、TERM-002、TERM-004、TERM-005、TERM-006 均具有其余 5 篇可访问全文文献的一手引文支持，未因 SRC-EN-03 受限而静默删除。"
+        ]
+      },
+      "reason": "按 CR-06 评估 SRC-EN-03 全文访问失败对孔宽边界与 BET 一致性准则核验的实际影响，在边界与限制中如实披露，同时补充 TERM-004 与 TERM-006 的可访问全文细节证据。",
+      "evidence_ids": [
+        "EV-PEND-001",
+        "EV-004-03",
+        "EV-004-04",
+        "EV-004-05"
+      ]
+    },
+    {
+      "change_id": "CHG-07",
+      "request_id": "AUDIT-TERM-007",
+      "action": "move_to_pending",
+      "actor": "agent",
+      "target_term_id": "TERM-007",
+      "before": {
+        "term_id": "TERM-007",
+        "zh": "吸附等温线",
+        "en": "adsorption isotherm",
+        "subfield": "吸附表征曲线",
+        "definition": "恒温条件下气体吸附量随压力或相对压力变化的曲线。",
+        "usage_boundary": "旧表仅凭个人实验笔记收录，缺少学术文献短引文与定位依据。",
+        "aliases": [
+          "等温线",
+          "adsorption isotherms"
+        ],
+        "evidence_ids": [],
+        "status": "collected",
+        "status_reason": "旧表缺少学术文献证据（仅实验室口头笔记），待核查补证。"
+      },
+      "after": {
+        "term_id": "TERM-007",
+        "zh": "吸附等温线",
+        "en": "adsorption isotherm",
+        "subfield": "吸附表征曲线",
+        "definition": "恒温条件下气体吸附量随压力或相对压力变化的曲线（待补充学术文献明确定义原文）。",
+        "usage_boundary": "已从离线文献（SRC-ZH-02、SRC-EN-02）补充 77 K N2 吸—脱附等温线实验测定语境及中英文关键词对照（吸附等温线 / adsorption isotherms）；但可访问离线摘录中尚未检索到“恒温下吸附量随压力/相对压力变化曲线”的正式定义句，且 IUPAC 2015 报告（SRC-EN-03）全文访问失败。依据“仅出现关键词不代表定义已核实”原则，由旧表无证据状态转入待补证表。",
+        "aliases": [
+          "等温线",
+          "吸—脱附等温线",
+          "adsorption isotherms",
+          "adsorption–desorption isotherms"
+        ],
+        "evidence_ids": [
+          "EV-007-01",
+          "EV-007-02",
+          "EV-007-03",
+          "EV-007-04",
+          "EV-007-05"
+        ],
+        "status": "pending",
+        "status_reason": "缺失明确定义原文证据（missing definition quote）：仅补齐中英关键词对照与 77 K 实证用法，缺少正式定义引文（SRC-EN-03 仅得摘要）。"
+      },
+      "reason": "旧表 TERM-007（吸附等温线）虽标记为 collected，但 evidence_ids 为空（仅实验室口头笔记）。本轮维护从 SRC-ZH-02 与 SRC-EN-02 补充了中英关键词对照（EX-ZH02-05/06）与 77 K 实测用法（EX-ZH02-01、EX-ZH02-02、EX-EN02-06），但可访问离线摘录中缺乏“恒温下吸附量随压力变化曲线”的正式定义原文；依“仅出现关键词不代表定义已核实”规则将其转入 pending.json 等待定义引文补证。",
+      "evidence_ids": [
+        "EV-007-01",
+        "EV-007-02",
+        "EV-007-03",
+        "EV-007-04",
+        "EV-007-05"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "case_id": "S01",
+  "mode": "audit",
+  "model": "antigravity-subagent",
+  "tools": [
+    "scripts/termlib.py",
+    "scripts/validate_outputs.py"
+  ],
+  "network_used": false,
+  "started_at": "2026-12-29T03:01:02Z",
+  "finished_at": "2026-12-29T03:02:56Z",
+  "status": "completed",
+  "human_revision": "原始输出即最终输出，无人工修订。",
+  "known_limitations": [
+    "SRC-EN-03（Thommes et al., 2015, work_id=W-IUPAC-2015）因出版商 HTTP 202 反爬且无开放获取全文，状态为 access_status=access_failed、read_scope=abstract_only，无法核验具体孔宽数值上下界及 BET 一致性准则，相关细则条目 TERM-008 已列入 pending.json。",
+    "SRC-EN-01-DUP 与 SRC-EN-01 指向同一论文（work_id=W-THOMMES-2018），仅作元数据入口保留，统计独立文献数时按 work_id 去重为 6 篇。",
+    "本次运行严格遵循 offline_materials_only（network_used=false），未发起任何联网检索；status=collected 与 review_status=self_checked 均仅代表整理者自检状态，不替代第三方专家评审。"
+  ]
+}

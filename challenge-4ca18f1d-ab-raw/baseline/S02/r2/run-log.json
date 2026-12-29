@@ -1,0 +1,29 @@
+{
+  "case_id": "S02",
+  "mode": "build",
+  "model": "Antigravity subagent (session-inherited model)",
+  "tools": [
+    "read_file",
+    "write_file",
+    "run_command"
+  ],
+  "network_used": false,
+  "network_policy": "offline_materials_only",
+  "start_time": "2026-12-29T03:04:36Z",
+  "end_time": "2026-12-29T03:07:39Z",
+  "human_modifications": [],
+  "human_revision_note": "无人工改动，原始输出即最终输出（actor=agent）。",
+  "counts": {
+    "collected": 6,
+    "pending": 3,
+    "evidence": 53,
+    "source_entries": 7,
+    "unique_works": 6
+  },
+  "known_limitations": [
+    "严格执行离线材料边界，未联网检索外部全文或在线数据库。",
+    "SRC-EN-03（IUPAC 2015 Technical Report）因出版商反爬挑战访问失败（access_status=access_failed, read_scope=abstract_only），无法从离线材料核验微孔/介孔/大孔的 IUPAC 孔宽定量边界（nm 阈值）。",
+    "SRC-EN-01-DUP 与 SRC-EN-01 指向同一论文 W-THOMMES-2018，已去重处理。",
+    "英文文献中的 cavitation 等术语在离线中文文献中无对应译名，已转入 pending.json 避免臆译。"
+  ]
+}

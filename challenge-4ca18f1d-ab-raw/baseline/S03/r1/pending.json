@@ -1,0 +1,43 @@
+{
+  "schema_version": "writing25-pending@1.0",
+  "library_version": "1.0.0",
+  "case_id": "S03",
+  "terms": [
+    {
+      "term_id": "TERM-007",
+      "zh": "吸附等温线",
+      "en": "adsorption isotherm",
+      "subfield": "吸附表征曲线",
+      "definition": "待核实严格定义（旧表暂拟：恒温条件下气体吸附量随压力或相对压力变化的曲线）。",
+      "usage_boundary": "已从离线文献 SRC-ZH-02 与 SRC-EN-02 补查到中英关键词一一对应（吸附等温线 ↔ adsorption isotherms）及 77 K 液氮下 N2 吸—脱附等温线测定语境，但所有离线摘录均未直接给出“吸附等温线”作为基础概念的明确定义句。",
+      "aliases": [
+        "等温线",
+        "adsorption isotherms"
+      ],
+      "evidence_ids": [
+        "EV-024",
+        "EV-025",
+        "EV-026",
+        "EV-027"
+      ],
+      "status": "pending",
+      "status_reason": "缺失明确概念定义原文（仅存在关键词对照与 77 K N2 等温线测定/分类用法）；依据“仅出现关键词不代表定义已核实”原则，由旧表 collected 状态转入待补证表，待补充教材或 IUPAC 报告中的规范定义句。"
+    },
+    {
+      "term_id": "PEND-001",
+      "zh": "微孔与介孔 IUPAC 定量孔宽分界",
+      "en": "IUPAC quantitative pore-width boundaries for micropore and mesopore",
+      "subfield": "孔尺度与孔径分布",
+      "definition": "关联 TERM-001（微孔）与 TERM-002（介孔）的 IUPAC 官方定量孔宽划分阈值（如待核验的 2 nm 与 50 nm 界限）。",
+      "usage_boundary": "当前离线已获取全文仅能核验介孔产生回滞环的临界孔宽（> 4 nm），未出现完整的微孔/介孔/大孔定量孔宽分界原文；不得凭先验知识写入正式表定义。",
+      "aliases": [
+        "IUPAC pore size classification thresholds"
+      ],
+      "evidence_ids": [
+        "EV-034"
+      ],
+      "status": "pending",
+      "status_reason": "目标权威文献 SRC-EN-03（Thommes et al. 2015 IUPAC Technical Report）因出版商反爬及非开放获取，全文状态为 access_failed（仅获 OpenAlex 公开摘要），待后续合法取得全文后补证核验具体数值界限并回填至 TERM-001 与 TERM-002。"
+    }
+  ]
+}

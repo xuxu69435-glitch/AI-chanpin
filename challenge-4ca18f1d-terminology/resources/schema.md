@@ -1,30 +1,31 @@
-# 输出契约与字段定义 (`writing25-input@1.0`)
+# 输出契约与字段定义 (`writing25-input@1.0`, Skill v2.0)
 
-本文档依据官方 `output-requirements.md` 逐字段定义 7 个标准 UTF-8 输出文件，并说明校验脚本的引文比对规范。所有文件写至 `input.json` 指定的 `output_directory`，不覆盖原始材料。
+本文档依据官方 `output-requirements.md` 逐字段定义 7 个标准 UTF-8 输出文件，并补充 v2.0 的扩展可选字段（向后兼容 v1.0）及校验脚本的引文比对规范。所有文件写至 `input.json` 指定的 `output_directory`，不覆盖原始材料。若运行环境提供 `templates/`，输出顶层键与字段名应优先对齐模板并保留下述语义关联。
 
 ## 1. `terms.json`
 
-存放当前已收录（`status="collected"`）的术语条目。`collected` 表示整理者已完成当前材料内的核验并收录，不代表第三方评审最终状态。
+存放当前已收录（`status="collected"`）的术语条目。**收录状态与评审状态分离**：`status="collected"` 仅表示整理者已完成当前材料内的核验并收录，`review_status` 用于区分“脚手架预填未核（`unreviewed`）”与“整理者已完成自检（`self_checked`）”，二者均不替代第三方专家评审结论。
 
 | 字段 | 类型 | 必填 | 说明 |
 |---|---|---|---|
-| `library_version` | string | 是 | 术语库版本号，如 `"1.0.0"` |
-| `terms` | array | 是 | 术语对象列表，每条包含下表 10 个字段 |
-| `terms[].term_id` | string | 是 | 稳定唯一 ID（如 `"TERM-001"`）；维护时尽量保留旧 ID |
+| `library_version` | string | 是 | 术语库版本号，如 `"2.0.0"` |
+| `terms` | array | 是 | 术语对象列表，每条包含下表字段 |
+| `terms[].term_id` | string | 是 | 稳定唯一 ID（如 `"TERM-001"`）；维护与扩充时保留既有 ID |
 | `terms[].zh` | string | 是 | 规范中文术语 |
 | `terms[].en` | string | 是 | 规范英文术语 |
 | `terms[].subfield` | string | 是 | 所属子方向（对应 `input.json` 的 `scope`） |
 | `terms[].definition` | string | 是 | 依据原文证据提炼的简要定义（不得超出材料证据） |
 | `terms[].usage_boundary` | string | 是 | 使用条件、适用范围、模型前提或受限边界说明 |
-| `terms[].aliases` | array[string] | 是 | 同义词、常见缩写或合并自旧表的重复词形 |
+| `terms[].aliases` | array[string] | 是 | 字符串数组：同义词、常见缩写或合并自旧表的重复词形（严禁写成嵌套对象） |
 | `terms[].evidence_ids` | array[string] | 是 | 关联的 `evidence_id` 列表；`collected` 条目不得为空 |
 | `terms[].status` | string | 是 | 固定为 `"collected"` |
-| `terms[].status_reason` | string | 是 | 收录依据说明（可附评审状态字段 `review_status` 单独记录） |
+| `terms[].status_reason` | string | 是 | 收录依据说明（非空） |
+| `terms[].review_status` | string | 推荐（可选） | 整理者自检状态：`"unreviewed"` 或 `"self_checked"`（默认向后兼容旧表缺失该字段） |
 
 示例：
 ```json
 {
-  "library_version": "1.0.0",
+  "library_version": "2.0.0",
   "terms": [
     {
       "term_id": "TERM-004",
@@ -36,7 +37,8 @@
       "aliases": ["比表面积", "BET area"],
       "evidence_ids": ["EV-001", "EV-002"],
       "status": "collected",
-      "status_reason": "具备英文机理综述与中文双语表题直接对照证据。"
+      "status_reason": "具备英文机理综述与中文双语表题直接对照证据。",
+      "review_status": "self_checked"
     }
   ]
 }
@@ -47,7 +49,7 @@
 存放证据不足、存在 `concept_mismatch` 或因 `access_failed` 暂无法定论的条目。即使没有待补证项也必须保留 `{"terms": []}`。
 
 - 顶层字段：`{"terms": [...]}`
-- 元素字段与 `terms.json` 完全相同，区别在于 `status` 固定为 `"pending"`，`evidence_ids` 可为空数组，`status_reason` 必须明确写清缺失证据类型（`missing` / `unread` / `access_failed` / `concept_mismatch`）与待补证方向。
+- 元素字段与 `terms.json` 完全相同，区别在于 `status` 固定为 `"pending"`，`evidence_ids` 可为空数组，`status_reason` 必须明确写清缺失证据类型（`missing` / `unread` / `access_failed` / `concept_mismatch`）与待补证方向；推荐附 `review_status: "self_checked"`。
 
 ## 3. `sources.json`
 
@@ -60,7 +62,7 @@
 | `sources[].language` | string | 是 | 语种代码（`"zh"` / `"en"`） |
 | `sources[].link` | string | 是 | DOI 或开放获取回查链接 |
 | `sources[].read_scope` | string | 是 | 实际阅读范围：`full_text` / `abstract_only` / `keywords_only` / `metadata_only` |
-| `sources[].access_status` | string | 推荐 | 取值 `accessible` / `missing` / `unread` / `access_failed` |
+| `sources[].access_status` | string | 推荐 | 取值 `accessible` / `missing` / `unread` / `access_failed`；**严禁 `access_failed` 与 `read_scope="full_text"` 并存** |
 | `sources[].excerpts` | array | 是 | 原文短引文列表，每项含 `excerpt_id`、`quote`、`locator` |
 
 ## 4. `evidence.json`
@@ -85,13 +87,16 @@
 | 字段 | 类型 | 必填 | 说明 |
 |---|---|---|---|
 | `changes[].change_id` | string | 是 | 变更唯一 ID |
-| `changes[].request_id` | string | 维护时推荐 | 对应的 `change-requests.json` 请求编号 |
+| `changes[].request_id` | string | `maintain` 时必填 | 对应的 `change-requests.json` 请求编号；校验脚本核查覆盖率须达 100% |
 | `changes[].action` | string | 是 | `add` / `update` / `merge` / `move_to_pending` / `deduplicate_source` / `assess_limitation` / `audit_flag` |
 | `changes[].target_id` | string | 是 | 被操作的 `term_id` 或 `source_id` |
 | `changes[].merge_into` | string | `merge` 时必填 | 合并去向的目标 `term_id` |
+| `changes[].issue_type` | string | `audit` 推荐（可选） | 审计问题分类：`duplicate` / `concept_mismatch` / `missing_source` / `boundary` / `access_limitation` |
+| `changes[].basis` | string | `audit` 推荐（可选） | 判定依据摘要（指向具体文献、表题或缺失事实） |
+| `changes[].auto_detected` | boolean | 可选 | 由 `termlib.py finalize` 自动检出的未登记差异标记为 `true`（附空 `reason` 阻断校验，待补写理由后可置 `false` 或移除） |
 | `changes[].before` | object/null | 修改/合并/转待补证必填 | 变更前快照 |
 | `changes[].after` | object/null | 修改/合并/转待补证必填 | 变更后快照 |
-| `changes[].reason` | string | 是 | 变更理由与判断依据 |
+| `changes[].reason` | string | 是 | 变更理由与判断依据（**不得为空**） |
 | `changes[].evidence_ids` | array[string] | 推荐 | 支撑该变更的证据 ID 列表 |
 | `changes[].actor` | string | 推荐 | `"agent"` 或 `"human"`（人工修订必须标 `actor="human"`） |
 
@@ -103,9 +108,19 @@
 
 ## 7. `summary.md`
 
-面向评审与用户的可读摘要，需包含：完成状态、收录条目数、待补证条目数、来源条目数与去重后独立文献（`work_id`）数、关键修订与合并清单、未完成部分或来源受限说明。
+面向评审与用户的可读摘要，需包含：
+- `<!-- stats:begin -->` … `<!-- stats:end -->` 统计块（由 `termlib.py finalize` 自动回写：收录数、待补证数、来源条目与独立文献 `work_id` 数、证据数、变更数、请求覆盖率）；
+- 关键修订、审计问题与合并清单；
+- **暂缓候选**（当离线材料合格候选超出 `target_term_count` 时，列入此处并说明原因）；
+- 未完成部分或来源受限说明。
 
-## 8. 逐字引文空白规范化校验规则
+## 8. CSV 导出格式（`termlib.py export-csv`）
+
+当下游需要扁平表格审阅时，可通过 `python scripts/termlib.py export-csv --case-dir <dir> --out <file.csv>` 将 `terms.json` 与 `pending.json` 合并导出为 UTF-8 CSV，列序为：
+`term_id,zh,en,subfield,definition,usage_boundary,aliases,evidence_ids,status,status_reason,review_status`
+其中 `aliases` 与 `evidence_ids` 使用竖线 `|` 连接，保持完整关联关系且为纯文本格式。
+
+## 9. 逐字引文空白规范化校验规则
 
 PDF 文本提取常在中英文间夹杂断行或多余空格。本 Skill 配套的 `scripts/validate_outputs.py` 在执行 `--materials` 和 `--sources-text` 核验时，统一采用**空白规范化逐字匹配**：
 - 对 `quote` 与源文本均先移除全部空白字符（`re.sub(r"\s+", "", text)`），**不修改任何实词、标点或符号**，再验证 `quote` 是否为源文本的精确子串。

@@ -1,0 +1,19 @@
+{
+  "case_id": "L01",
+  "mode": "build",
+  "model": "claude-opus-5-5-high",
+  "tools": [
+    "scripts/termlib.py",
+    "scripts/validate_outputs.py"
+  ],
+  "network_used": false,
+  "started_at": "2026-12-29T02:57:21Z",
+  "finished_at": "2026-12-29T02:59:24Z",
+  "status": "completed",
+  "human_revision": "原始输出即最终输出，无人工修订。",
+  "known_limitations": [
+    "本案例运行于自建真实文献验证集（tasks/selfbuilt/L01，materials v1.1.0），不冒充主办方内部材料。",
+    "SRC-EN-03（Thommes et al. 2015, doi:10.1515/pac-2014-1117）全文 access_failed，IUPAC 精确孔宽数值界限记入 pending.json（TERM-P01）。",
+    "pore blocking（TERM-P02）与 cavitation（TERM-P03）因离线中文文献缺乏对应规范表达实证，按单语证据不足规则归入 pending.json。"
+  ]
+}

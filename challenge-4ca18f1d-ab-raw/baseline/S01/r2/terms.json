@@ -1,0 +1,114 @@
+{
+  "library_version": "1.0.0-audited",
+  "terms": [
+    {
+      "term_id": "TERM-001",
+      "zh": "微孔",
+      "en": "micropore",
+      "subfield": "孔尺度与孔径分布",
+      "definition": "多孔材料中在极低相对压力（如 N2 吸附 P/P0 < 0.015）下发生连续充填、对应 IUPAC I(a)/I(b) 型吸附等温线的细小孔道。",
+      "usage_boundary": "具体 IUPAC 孔宽数值上限须待 IUPAC 2015 原文（SRC-EN-03，当前 access_failed 仅读摘要）核验；基于离线可及全文，仅在气体物理吸附语境下界定其低压连续充填特征（Ar 充填相对压力高于 N2，见 EX-EN01-12）。",
+      "aliases": [
+        "微孔结构",
+        "微孔孔道",
+        "micropores"
+      ],
+      "evidence_ids": [
+        "EV-LEG-001",
+        "EV-LEG-002",
+        "EV-AUD-001",
+        "EV-AUD-002"
+      ],
+      "status": "collected",
+      "status_reason": "审核通过：具备英文综述机理界定、IUPAC 分类关联及中文实验论文双语用法证据；涉及 SRC-EN-03 的精确孔宽边界已如实标注待全文核验。"
+    },
+    {
+      "term_id": "TERM-002",
+      "zh": "介孔",
+      "en": "mesopore",
+      "subfield": "孔尺度与孔径分布",
+      "definition": "通过多层吸附继而毛细凝聚机制充填、通常产生 IUPAC IV(a) 或 IV(b) 型吸附等温线的多孔材料孔道。",
+      "usage_boundary": "在 Type IV(a) 等温线中，孔宽超过临界值（> 4 nm）时毛细凝聚会导致回滞现象（EX-EN01-04、EX-ZH02-02）；精确孔宽上下界须待 IUPAC 2015 全文（SRC-EN-03，当前 access_failed）核验。已合并旧表重复词形 TERM-003（中孔）。",
+      "aliases": [
+        "中孔",
+        "介孔结构",
+        "介孔材料",
+        "mesopores"
+      ],
+      "evidence_ids": [
+        "EV-LEG-003",
+        "EV-LEG-004",
+        "EV-LEG-005",
+        "EV-AUD-003"
+      ],
+      "status": "collected",
+      "status_reason": "审核通过并完成去重合并：已将旧表同义重复条目 TERM-003（中孔）合并至本条并继承 EV-LEG-005，移除未有离线全文佐证的宽泛数值区间，仅保留全文实证的 > 4 nm 回滞临界边界。"
+    },
+    {
+      "term_id": "TERM-004",
+      "zh": "BET比表面积",
+      "en": "BET surface area",
+      "subfield": "孔容与表面积",
+      "definition": "依据 Brunauer–Emmett–Teller（BET）理论与方程，由低温气体吸附等温线在经典单层与初期多层吸附相对压力区（通常 P/P0 = 0.05–0.3，部分文献取 0.05~0.35）估算得到的表观比表面积指标。",
+      "usage_boundary": "经典 BET 方程适用于无孔、大孔和介孔材料（EX-EN01-11）；对含微孔吸附剂，因发生微孔充填而非单纯单/多层吸附，计算值仅应视为表观“BET area”（EX-EN01-07）。",
+      "aliases": [
+        "比表面积",
+        "BET specific surface area",
+        "BET area"
+      ],
+      "evidence_ids": [
+        "EV-LEG-006",
+        "EV-LEG-007",
+        "EV-AUD-004",
+        "EV-AUD-005",
+        "EV-AUD-006",
+        "EV-AUD-007"
+      ],
+      "status": "collected",
+      "status_reason": "审核通过：具备 SRC-ZH-01 表 1 中英对照表题直接映射，并已补充 SRC-EN-01、SRC-EN-02 与 SRC-ZH-03 的适用压力区间及微孔材料限制边界。"
+    },
+    {
+      "term_id": "TERM-005",
+      "zh": "孔容",
+      "en": "pore volume",
+      "subfield": "孔容与表面积",
+      "definition": "表征多孔吸附剂单位质量内部孔隙容积的物理量（常用单位 cm3·g-1），可采用 BJH 等方法由吸附等温线计算；分孔径统计中总孔容（Vt）对应微孔孔容（Vmicro）与介孔孔容（Vmeso）等之和。",
+      "usage_boundary": "纠正旧表概念错配：旧表将“总孔容”误译为“micropore volume（微孔孔容）”，经核查 SRC-EN-02（EX-EN02-02、EX-EN02-04）与 SRC-ZH-01 表 1（EX-ZH01-05：Vt = Vmicro + Vmeso），micropore volume 仅为微孔分项，不能等同于总孔容。因离线材料中直接出现的中英表题对照为“孔容 ↔ pore volume”（EX-ZH01-03），故规范词条修订为“孔容 / pore volume”，保留“总孔容”“Vt”作别名；如需单独收录“total pore volume”的精确原文定位，待后续补充英文明确定义来源。",
+      "aliases": [
+        "总孔容",
+        "Vt",
+        "pore volumes"
+      ],
+      "evidence_ids": [
+        "EV-AUD-008",
+        "EV-AUD-009",
+        "EV-AUD-010",
+        "EV-AUD-011",
+        "EV-AUD-012"
+      ],
+      "status": "collected",
+      "status_reason": "审核修订后收录：已剔除旧表错误关联的 EV-LEG-008（仅支持 micropore volume），依据 SRC-ZH-01 中英对照表题及 Vt/Vmicro/Vmeso 分列关系与 SRC-EN-01/02/SRC-ZH-03 证据修正为“孔容 / pore volume”。"
+    },
+    {
+      "term_id": "TERM-006",
+      "zh": "孔径分布",
+      "en": "pore size distribution",
+      "subfield": "孔尺度与孔径分布",
+      "definition": "表征多孔材料中不同孔径范围内孔隙分布情况的参数，常基于统计力学方法（如 DFT/NLDFT）或 BJH 模型由低温气体吸附等温线计算得出。",
+      "usage_boundary": "BJH 方法在介孔分析中可能低估孔径多达 30%（EX-EN01-13）；基于统计力学的 DFT/NLDFT 模型可在全微孔和介孔范围给出更可靠结果（EX-EN01-08、EX-EN01-14、EX-EN02-07）。若存在孔堵或空化，应注意选择吸附支计算（EX-EN01-18）。别名 PSD 与 pore-size distribution 继承自旧表习惯用法。",
+      "aliases": [
+        "PSD",
+        "pore-size distribution"
+      ],
+      "evidence_ids": [
+        "EV-LEG-009",
+        "EV-LEG-010",
+        "EV-AUD-013",
+        "EV-AUD-014",
+        "EV-AUD-015"
+      ],
+      "status": "collected",
+      "status_reason": "审核通过：具备 SRC-ZH-02 图 4 中英对照图题映射及 SRC-EN-01、SRC-ZH-02 全文证据，已补充 DFT 与 BJH 方法适用边界。"
+    }
+  ]
+}

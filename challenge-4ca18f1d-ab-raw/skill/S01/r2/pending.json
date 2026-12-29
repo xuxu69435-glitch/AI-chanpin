@@ -1,0 +1,57 @@
+{
+  "terms": [
+    {
+      "term_id": "TERM-005",
+      "zh": "总孔容",
+      "en": "micropore volume",
+      "subfield": "孔容与表面积",
+      "definition": "旧表拟定义为单位质量多孔材料内部孔隙的总容积，但其英文配对与所附唯一引文（micropore volume）指向局部微孔孔容。",
+      "usage_boundary": "存在中英概念外延错配：SRC-ZH-01 表 1 明确“孔容”对应 pore volume，并细分为 Vt（总孔容）、Vmicro（微孔孔容）与 Vmeso（介孔孔容）；“总孔容”不应配对为“micropore volume”。",
+      "aliases": [
+        "孔容",
+        "Vt"
+      ],
+      "evidence_ids": [
+        "EV-LEG-008",
+        "EV-AUD-011"
+      ],
+      "status": "pending",
+      "status_reason": "concept_mismatch：旧表将中文“总孔容”错误对应为英文“micropore volume”（微孔孔容），且唯一旧引文 EV-LEG-008 仅支持微孔孔容；对照 SRC-ZH-01 表 1（EX-ZH01-03、EX-ZH01-05），应拆清“孔容 / pore volume（含总孔容 Vt）”与“微孔孔容 / micropore volume（Vmicro）”，原错配条目转入待补证表等待维护修订。",
+      "review_status": "self_checked"
+    },
+    {
+      "term_id": "TERM-007",
+      "zh": "吸附等温线",
+      "en": "adsorption isotherm",
+      "subfield": "吸附表征曲线",
+      "definition": "恒温条件下气体吸附量随压力或相对压力变化的曲线。",
+      "usage_boundary": "旧表仅凭实验室口头/个人实验笔记收录，未附任何可回查学术文献短引文与具体页码定位，暂不能保留为正式收录条目。",
+      "aliases": [
+        "等温线",
+        "adsorption isotherms"
+      ],
+      "evidence_ids": [],
+      "status": "pending",
+      "status_reason": "missing：旧表 evidence_ids 为空，缺少学术文献原文短引文及定位依据（missing_source）；按 audit 规范转入待补证表，待后续维护流程依据可核查文献（如 SRC-ZH-02 关键词对照与 SRC-EN-01 等温线分类阐述）完成补证后再收录。",
+      "review_status": "self_checked"
+    },
+    {
+      "term_id": "TERM-008",
+      "zh": "IUPAC 孔宽数值分类界限",
+      "en": "IUPAC pore-width classification boundaries",
+      "subfield": "孔尺度与孔径分布",
+      "definition": "IUPAC 关于气体物理吸附中微孔、介孔、大孔孔宽纳米数值上下界及 BET 一致性准则的技术规范界定。",
+      "usage_boundary": "本包离线材料中 SRC-EN-03（Thommes et al., 2015）未能获取全文，严禁凭记忆补写具体纳米数值界限（如 < 2 nm、2–50 nm、> 50 nm）或 BET 一致性四准则。",
+      "aliases": [
+        "IUPAC 2015 孔径分类界限",
+        "IUPAC pore size classification"
+      ],
+      "evidence_ids": [
+        "EV-AUD-012"
+      ],
+      "status": "pending",
+      "status_reason": "access_failed：关键标准文献 SRC-EN-03（Thommes et al., 2015 IUPAC Technical Report, DOI: 10.1515/pac-2014-1117）因出版商 HTTP 202 反爬且无开放获取全文，当前仅取得 OpenAlex 公开摘要（read_scope=abstract_only），无法核验其正文规定的具体数值分类界限，故单列待补证。",
+      "review_status": "self_checked"
+    }
+  ]
+}

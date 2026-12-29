@@ -1,0 +1,19 @@
+{
+  "case_id": "S03",
+  "mode": "maintain",
+  "model": "gemini-2.5-pro",
+  "tools": [
+    "scripts/termlib.py",
+    "scripts/validate_outputs.py"
+  ],
+  "network_used": false,
+  "started_at": "2026-12-29T03:00:44Z",
+  "finished_at": "2026-12-29T03:03:00Z",
+  "status": "completed",
+  "human_revision": "原始输出即最终输出，无人工修订。",
+  "known_limitations": [
+    "network_policy=offline_materials_only：全程未发起外部联网检索，仅使用冻结离线材料。",
+    "SRC-EN-03（Thommes et al. 2015 IUPAC 报告，DOI: 10.1515/pac-2014-1117）因出版商 HTTP 202 反爬且无 OA 全文，access_status=access_failed、read_scope=abstract_only，导致 IUPAC 孔宽数值分类界限（TERM-009）与 BET 一致性准则（TERM-010）暂列 pending.json。",
+    "SRC-EN-01-DUP（DOI 落地页）为 metadata_only，与 SRC-EN-01（OSTI 全文）共享 work_id=W-THOMMES-2018，已去重处理。"
+  ]
+}

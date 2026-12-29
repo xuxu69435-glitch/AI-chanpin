@@ -2,15 +2,39 @@
   "terms": [
     {
       "term_id": "BTERM-P01",
-      "zh": "大孔",
-      "en": "macropore",
+      "zh": "IUPAC孔宽数值分类界限",
+      "en": "IUPAC pore width classification thresholds",
       "subfield": "孔尺度与孔径分布",
-      "definition": "与无孔吸附剂类似、常产生 IUPAC II 型吸附等温线的较大孔径孔道（精确数值下界待补证）。",
-      "usage_boundary": "当前离线材料未包含中文“大孔”摘录及 IUPAC 正式 > 50 nm 数值分界原文。",
-      "aliases": ["macroporous adsorbents"],
-      "evidence_ids": ["EV-S02-022"],
+      "definition": "IUPAC 关于微孔、介孔与大孔的正式数值孔宽分界标准及 BET 线性区一致性准则（待标准原文核实）。",
+      "usage_boundary": "权威标准文献 SRC-EN-03 全文 access_failed，不得凭记忆硬写精确数值边界。",
+      "aliases": [
+        "IUPAC pore size classification",
+        "孔宽边界"
+      ],
+      "evidence_ids": [
+        "EV-S02-022"
+      ],
       "status": "pending",
-      "status_reason": "missing & access_failed：SRC-EN-01（EX-EN01-01）仅顺带提及 macroporous adsorbents 对应 II 型等温线，缺少中文“大孔”双语对应摘录；且权威标准源 SRC-EN-03（Thommes et al. 2015）全文 access_failed，暂无法在离线材料内核实 > 50 nm 孔宽分界。"
+      "status_reason": "access_failed：SRC-EN-03（Thommes et al. 2015）因出版商反爬拦截仅获 OpenAlex 摘要（read_scope=abstract_only），故精确数值孔宽分界暂入 pending 待补证。",
+      "review_status": "self_checked"
+    },
+    {
+      "term_id": "BTERM-P02",
+      "zh": "空化脱附（待核中文规范译名）",
+      "en": "cavitation",
+      "subfield": "吸附表征曲线",
+      "definition": "孔颈直径小于临界值时孔体内自发成核气泡致孔体排空而孔颈仍充满的脱附机制。",
+      "usage_boundary": "仅具备英文综述定义，离线中文文献未出现对应中文术语实证。",
+      "aliases": [
+        "空化",
+        "空穴效应"
+      ],
+      "evidence_ids": [
+        "EV-S02-023"
+      ],
+      "status": "pending",
+      "status_reason": "missing：离线中文文献缺失对应中文规范表达实证（单语证据不足，暂入 pending）。",
+      "review_status": "self_checked"
     }
   ]
 }

@@ -1,0 +1,36 @@
+{
+  "terms": [
+    {
+      "term_id": "TERM-009",
+      "zh": "IUPAC孔宽数值分类界限",
+      "en": "IUPAC pore width classification thresholds",
+      "subfield": "孔尺度与孔径分布",
+      "definition": "IUPAC 关于微孔、介孔与大孔划分的正式孔宽数值临界分界标准。",
+      "usage_boundary": "待获取 IUPAC 2015 技术报告全文后核验并补充具体孔宽数值界限；严禁在未读取全文的情况下凭记忆填写数值。",
+      "aliases": [
+        "IUPAC pore size classification",
+        "IUPAC孔径分类标准"
+      ],
+      "evidence_ids": [],
+      "status": "pending",
+      "status_reason": "access_failed：关键标准来源 SRC-EN-03（Thommes et al., 2015 IUPAC Technical Report）因出版商 HTTP 202 反爬且无开放获取全文，当前仅获得 OpenAlex 公开摘要（read_scope=abstract_only），且其余离线已获全文材料未直接给出微孔/介孔/大孔的 IUPAC 正式数值分界，故按 CR-04 与 CR-06 列入待补证。",
+      "review_status": "self_checked"
+    },
+    {
+      "term_id": "TERM-010",
+      "zh": "BET一致性准则",
+      "en": "BET consistency criteria",
+      "subfield": "孔容与表面积",
+      "definition": "IUPAC 2015 技术报告推荐用于在含有微孔的多孔材料上合理选定 BET 线性拟合压力区间的判别准则。",
+      "usage_boundary": "待获取 IUPAC 2015 技术报告全文后核验各条一致性判定条件与适用限制；严禁在未读取原文的情况下凭记忆补写准则条目。",
+      "aliases": [
+        "Rouquerol一致性准则",
+        "Rouquerol criteria"
+      ],
+      "evidence_ids": [],
+      "status": "pending",
+      "status_reason": "access_failed：核心依据文献 SRC-EN-03（Thommes et al., 2015 IUPAC Technical Report）全文访问失败（read_scope=abstract_only），且其余离线可及材料未列出该一致性准则的逐条判别条件，故按 CR-06 记入待补证。",
+      "review_status": "self_checked"
+    }
+  ]
+}

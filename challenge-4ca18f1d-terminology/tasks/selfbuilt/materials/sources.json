@@ -1,6 +1,7 @@
 {
   "schema_version": "writing25-sources@1.0",
-  "material_note": "自建真实文献验证集来源索引：所有 excerpt 均逐字摘录自本地下载的公开开放获取文献或 OpenAlex 公开摘要，未修改原文字句。",
+  "material_version": "1.1.0",
+  "material_note": "自建真实文献验证集来源索引（v1.1.0 仅向已有 6 篇文献追加短摘录，未修改任何 v1.0.0 既有 ID）：所有 excerpt 均逐字摘录自本地下载的公开开放获取文献或 OpenAlex 公开摘要，未修改原文字句。",
   "sources": [
     {
       "source_id": "SRC-EN-01",
@@ -58,6 +59,56 @@
           "excerpt_id": "EX-EN01-09",
           "quote": "have been broadly evaluated for the storage of gases such as carbon dioxide (CO2), CH4, and H2 because of their large pore volumes and high surface areas.",
           "locator": "PDF p.3, Section 1 (Introduction)"
+        },
+        {
+          "excerpt_id": "EX-EN01-10",
+          "quote": "capillary condensation hysteresis occurs for argon and nitrogen at their boiling temperatures at P/P0 ≥ ca. 0.4",
+          "locator": "PDF p.5, Section 2 (Choice of adsorptive)"
+        },
+        {
+          "excerpt_id": "EX-EN01-11",
+          "quote": "The BET equation, when applied over the classical range of monolayer and starting multilayer formation (P/P0 = 0.05–0.3), is applicable for nonporous, macroporous, and mesoporous materials",
+          "locator": "PDF p.7, Section 4 (Surface area)"
+        },
+        {
+          "excerpt_id": "EX-EN01-12",
+          "quote": "Argon fills the micropores at higher relative pressures, whereas the micropore-filling in the N2 isotherm shifts to a lower relative pressure",
+          "locator": "PDF p.4, Section 2 (Choice of adsorptive)"
+        },
+        {
+          "excerpt_id": "EX-EN01-13",
+          "quote": "the Barrett–Joyner–Halenda (BJH) method for mesopore analysis, are known to underestimate the pore size by as much as 30%",
+          "locator": "PDF p.7, Section 5 (Pore size distribution)"
+        },
+        {
+          "excerpt_id": "EX-EN01-14",
+          "quote": "pore size calculations based on statistical mechanics such as molecular simulation or density functional theory (DFT), makes it possible to accurately evaluate the pore size distribution",
+          "locator": "PDF p.3, Section 1 (Introduction)"
+        },
+        {
+          "excerpt_id": "EX-EN01-15",
+          "quote": "Micropores lead to Type I(a) and Type I(b) isotherms according to the 2015 IUPAC classifications",
+          "locator": "PDF p.5, Section 3 (Adsorption mechanism)"
+        },
+        {
+          "excerpt_id": "EX-EN01-16",
+          "quote": "when the neck evaporates, leading to types H2(a) and H2(b) hysteresis, according to the IUPAC classification",
+          "locator": "PDF p.6, Section 3 (Adsorption mechanism)"
+        },
+        {
+          "excerpt_id": "EX-EN01-17",
+          "quote": "Although nitrogen (N2) adsorption at 77 K was the accepted standard adsorptive for both micropore and mesopore size analysis for many years",
+          "locator": "PDF p.4, Section 2 (Choice of adsorptive)"
+        },
+        {
+          "excerpt_id": "EX-EN01-18",
+          "quote": "In the case of pore blocking or cavitation, care must be taken to choose the appropriate branch of the isotherm (adsorption) for the calculation of",
+          "locator": "PDF p.6, Section 3 (Adsorption mechanism)"
+        },
+        {
+          "excerpt_id": "EX-EN01-19",
+          "quote": "desorption occurs via cavitation—that is, spontaneous nucleation of a bubble in the pore causing the pore body to empty while the pore neck remains filled",
+          "locator": "PDF p.6, Section 3 (Adsorption mechanism)"
         }
       ]
     },
@@ -102,6 +153,31 @@
           "excerpt_id": "EX-EN02-02",
           "quote": "combined a specific surface area of 750 m 2 g − 1 with the micropore volume of 0.24 cm 3 g − 1",
           "locator": "Full-text XML, Abstract / Results"
+        },
+        {
+          "excerpt_id": "EX-EN02-03",
+          "quote": "The larger macropores present in the WCB‐x samples will further facilitate gas transport by acting as external diffusion channels",
+          "locator": "Full-text XML, Results (Pore hierarchy & transport)"
+        },
+        {
+          "excerpt_id": "EX-EN02-04",
+          "quote": "The simultaneous maxima in BET surface area, micropore volume, and mesopore volume for WCB‐83 indicate an optimal activation condition.",
+          "locator": "Full-text XML, Results (N2 physisorption analysis)"
+        },
+        {
+          "excerpt_id": "EX-EN02-05",
+          "quote": "Complete capacity recovery on every cycle marks the uptake as reversible physisorption; chemisorbed CO 2 would instead accumulate and fade the capacity.",
+          "locator": "Full-text XML, Results (Cyclic CO2 adsorption)"
+        },
+        {
+          "excerpt_id": "EX-EN02-06",
+          "quote": "(a) N 2 adsorption–desorption isotherms measured at 77 K, (b) BET specific surface area,",
+          "locator": "Full-text XML, Figure 3 caption"
+        },
+        {
+          "excerpt_id": "EX-EN02-07",
+          "quote": "using the Tarazona non‐local density functional theory (NLDFT) model",
+          "locator": "Full-text XML, Results (Pore size distribution)"
         }
       ]
     },
@@ -166,6 +242,11 @@
           "excerpt_id": "EX-ZH01-05",
           "quote": "孔容/(cm3·g-1) Vt 0.67 0.92 Vmicro 0.17 0.18 Vmeso 0.50 0.74",
           "locator": "PDF p.5, 表 1 孔容分列（Vt / Vmicro / Vmeso）"
+        },
+        {
+          "excerpt_id": "EX-ZH01-06",
+          "quote": "图5 (a) 显示，TED1/3@Zr-TBAPy和Zr-TBAPy的N2等温线同时具有I (a) 型和IV (a) 型等温线的特征",
+          "locator": "PDF p.4, 3.4 孔道结构"
         }
       ]
     },
@@ -210,6 +291,21 @@
           "excerpt_id": "EX-ZH02-06",
           "quote": "Key words： metal-organic skeleton；mesoporous silica；synergistic effect；CO2 capture；adsorption isotherms；",
           "locator": "PDF p.11, 英文关键词"
+        },
+        {
+          "excerpt_id": "EX-ZH02-07",
+          "quote": "Langmuir方程主要基于4个假设：（1）吸附为单层吸附；（2）吸附为定位吸附；",
+          "locator": "PDF p.3, 1.4 吸附等温线方程"
+        },
+        {
+          "excerpt_id": "EX-ZH02-08",
+          "quote": "Freundlich方程的适用范围比Langmuir方程更广一些，尤其适用于非均匀表面上的多层非理想吸附行为。",
+          "locator": "PDF p.3, 1.4 吸附等温线方程"
+        },
+        {
+          "excerpt_id": "EX-ZH02-09",
+          "quote": "（3）物理吸附作用力使得CO2附着在材料表面；",
+          "locator": "PDF p.7, 2.2 吸附机理分析"
         }
       ]
     },
@@ -239,6 +335,16 @@
           "excerpt_id": "EX-ZH03-03",
           "quote": "A comparative study of the specific surface area and pore structure of different shales and their kerogens.",
           "locator": "PDF p.1, 英文引用格式"
+        },
+        {
+          "excerpt_id": "EX-ZH03-04",
+          "quote": "一直持续到相对压力接近1.0时吸附量急剧上升,也未呈现吸附饱和的现象,这表明在吸附氮气的过程中发生了毛细凝聚的现象,显示页岩中含有一定量的中大孔.",
+          "locator": "PDF p.4, 2.2 页岩及干酪根氮气吸附/脱附曲线"
+        },
+        {
+          "excerpt_id": "EX-ZH03-05",
+          "quote": "页岩样品吸附曲线和脱附曲线在压力较高部分不重合形成滞后回线,根据国际纯粹与应用化学联合会(IUPAC)对滞后回线类型的划分,所有样品的滞后回线都显示为H3型",
+          "locator": "PDF p.4, 2.2 页岩及干酪根氮气吸附/脱附曲线"
         }
       ]
     }

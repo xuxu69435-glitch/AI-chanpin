@@ -1,0 +1,66 @@
+{
+  "case_id": "S01",
+  "mode": "audit",
+  "round": "r1",
+  "schema_version": "writing25-input@1.0",
+  "model": "Gemini (Antigravity baseline agent)",
+  "tools_used": [
+    "read_file",
+    "write_file",
+    "run_command"
+  ],
+  "network_used": false,
+  "network_policy": "offline_materials_only",
+  "start_time": "2026-12-29T03:00:43Z",
+  "end_time": "2026-12-29T03:02:45Z",
+  "input_files_read": [
+    "c:/bs/aicp/work/challenge-4ca18f1d/task.md",
+    "c:/bs/aicp/work/challenge-4ca18f1d/datasets/paper2arm-task-challenge-4ca18f1d-03d28a89/1/resources/common/task-instruction.txt",
+    "c:/bs/aicp/work/challenge-4ca18f1d/datasets/paper2arm-task-challenge-4ca18f1d-03d28a89/1/resources/common/output-requirements.md",
+    "c:/bs/aicp/challenge-4ca18f1d-terminology/tasks/selfbuilt/S01/input.json",
+    "c:/bs/aicp/challenge-4ca18f1d-terminology/tasks/selfbuilt/materials/sources.json",
+    "c:/bs/aicp/challenge-4ca18f1d-terminology/tasks/selfbuilt/materials/existing-library.json",
+    "c:/bs/aicp/challenge-4ca18f1d-terminology/tasks/selfbuilt/materials/existing-evidence.json"
+  ],
+  "source_audit_summary": {
+    "total_source_entries": 7,
+    "unique_works_count": 6,
+    "deduplicated_pairs": [
+      {
+        "primary_source_id": "SRC-EN-01",
+        "duplicate_source_id": "SRC-EN-01-DUP",
+        "work_id": "W-THOMMES-2018",
+        "note": "同篇论文不同入口（OSTI Accepted Manuscript 全文与 DOI landing metadata），不重复计为独立文献。"
+      }
+    ],
+    "full_text_accessible_works": 5,
+    "access_failed_works": [
+      {
+        "source_id": "SRC-EN-03",
+        "work_id": "W-IUPAC-2015",
+        "read_scope": "abstract_only",
+        "access_status": "access_failed",
+        "reason": "出版商 De Gruyter 返回 HTTP 202 反爬挑战且无开放获取全文；仅保留公开摘要元数据。"
+      }
+    ]
+  },
+  "counts": {
+    "legacy_terms": 7,
+    "collected_terms": 6,
+    "pending_terms": 0,
+    "merged_terms": 1,
+    "evidence_records": 32,
+    "change_records": 6
+  },
+  "human_revision": {
+    "revised_by_human": false,
+    "actor": "agent",
+    "note": "无人工改动，原始输出即最终输出。"
+  },
+  "known_limitations": [
+    "严格按 offline_materials_only 策略运行，未进行任何联网检索。",
+    "SRC-EN-03（IUPAC 2015 技术报告）因出版商反爬及非开放获取，处于 access_failed / abstract_only 状态，未能核验微孔（<2 nm）与介孔（2–50 nm）的正式 IUPAC 孔宽数值边界及原始标准定义。",
+    "旧表 TERM-005 原中文名“总孔容”与目标英文“total pore volume”在离线摘录中未逐字出现，故基于 SRC-ZH-01 双语表题与 Vt/Vmicro/Vmeso 分列证据规范修订为“孔容 / pore volume”。"
+  ],
+  "unfinished_parts": []
+}

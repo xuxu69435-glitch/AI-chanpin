@@ -8,7 +8,7 @@ import json
 import re
 import sys
 from pathlib import Path
-from typing import Any
+from typing import Any, Dict, List, Optional, Set, Tuple
 
 REQUIRED_FILES = [
     "terms.json",
@@ -46,6 +46,7 @@ EVIDENCE_REQUIRED_FIELDS = [
 
 VALID_SUPPORT_TYPES = {"term_usage", "definition", "bilingual_mapping"}
 VALID_ISSUE_STATES = {"accessible", "missing", "unread", "access_failed", "concept_mismatch"}
+VALID_REVIEW_STATUSES = {"unreviewed", "self_checked"}
 
 
 def normalize_ws(text: str) -> str:
@@ -53,7 +54,7 @@ def normalize_ws(text: str) -> str:
     return re.sub(r"\s+", "", text or "")
 
 
-def load_json(path: Path, errors: list[str]) -> Any:
+def load_json(path: Path, errors: List[str]) -> Any:
     try:
         return json.loads(path.read_text(encoding="utf-8"))
     except Exception as exc:
@@ -61,13 +62,22 @@ def load_json(path: Path, errors: list[str]) -> Any:
         return None
 
 
-def collect_material_corpus(input_json_path: Path) -> list[str]:
-    """Collect normalized text snippets from input.json's source_index and source-cards/."""
-    corpus: list[str] = []
-    base = input_json_path.parent
+def load_input_config(input_json_path: Optional[Path]) -> Optional[Dict[str, Any]]:
+    if input_json_path is None or not input_json_path.is_file():
+        return None
     try:
-        cfg = json.loads(input_json_path.read_text(encoding="utf-8"))
+        data = json.loads(input_json_path.read_text(encoding="utf-8"))
+        return data if isinstance(data, dict) else None
     except Exception:
+        return None
+
+
+def collect_material_corpus(input_json_path: Path) -> List[str]:
+    """Collect normalized text snippets from input.json's source_index and source-cards/."""
+    corpus: List[str] = []
+    base = input_json_path.parent
+    cfg = load_input_config(input_json_path)
+    if cfg is None:
         return corpus
 
     source_index = cfg.get("source_index")
@@ -92,23 +102,50 @@ def collect_material_corpus(input_json_path: Path) -> list[str]:
     return corpus
 
 
-def collect_fulltext_corpus(sources_text_dir: Path) -> list[tuple[str, str]]:
-    docs: list[tuple[str, str]] = []
+def collect_expected_request_ids(input_json_path: Path) -> Optional[List[str]]:
+    """Return expected request_ids when input.json is in maintain mode with change_requests."""
+    cfg = load_input_config(input_json_path)
+    if cfg is None:
+        return None
+    if cfg.get("mode") != "maintain":
+        return None
+    cr_rel = cfg.get("change_requests")
+    if not isinstance(cr_rel, str) or not cr_rel.strip():
+        return None
+    cr_path = (input_json_path.parent / cr_rel).resolve()
+    if not cr_path.is_file():
+        return None
+    try:
+        cr_data = json.loads(cr_path.read_text(encoding="utf-8"))
+    except Exception:
+        return None
+    reqs = cr_data.get("requests") if isinstance(cr_data, dict) else None
+    if not isinstance(reqs, list):
+        return None
+    out: List[str] = []
+    for item in reqs:
+        if isinstance(item, dict) and item.get("request_id"):
+            out.append(str(item["request_id"]))
+    return out
+
+
+def collect_fulltext_corpus(sources_text_dir: Path) -> List[Tuple[str, str]]:
+    docs: List[Tuple[str, str]] = []
     if sources_text_dir.is_dir():
         for fp in sorted(sources_text_dir.glob("*.txt")):
             docs.append((fp.name, normalize_ws(fp.read_text(encoding="utf-8", errors="ignore"))))
     return docs
 
 
-def check_quote_in_corpus(quote: str, corpus_texts: list[str]) -> bool:
+def check_quote_in_corpus(quote: str, corpus_texts: List[str]) -> bool:
     q = normalize_ws(quote)
     if not q:
         return False
     return any(q in doc for doc in corpus_texts)
 
 
-def validate_sources_only(sources_file: Path, sources_text_dir: Path) -> dict[str, Any]:
-    errors: list[str] = []
+def validate_sources_only(sources_file: Path, sources_text_dir: Path) -> Dict[str, Any]:
+    errors: List[str] = []
     data = load_json(sources_file, errors)
     fulltexts = collect_fulltext_corpus(sources_text_dir)
     docs = [t for _, t in fulltexts]
@@ -117,6 +154,8 @@ def validate_sources_only(sources_file: Path, sources_text_dir: Path) -> dict[st
     if isinstance(data, dict) and isinstance(data.get("sources"), list):
         for src in data["sources"]:
             sid = src.get("source_id", "<unknown>")
+            if src.get("access_status") == "access_failed" and src.get("read_scope") == "full_text":
+                errors.append(f"Source {sid} has access_status='access_failed' but claims read_scope='full_text'")
             for ex in src.get("excerpts", []):
                 total += 1
                 q = ex.get("quote", "")
@@ -140,11 +179,11 @@ def validate_sources_only(sources_file: Path, sources_text_dir: Path) -> dict[st
 
 def validate_case(
     case_dir: Path,
-    materials_input: Path | None = None,
-    sources_text_dir: Path | None = None,
-) -> dict[str, Any]:
-    errors: list[str] = []
-    warnings: list[str] = []
+    materials_input: Optional[Path] = None,
+    sources_text_dir: Optional[Path] = None,
+) -> Dict[str, Any]:
+    errors: List[str] = []
+    warnings: List[str] = []
 
     present_files = 0
     for fname in REQUIRED_FILES:
@@ -166,9 +205,9 @@ def validate_case(
             errors.append("summary.md is empty or too short (< 30 chars)")
 
     # 1. Validate sources.json
-    source_ids: set[str] = set()
-    work_ids: set[str] = set()
-    excerpt_map: dict[tuple[str, str], str] = {}
+    source_ids: Set[str] = set()
+    work_ids: Set[str] = set()
+    excerpt_map: Dict[Tuple[str, str], str] = {}
     if isinstance(sources_data, dict) and isinstance(sources_data.get("sources"), list):
         for idx, src in enumerate(sources_data["sources"]):
             if not isinstance(src, dict):
@@ -188,9 +227,12 @@ def validate_case(
             acc = src.get("access_status")
             if acc is not None and acc not in VALID_ISSUE_STATES:
                 errors.append(f"Invalid access_status '{acc}' in source {sid}")
+            read_scope = str(src.get("read_scope", ""))
+            if acc == "access_failed" and read_scope == "full_text":
+                errors.append(f"Source {sid} has access_status='access_failed' but claims read_scope='full_text'")
             excerpts = src.get("excerpts")
             if isinstance(excerpts, list):
-                seen_ex: set[str] = set()
+                seen_ex: Set[str] = set()
                 for eidx, ex in enumerate(excerpts):
                     if not isinstance(ex, dict):
                         errors.append(f"source {sid} excerpts[{eidx}] must be an object")
@@ -209,12 +251,12 @@ def validate_case(
         errors.append("sources.json must contain a 'sources' list")
 
     # 2. Validate terms.json & pending.json
-    all_term_ids: set[str] = set()
-    collected_term_ids: set[str] = set()
-    pending_term_ids: set[str] = set()
-    referenced_ev_ids: list[tuple[str, str]] = []
+    all_term_ids: Set[str] = set()
+    collected_term_ids: Set[str] = set()
+    pending_term_ids: Set[str] = set()
+    referenced_ev_ids: List[Tuple[str, str]] = []
 
-    def check_term_list(data: Any, fname: str, expected_status: str, bucket: set[str]) -> int:
+    def check_term_list(data: Any, fname: str, expected_status: str, bucket: Set[str]) -> int:
         if not isinstance(data, dict) or not isinstance(data.get("terms"), list):
             errors.append(f"{fname} must contain a 'terms' list")
             return 0
@@ -238,8 +280,16 @@ def validate_case(
                 errors.append(f"{fname} {tid} status must be '{expected_status}', got {t.get('status')!r}")
             if not str(t.get("status_reason", "")).strip():
                 errors.append(f"{fname} {tid} must have non-empty status_reason")
-            if not isinstance(t.get("aliases"), list):
+            if "review_status" in t and t["review_status"] is not None:
+                if t["review_status"] not in VALID_REVIEW_STATUSES:
+                    errors.append(
+                        f"{fname} {tid} invalid review_status {t['review_status']!r}; allowed: {sorted(VALID_REVIEW_STATUSES)}"
+                    )
+            aliases = t.get("aliases")
+            if not isinstance(aliases, list):
                 errors.append(f"{fname} {tid} aliases must be a list")
+            elif not all(isinstance(a, str) for a in aliases):
+                errors.append(f"{fname} {tid} aliases items must all be strings")
             ev_ids = t.get("evidence_ids")
             if not isinstance(ev_ids, list):
                 errors.append(f"{fname} {tid} evidence_ids must be a list")
@@ -254,7 +304,8 @@ def validate_case(
     pending_count = check_term_list(pending_data, "pending.json", "pending", pending_term_ids)
 
     # 3. Validate changes.json
-    merged_or_archived_ids: set[str] = set()
+    merged_or_archived_ids: Set[str] = set()
+    covered_request_ids: Set[str] = set()
     changes_count = 0
     if isinstance(changes_data, dict) and isinstance(changes_data.get("changes"), list):
         changes_count = len(changes_data["changes"])
@@ -266,7 +317,20 @@ def validate_case(
             if not action:
                 errors.append(f"changes[{idx}] missing 'action'")
             if not str(ch.get("reason", "")).strip():
-                errors.append(f"changes[{idx}] missing 'reason'")
+                errors.append(f"changes[{idx}] missing non-empty 'reason'")
+            if "auto_detected" in ch and not isinstance(ch["auto_detected"], bool):
+                errors.append(f"changes[{idx}] 'auto_detected' must be a boolean")
+            if "request_id" in ch and ch["request_id"]:
+                if isinstance(ch["request_id"], str):
+                    covered_request_ids.add(ch["request_id"])
+                elif isinstance(ch["request_id"], list):
+                    for rid in ch["request_id"]:
+                        if rid:
+                            covered_request_ids.add(str(rid))
+            if "issue_type" in ch and ch["issue_type"] is not None and not isinstance(ch["issue_type"], str):
+                errors.append(f"changes[{idx}] 'issue_type' must be a string")
+            if "basis" in ch and ch["basis"] is not None and not isinstance(ch["basis"], str):
+                errors.append(f"changes[{idx}] 'basis' must be a string")
             if action in {"update", "merge", "move_to_pending"}:
                 if "before" not in ch or "after" not in ch:
                     errors.append(f"changes[{idx}] action '{action}' must include 'before' and 'after'")
@@ -279,8 +343,8 @@ def validate_case(
         errors.append("changes.json must contain a 'changes' list")
 
     # 4. Validate evidence.json & cross-references
-    evidence_ids: set[str] = set()
-    evidence_rows: list[dict[str, Any]] = []
+    evidence_ids: Set[str] = set()
+    evidence_rows: List[Dict[str, Any]] = []
     if isinstance(evidence_data, dict) and isinstance(evidence_data.get("evidence"), list):
         for idx, ev in enumerate(evidence_data["evidence"]):
             if not isinstance(ev, dict):
@@ -331,10 +395,27 @@ def validate_case(
     else:
         errors.append("run-log.json must be a JSON object")
 
-    # 6. Optional material quote check
+    # 6. Optional material quote check + target_term_count warning + maintain request coverage
     material_checked = 0
     material_matched = 0
+    request_coverage: Optional[float] = None
     if materials_input is not None:
+        cfg = load_input_config(materials_input)
+        if cfg is not None:
+            ttc = cfg.get("target_term_count")
+            if isinstance(ttc, int) and ttc > 0 and collected_count > ttc:
+                warnings.append(
+                    f"Collected terms ({collected_count}) exceed target_term_count ({ttc}); consider moving overflow candidates to summary.md deferred list."
+                )
+
+        expected_rids = collect_expected_request_ids(materials_input)
+        if expected_rids:
+            matched_rids = [rid for rid in expected_rids if rid in covered_request_ids]
+            request_coverage = round(len(matched_rids) / len(expected_rids), 4)
+            for rid in expected_rids:
+                if rid not in covered_request_ids:
+                    errors.append(f"Maintain mode missing change record for request_id '{rid}'")
+
         mcorpus = collect_material_corpus(materials_input)
         for ev in evidence_rows:
             material_checked += 1
@@ -373,6 +454,7 @@ def validate_case(
             "evidence_records": len(evidence_rows),
             "changes_records": changes_count,
             "evidence_link_rate": round(link_rate, 4),
+            "request_coverage": request_coverage,
             "material_quote_match_rate": round(mat_rate, 4) if mat_rate is not None else None,
             "fulltext_quote_match_rate": round(ft_rate, 4) if ft_rate is not None else None,
         },

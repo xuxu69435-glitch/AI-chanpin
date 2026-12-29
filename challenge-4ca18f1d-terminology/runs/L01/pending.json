@@ -1,0 +1,59 @@
+{
+  "terms": [
+    {
+      "term_id": "TERM-P01",
+      "zh": "IUPAC孔宽数值分类界限",
+      "en": "IUPAC pore width classification thresholds",
+      "subfield": "孔尺度与孔径分布",
+      "definition": "IUPAC 关于微孔、介孔与大孔的正式数值孔宽分界标准及 BET 线性区一致性准则（待标准原文核实）。",
+      "usage_boundary": "严禁在未获取权威标准原文时凭记忆硬写精确数值边界；当前仅在离线全文中核实了介孔毛细凝聚回滞临界值（> 4 nm）。",
+      "aliases": [
+        "IUPAC pore size classification",
+        "孔宽边界"
+      ],
+      "evidence_ids": [
+        "EV-L01-077"
+      ],
+      "status": "pending",
+      "status_reason": "access_failed：SRC-EN-03（Thommes et al. 2015, doi:10.1515/pac-2014-1117）因出版商 HTTP 202 反爬且无 OA 全文（read_scope=abstract_only），故精确 IUPAC 孔宽数值分界与 BET 详细一致性准则暂入 pending 待补证。",
+      "review_status": "self_checked"
+    },
+    {
+      "term_id": "TERM-P02",
+      "zh": "孔阻塞（待核中文规范译名）",
+      "en": "pore blocking",
+      "subfield": "吸附表征曲线",
+      "definition": "介孔网络脱附过程中宽孔体受狭窄孔颈限制而延迟蒸发的非平衡脱附机制，发生时应选用吸附支计算孔径分布。",
+      "usage_boundary": "当前仅由英文综述 SRC-EN-01 提供英文机理与分支选择边界，离线中文文献未出现毛细脱附语境下的“孔阻塞/孔堵塞”规范对应。",
+      "aliases": [
+        "孔堵塞",
+        "pore-blocking"
+      ],
+      "evidence_ids": [
+        "EV-L01-078"
+      ],
+      "status": "pending",
+      "status_reason": "missing：具备英文机理证据（SRC-EN-01），但离线中文文献中缺失毛细脱附语境下的中文对应实证（单语证据不足，按规则暂入 pending）。",
+      "review_status": "self_checked"
+    },
+    {
+      "term_id": "TERM-P03",
+      "zh": "空化脱附（待核中文规范译名）",
+      "en": "cavitation",
+      "subfield": "吸附表征曲线",
+      "definition": "当孔颈直径小于特定临界尺寸时，孔体内自发成核产生气泡并导致孔体排空而孔颈仍保持液相充满的脱附机制。",
+      "usage_boundary": "英文综述 SRC-EN-01 给出了清晰物理定义，但离线中文文献未出现对应中文术语（“空化”或“空穴效应”尚待中文学术文献核实）。",
+      "aliases": [
+        "空化",
+        "空穴效应",
+        "cavitation-controlled evaporation"
+      ],
+      "evidence_ids": [
+        "EV-L01-079"
+      ],
+      "status": "pending",
+      "status_reason": "missing：具备英文明确定义（SRC-EN-01），但离线中文文献缺失对应中文规范表达证据（单语证据不足，按规则暂入 pending）。",
+      "review_status": "self_checked"
+    }
+  ]
+}

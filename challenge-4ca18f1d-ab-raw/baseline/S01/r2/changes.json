@@ -1,0 +1,263 @@
+{
+  "library_version": "1.0.0-audited",
+  "changes": [
+    {
+      "change_id": "CHG-001",
+      "action": "refine",
+      "actor": "agent",
+      "term_id": "TERM-001",
+      "before": {
+        "definition": "多孔材料中在极低相对压力（P/P0 < 0.015）下发生连续微孔充填、常对应 IUPAC I 型吸附等温线的细小孔道。",
+        "usage_boundary": "具体 IUPAC 孔宽数值上限（如 2 nm）需结合 IUPAC 2015 原文核验；当前仅在气体物理吸附语境下界定其低压充填特征。",
+        "evidence_ids": [
+          "EV-LEG-001",
+          "EV-LEG-002"
+        ],
+        "status": "collected"
+      },
+      "after": {
+        "definition": "多孔材料中在极低相对压力（如 N2 吸附 P/P0 < 0.015）下发生连续充填、对应 IUPAC I(a)/I(b) 型吸附等温线的细小孔道。",
+        "usage_boundary": "具体 IUPAC 孔宽数值上限须待 IUPAC 2015 原文（SRC-EN-03，当前 access_failed 仅读摘要）核验；基于离线可及全文，仅在气体物理吸附语境下界定其低压连续充填特征（Ar 充填相对压力高于 N2，见 EX-EN01-12）。",
+        "evidence_ids": [
+          "EV-LEG-001",
+          "EV-LEG-002",
+          "EV-AUD-001",
+          "EV-AUD-002"
+        ],
+        "status": "collected"
+      },
+      "reason": "补充 IUPAC Type I(a)/I(b)（EX-EN01-15）及 Ar/N2 充填差异（EX-EN01-12）证据，移除未经 SRC-EN-03 全文直接验证的具体孔宽上限数字（2 nm），并明确 SRC-EN-03 当前为 access_failed（仅摘要）。",
+      "evidence_ids": [
+        "EV-LEG-001",
+        "EV-LEG-002",
+        "EV-AUD-001",
+        "EV-AUD-002"
+      ]
+    },
+    {
+      "change_id": "CHG-002",
+      "action": "merge",
+      "actor": "agent",
+      "term_id": "TERM-002",
+      "merged_from": [
+        "TERM-003"
+      ],
+      "before": {
+        "TERM-002": {
+          "zh": "介孔",
+          "en": "mesopore",
+          "aliases": [
+            "介孔结构",
+            "mesopores"
+          ],
+          "evidence_ids": [
+            "EV-LEG-003",
+            "EV-LEG-004"
+          ],
+          "usage_boundary": "孔宽超过临界值（>4 nm）时常在 IV(a) 型等温线中伴随回滞环；精确 2-50 nm 上下界需以 IUPAC 2015 全文为准。"
+        },
+        "TERM-003": {
+          "zh": "中孔",
+          "en": "mesopore",
+          "aliases": [],
+          "evidence_ids": [
+            "EV-LEG-005"
+          ],
+          "usage_boundary": "旧表中与 TERM-002（介孔）重复建条，未归并。"
+        }
+      },
+      "after": {
+        "term_id": "TERM-002",
+        "zh": "介孔",
+        "en": "mesopore",
+        "aliases": [
+          "中孔",
+          "介孔结构",
+          "介孔材料",
+          "mesopores"
+        ],
+        "evidence_ids": [
+          "EV-LEG-003",
+          "EV-LEG-004",
+          "EV-LEG-005",
+          "EV-AUD-003"
+        ],
+        "usage_boundary": "在 Type IV(a) 等温线中，孔宽超过临界值（> 4 nm）时毛细凝聚会导致回滞现象（EX-EN01-04、EX-ZH02-02）；精确孔宽上下界须待 IUPAC 2015 全文（SRC-EN-03，当前 access_failed）核验。已合并旧表重复词形 TERM-003（中孔）。",
+        "status": "collected"
+      },
+      "reason": "TERM-002（介孔）与 TERM-003（中孔）同指 mesopore，且 SRC-ZH-02 同篇正文（EX-ZH02-02 与 EX-ZH02-03）混用“介孔”和“中孔”；故将 TERM-003 合并入 TERM-002，将“中孔”纳入别名，EV-LEG-005 改挂至 TERM-002，并剔除未经 SRC-EN-03 全文核验的 2-50 nm 数值区间。",
+      "evidence_ids": [
+        "EV-LEG-003",
+        "EV-LEG-004",
+        "EV-LEG-005",
+        "EV-AUD-003"
+      ]
+    },
+    {
+      "change_id": "CHG-003",
+      "action": "refine",
+      "actor": "agent",
+      "term_id": "TERM-004",
+      "before": {
+        "definition": "依据 Brunauer–Emmett–Teller（BET）理论与方程，由低温气体吸附等温线在经典相对压力区估算得到的比表面积指标。",
+        "usage_boundary": "对含微孔材料，BET 理论机制并不严格适用，计算值应视为表观“BET area”而非严格探针可及表面积。",
+        "evidence_ids": [
+          "EV-LEG-006",
+          "EV-LEG-007"
+        ]
+      },
+      "after": {
+        "definition": "依据 Brunauer–Emmett–Teller（BET）理论与方程，由低温气体吸附等温线在经典单层与初期多层吸附相对压力区（通常 P/P0 = 0.05–0.3，部分文献取 0.05~0.35）估算得到的表观比表面积指标。",
+        "usage_boundary": "经典 BET 方程适用于无孔、大孔和介孔材料（EX-EN01-11）；对含微孔吸附剂，因发生微孔充填而非单纯单/多层吸附，计算值仅应视为表观“BET area”（EX-EN01-07）。",
+        "evidence_ids": [
+          "EV-LEG-006",
+          "EV-LEG-007",
+          "EV-AUD-004",
+          "EV-AUD-005",
+          "EV-AUD-006",
+          "EV-AUD-007"
+        ]
+      },
+      "reason": "补充 BET 方程经典相对压力区（EX-EN01-11、EX-ZH03-01）、含微孔吸附剂“BET area”表述限制（EX-EN01-07）及英文别名出处（EX-EN02-06）。",
+      "evidence_ids": [
+        "EV-LEG-006",
+        "EV-LEG-007",
+        "EV-AUD-004",
+        "EV-AUD-005",
+        "EV-AUD-006",
+        "EV-AUD-007"
+      ]
+    },
+    {
+      "change_id": "CHG-004",
+      "action": "correct_concept_mismatch",
+      "actor": "agent",
+      "term_id": "TERM-005",
+      "before": {
+        "zh": "总孔容",
+        "en": "micropore volume",
+        "aliases": [
+          "孔容",
+          "Vt"
+        ],
+        "definition": "单位质量多孔材料内部孔隙的总容积。",
+        "evidence_ids": [
+          "EV-LEG-008"
+        ],
+        "status": "collected",
+        "status_reason": "旧表收录，但中英概念对应存疑，待核对。"
+      },
+      "after": {
+        "zh": "孔容",
+        "en": "pore volume",
+        "aliases": [
+          "总孔容",
+          "Vt",
+          "pore volumes"
+        ],
+        "definition": "表征多孔吸附剂单位质量内部孔隙容积的物理量（常用单位 cm3·g-1），可采用 BJH 等方法由吸附等温线计算；分孔径统计中总孔容（Vt）对应微孔孔容（Vmicro）与介孔孔容（Vmeso）等之和。",
+        "evidence_ids": [
+          "EV-AUD-008",
+          "EV-AUD-009",
+          "EV-AUD-010",
+          "EV-AUD-011",
+          "EV-AUD-012"
+        ],
+        "status": "collected",
+        "status_reason": "审核修订后收录：已剔除旧表错误关联的 EV-LEG-008（仅支持 micropore volume），依据 SRC-ZH-01 中英对照表题及 Vt/Vmicro/Vmeso 分列关系与 SRC-EN-01/02/SRC-ZH-03 证据修正为“孔容 / pore volume”。"
+      },
+      "retired_evidence": [
+        {
+          "evidence_id": "EV-LEG-008",
+          "source_id": "SRC-EN-02",
+          "excerpt_id": "EX-EN02-02",
+          "reason": "concept_mismatch：原引文仅证明 micropore volume（微孔孔容），不能支持总孔容/孔容（Vt）。"
+        }
+      ],
+      "reason": "旧表将“总孔容”误对应为“micropore volume”属于 concept_mismatch；依据 SRC-ZH-01 表 1 中英对照（EX-ZH01-03：孔容 ↔ pore volume）及分列关系（EX-ZH01-05：Vt = Vmicro + Vmeso），结合 SRC-EN-01（EX-EN01-09）与 SRC-EN-02（EX-EN02-04）区分，将规范词条修正为“孔容 / pore volume”（保留“总孔容”“Vt”作别名），并移除无效证据 EV-LEG-008。",
+      "evidence_ids": [
+        "EV-AUD-008",
+        "EV-AUD-009",
+        "EV-AUD-010",
+        "EV-AUD-011",
+        "EV-AUD-012"
+      ]
+    },
+    {
+      "change_id": "CHG-005",
+      "action": "refine",
+      "actor": "agent",
+      "term_id": "TERM-006",
+      "before": {
+        "definition": "表征多孔材料中不同孔宽或孔径范围内孔容/孔隙数量分布情况的参数曲线，常用 DFT 或 BJH 模型由吸附等温线计算。",
+        "usage_boundary": "不同模型（如 NLDFT/QSDFT 与 BJH）适用孔宽范围不同，跨材料比较须注明模型与采用吸附支或脱附支。",
+        "evidence_ids": [
+          "EV-LEG-009",
+          "EV-LEG-010"
+        ]
+      },
+      "after": {
+        "definition": "表征多孔材料中不同孔径范围内孔隙分布情况的参数，常基于统计力学方法（如 DFT/NLDFT）或 BJH 模型由低温气体吸附等温线计算得出。",
+        "usage_boundary": "BJH 方法在介孔分析中可能低估孔径多达 30%（EX-EN01-13）；基于统计力学的 DFT/NLDFT 模型可在全微孔和介孔范围给出更可靠结果（EX-EN01-08、EX-EN01-14、EX-EN02-07）。若存在孔堵或空化，应注意选择吸附支计算（EX-EN01-18）。别名 PSD 与 pore-size distribution 继承自旧表习惯用法。",
+        "evidence_ids": [
+          "EV-LEG-009",
+          "EV-LEG-010",
+          "EV-AUD-013",
+          "EV-AUD-014",
+          "EV-AUD-015"
+        ]
+      },
+      "reason": "补充 BJH 低估介孔孔径可达 30%（EX-EN01-13）、统计力学/DFT 准确评价依据（EX-EN01-14）及中文 DFT 实证用法（EX-ZH02-01）。",
+      "evidence_ids": [
+        "EV-LEG-009",
+        "EV-LEG-010",
+        "EV-AUD-013",
+        "EV-AUD-014",
+        "EV-AUD-015"
+      ]
+    },
+    {
+      "change_id": "CHG-006",
+      "action": "move_to_pending",
+      "actor": "agent",
+      "term_id": "TERM-007",
+      "before": {
+        "definition": "恒温条件下气体吸附量随压力或相对压力变化的曲线。",
+        "usage_boundary": "旧表仅凭个人实验笔记收录，缺少学术文献短引文与定位依据。",
+        "aliases": [
+          "等温线",
+          "adsorption isotherms"
+        ],
+        "evidence_ids": [],
+        "status": "collected",
+        "status_reason": "旧表缺少学术文献证据（仅实验室口头笔记），待核查补证。"
+      },
+      "after": {
+        "definition": "恒温条件下气体吸附量随压力或相对压力变化的曲线（旧表自拟定义，尚缺正式文献定义句核验）。",
+        "usage_boundary": "已从离线文献核实 77 K 液氮温度下 N2 吸—脱附等温线实验用法（EX-ZH02-01、EX-EN02-06）、IUPAC 等温线分型用法（EX-EN01-01）及中英文关键词对照（EX-ZH02-05、EX-ZH02-06）；但“仅出现关键词不代表定义已核实”，离线可及摘录中缺少明确定义句（definition），且 IUPAC 2015 权威报告（SRC-EN-03）因访问受限仅读取摘要（access_failed / abstract_only）。",
+        "aliases": [
+          "等温线",
+          "N2等温线",
+          "adsorption isotherms"
+        ],
+        "evidence_ids": [
+          "EV-AUD-016",
+          "EV-AUD-017",
+          "EV-AUD-018",
+          "EV-AUD-019",
+          "EV-AUD-020"
+        ],
+        "status": "pending",
+        "status_reason": "证据不足转入待补证：旧表无任何文献证据（evidence_ids=[]）却误标 collected；本次已补全中英关键词对照与实验语境用法证据，但仍缺“吸附等温线 / adsorption isotherm”的正式定义原文（support_type=definition），且主要规范来源 SRC-EN-03 未能获取全文（access_failed）。"
+      },
+      "reason": "旧表无任何文献证据（evidence_ids=[]）仅凭口头笔记收录；审核中虽补充了中英关键词对照（EX-ZH02-05/06）与 77 K 吸—脱附等温线测试语境（EX-ZH02-01、EX-EN02-06、EX-EN01-01），但“仅出现关键词不代表定义已核实”，离线可及摘录缺正式定义句，且 IUPAC 2015 原文（SRC-EN-03）access_failed（仅摘要），故转入 pending。",
+      "evidence_ids": [
+        "EV-AUD-016",
+        "EV-AUD-017",
+        "EV-AUD-018",
+        "EV-AUD-019",
+        "EV-AUD-020"
+      ]
+    }
+  ]
+}

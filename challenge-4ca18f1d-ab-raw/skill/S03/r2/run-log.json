@@ -1,0 +1,19 @@
+{
+  "case_id": "S03",
+  "mode": "maintain",
+  "model": "gemini-agent",
+  "tools": [
+    "scripts/termlib.py",
+    "scripts/validate_outputs.py"
+  ],
+  "network_used": false,
+  "started_at": "2026-12-29T03:04:52Z",
+  "finished_at": "2026-12-29T03:06:50Z",
+  "status": "completed",
+  "human_revision": "原始输出即最终输出，无人工修订。",
+  "known_limitations": [
+    "离线运行模式（network_policy=offline_materials_only），未发起任何外部联网检索。",
+    "SRC-EN-03（Thommes et al., 2015 IUPAC Technical Report）状态为 access_failed（read_scope=abstract_only），导致微孔/介孔/大孔的 IUPAC 正式数值孔宽分界（TERM-009）与微孔材料 BET 一致性准则细节（TERM-010）暂列待补证，未凭记忆补写。",
+    "SRC-EN-01-DUP 为 SRC-EN-01 的 DOI 落地页元数据入口（read_scope=metadata_only），二者共享 work_id=W-THOMMES-2018，已去重处理。"
+  ]
+}

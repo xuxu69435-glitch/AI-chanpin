@@ -1,0 +1,143 @@
+{
+  "library_version": "1.0.0",
+  "terms": [
+    {
+      "term_id": "TERM-001",
+      "zh": "微孔",
+      "en": "micropore",
+      "subfield": "孔尺度与孔径分布",
+      "definition": "在物理吸附低相对压力区（如 N2 吸附 P/P0 < 0.015 或 0.00~0.02）发生连续微孔充填、并使材料呈现 IUPAC I 型（包括 I(a) 与 I(b) 型）吸附等温线特征的微细孔道结构。",
+      "usage_boundary": "因关键标准文献 SRC-EN-03（IUPAC 2015 报告）未能获取全文（access_failed），本条不补充具体的纳米孔宽数值上限；注意 Ar 与 N2 吸附的微孔充填相对压力区间存在差异，且含微孔材料的微孔孔容（Vmicro）需与总孔容（Vt）区分，BET 法测得的表面积亦仅作表观 BET area 解释。",
+      "aliases": [
+        "micropores",
+        "微孔结构"
+      ],
+      "evidence_ids": [
+        "EV-001",
+        "EV-002",
+        "EV-003",
+        "EV-004"
+      ],
+      "status": "collected",
+      "status_reason": "具备英文机理综述对低压连续微孔充填机制与 I(a)/I(b) 型等温线的直接界定（definition），以及中英文全文实证用法支撑。",
+      "review_status": "self_checked"
+    },
+    {
+      "term_id": "TERM-002",
+      "zh": "介孔",
+      "en": "mesopore",
+      "subfield": "孔尺度与孔径分布",
+      "definition": "通过多层吸附继而发生毛细凝聚机制进行充填、并对应 IUPAC IV(a) 或 IV(b) 型吸附等温线的孔道结构；当孔径超过临界尺寸（> 4 nm）时，在 IV(a) 型等温线中伴随回滞（迟滞回路）现象。",
+      "usage_boundary": "因 SRC-EN-03（IUPAC 2015 报告）未获取全文（access_failed），本条仅依据已读全文给出 > 4 nm 产生回滞的判别界限，不越界补写完整 IUPAC 介孔孔宽数值区间；中文文献中常见与同义词形“中孔”互换使用（如 SRC-ZH-02 同节混用“有序介孔材料”与“微孔和中孔”），本表统一归并至规范词形“介孔”。",
+      "aliases": [
+        "中孔",
+        "mesopores",
+        "介孔结构"
+      ],
+      "evidence_ids": [
+        "EV-005",
+        "EV-006",
+        "EV-007",
+        "EV-008",
+        "EV-009"
+      ],
+      "status": "collected",
+      "status_reason": "具备中英文全文对多层吸附—毛细凝聚充填机制、IV 型等温线及 > 4 nm 回滞条件的明确定义（definition），并覆盖“中孔”同义词形。",
+      "review_status": "self_checked"
+    },
+    {
+      "term_id": "TERM-003",
+      "zh": "孔径分布",
+      "en": "pore size distribution",
+      "subfield": "孔尺度与孔径分布",
+      "definition": "基于气体物理吸附等温线数据，采用密度泛函理论（DFT/NLDFT）或分子模拟等统计力学方法，或 Barrett–Joyner–Halenda（BJH）法反演计算得到的多孔材料孔隙尺寸分布表征。",
+      "usage_boundary": "需明确区分所采用的理论模型与适用孔尺度：统计力学方法（DFT/NLDFT）可在完整微孔与介孔范围内提供可靠孔径分布，而传统 BJH 法主要用于介孔分析（如 P/P0 = 0.06~0.99）且文献指出其可能低估孔径达 30%；存在孔阻塞或空化脱附时应谨慎选择等温线吸附分支进行计算。",
+      "aliases": [
+        "PSD",
+        "DFT pore size distribution"
+      ],
+      "evidence_ids": [
+        "EV-010",
+        "EV-011",
+        "EV-012",
+        "EV-013",
+        "EV-014"
+      ],
+      "status": "collected",
+      "status_reason": "具备中文图题直接中英对照（bilingual_mapping）及英文综述对 DFT 与 BJH 计算机制及误差边界的明确界定（definition）。",
+      "review_status": "self_checked"
+    },
+    {
+      "term_id": "TERM-004",
+      "zh": "BET比表面积",
+      "en": "BET surface area",
+      "subfield": "孔容与表面积",
+      "definition": "在单层及多层吸附起始相对压力区间（经典范围为 P/P0 = 0.05–0.3，部分文献采用 0.05~0.35）内，利用 Brunauer–Emmett–Teller（BET）吸附理论方程由气体物理吸附等温线估算得到的多孔材料表面积指标。",
+      "usage_boundary": "经典 BET 方程（P/P0 = 0.05–0.3）适用于无孔、大孔及介孔材料；对于含微孔吸附剂，因低相对压力区存在微孔充填过程，计算结果仅应视为表观“BET area”，不可直接等同于探针分子可及的真实物理表面积。",
+      "aliases": [
+        "比表面积",
+        "BET area",
+        "BET specific surface area",
+        "specific surface area"
+      ],
+      "evidence_ids": [
+        "EV-015",
+        "EV-016",
+        "EV-017",
+        "EV-018",
+        "EV-019"
+      ],
+      "status": "collected",
+      "status_reason": "具备中英对照表题直接映射（bilingual_mapping）以及中英文全文对 BET 方程适用相对压力区间与微孔表观面积边界的明确定义（definition）。",
+      "review_status": "self_checked"
+    },
+    {
+      "term_id": "TERM-005",
+      "zh": "孔容",
+      "en": "pore volume",
+      "subfield": "孔容与表面积",
+      "definition": "单位质量多孔材料所具有的孔隙体积（常用单位 cm3·g-1 或 cm3/g），在实验表征中可进一步按孔尺度拆分为总孔容（Vt）、微孔孔容（Vmicro）与介孔孔容（Vmeso），或结合 BJH 法等在特定相对压力范围（如 P/P0 = 0.06~0.99）求算。",
+      "usage_boundary": "须严格区分总孔容（pore volume / total pore volume, Vt）与分孔尺度子指标微孔孔容（micropore volume, Vmicro）、介孔孔容（mesopore volume, Vmeso），严禁将“孔容/总孔容”错配为“micropore volume”；引用数据时需标明统计口径与计算模型。",
+      "aliases": [
+        "总孔容",
+        "Vt",
+        "total pore volume"
+      ],
+      "evidence_ids": [
+        "EV-020",
+        "EV-021",
+        "EV-022",
+        "EV-023",
+        "EV-024"
+      ],
+      "status": "collected",
+      "status_reason": "具备中英对照表题直接映射（bilingual_mapping）、表 1 对 Vt/Vmicro/Vmeso 口径的定量区分及中英文计算方法界定（definition）。",
+      "review_status": "self_checked"
+    },
+    {
+      "term_id": "TERM-006",
+      "zh": "滞后回线",
+      "en": "hysteresis loop",
+      "subfield": "吸附表征曲线",
+      "definition": "气体物理吸附过程中，吸附曲线与脱附曲线在相对压力较高区域（如 Ar、N2 在各自沸点下 P/P0 ≥ ca. 0.4，或较大介孔 > 4 nm 发生毛细凝聚时）不重合而形成的封闭回路；按 IUPAC 分类可分为 H2(a)、H2(b)、H3、H4 等型别，用于分辨平衡蒸发/脱附、孔阻塞及空化脱附机制。",
+      "usage_boundary": "主要出现于孔宽超过临界值（> 4 nm）的介孔毛细凝聚体系（如 IV(a) 型等温线）或含介孔的多级孔材料；在出现孔阻塞或空化脱附时，须注意选择吸附分支而非脱附分支计算孔径分布。中文文献中常见“回滞环”“迟滞回路”同义写法。",
+      "aliases": [
+        "回滞环",
+        "迟滞回路",
+        "hysteresis"
+      ],
+      "evidence_ids": [
+        "EV-025",
+        "EV-026",
+        "EV-027",
+        "EV-028",
+        "EV-029",
+        "EV-030",
+        "EV-031"
+      ],
+      "status": "collected",
+      "status_reason": "具备中英文全文对吸—脱附曲线不重合形成机理、临界孔径（> 4 nm）及脱附分支选择边界的明确定义（definition），并涵盖“滞后回线”“回滞环”“迟滞回路”三类规范中文别名。",
+      "review_status": "self_checked"
+    }
+  ]
+}
