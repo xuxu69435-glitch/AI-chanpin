@@ -1,0 +1,181 @@
+{
+    "case_id":  "example",
+    "status":  "completed",
+    "outputs":  {
+                    "data_csv":  "examples/example_output/data.csv",
+                    "figure_svg":  "examples/example_output/figure.svg",
+                    "result_json":  "examples/example_output/result.json"
+                },
+    "inputs":  {
+                   "image":  "example_plot.png (regenerable via bench/make_cases.py --only example)",
+                   "image_sha256":  "062af6f71cccfbc342f158425761a76688b7a832b6f024adda27eaccb81f4030",
+                   "meta":  "examples/example_meta.json",
+                   "meta_sha256":  "68bad3a72c5173fb834603bc4d6ffa03170aad8dc6ea95eb7016bbd3ff4bce4e",
+                   "case":  null
+               },
+    "calibration":  {
+                        "image_size_px":  [
+                                              816,
+                                              552
+                                          ],
+                        "background_rgb":  [
+                                               255,
+                                               255,
+                                               255
+                                           ],
+                        "frame_px":  {
+                                         "x_left":  64.0,
+                                         "x_right":  787.0,
+                                         "y_top":  44.0,
+                                         "y_bottom":  482.0,
+                                         "has_top_spine":  true,
+                                         "has_right_spine":  true
+                                     },
+                        "x_axis":  {
+                                       "type":  "linear",
+                                       "label":  "Time (min)",
+                                       "method":  "tick_ransac_ols",
+                                       "slope_px_per_u":  72.31428571428572,
+                                       "intercept_px":  64.09523809523813,
+                                       "detected_ticks_px":  [
+                                                                 64.0,
+                                                                 209.0,
+                                                                 353.0,
+                                                                 498.0,
+                                                                 643.0,
+                                                                 787.0
+                                                             ],
+                                       "matched_ticks":  [
+                                                             {
+                                                                 "value":  0.0,
+                                                                 "px":  64.0
+                                                             },
+                                                             {
+                                                                 "value":  2.0,
+                                                                 "px":  209.0
+                                                             },
+                                                             {
+                                                                 "value":  4.0,
+                                                                 "px":  353.0
+                                                             },
+                                                             {
+                                                                 "value":  6.0,
+                                                                 "px":  498.0
+                                                             },
+                                                             {
+                                                                 "value":  8.0,
+                                                                 "px":  643.0
+                                                             },
+                                                             {
+                                                                 "value":  10.0,
+                                                                 "px":  787.0
+                                                             }
+                                                         ],
+                                       "residual_px":  0.264,
+                                       "range_data":  [
+                                                          -0.0013170025023052409,
+                                                          9.996707493744237
+                                                      ]
+                                   },
+                        "y_axis":  {
+                                       "type":  "linear",
+                                       "label":  "Uptake (mmol/g)",
+                                       "method":  "tick_ransac_ols",
+                                       "slope_px_per_u":  -87.62857142857143,
+                                       "intercept_px":  481.9047619047619,
+                                       "detected_ticks_px":  [
+                                                                 44.0,
+                                                                 131.0,
+                                                                 219.0,
+                                                                 307.0,
+                                                                 394.0,
+                                                                 482.0
+                                                             ],
+                                       "matched_ticks":  [
+                                                             {
+                                                                 "value":  0.0,
+                                                                 "px":  482.0
+                                                             },
+                                                             {
+                                                                 "value":  1.0,
+                                                                 "px":  394.0
+                                                             },
+                                                             {
+                                                                 "value":  2.0,
+                                                                 "px":  307.0
+                                                             },
+                                                             {
+                                                                 "value":  3.0,
+                                                                 "px":  219.0
+                                                             },
+                                                             {
+                                                                 "value":  4.0,
+                                                                 "px":  131.0
+                                                             },
+                                                             {
+                                                                 "value":  5.0,
+                                                                 "px":  44.0
+                                                             }
+                                                         ],
+                                       "residual_px":  0.264,
+                                       "range_data":  [
+                                                          -0.0010868383871315862,
+                                                          4.99728290403217
+                                                      ]
+                                   }
+                    },
+    "series":  [
+                   {
+                       "name":  "298 K",
+                       "color":  "#1f77b4",
+                       "type":  "line",
+                       "matched_pixels":  3143,
+                       "threshold_used":  70.0,
+                       "point_count":  600,
+                       "interpolated_ratio":  0.0183,
+                       "x_coverage":  0.9848,
+                       "confidence":  "high",
+                       "confidence_reason":  "clean color match, stable calibration, and complete curve/bar extraction"
+                   },
+                   {
+                       "name":  "323 K",
+                       "color":  "#d62728",
+                       "type":  "line",
+                       "matched_pixels":  3384,
+                       "threshold_used":  70.0,
+                       "point_count":  600,
+                       "interpolated_ratio":  0.0,
+                       "x_coverage":  0.9931,
+                       "confidence":  "high",
+                       "confidence_reason":  "clean color match, stable calibration, and complete curve/bar extraction"
+                   }
+               ],
+    "warnings":  [
+                     "series \u0027298 K\u0027: filtered 34 legend-sample run(s) adjacent to legend text.",
+                     "series \u0027323 K\u0027: filtered 34 legend-sample run(s) adjacent to legend text."
+                 ],
+    "errors":  [
+
+               ],
+    "uncertainty":  {
+                        "statement":  "恢复结果是对图片的视觉估读，不等于找回已经丢失的原始测量记录。数值精度受像素分辨率、抗锯齿、压缩伪影及曲线遮挡影响。",
+                        "calibration_residual_px":  {
+                                                        "x":  0.264,
+                                                        "y":  0.264
+                                                    },
+                        "low_confidence_series":  [
+
+                                                  ]
+                    },
+    "software":  {
+                     "python":  "3.12.16",
+                     "image_decoder":  "builtin-png",
+                     "script":  "digitize.py",
+                     "version":  "1.0.0"
+                 },
+    "runtime_s":  1.219,
+    "unfilled_contract_fields":  [
+
+                                 ],
+    "example_notice":  "示例输出：由合成示例图（可通过 bench/make_cases.py --only example 复现）实际运行 digitize.py 生成，非平台正式测试结果。"
+}

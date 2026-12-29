@@ -1,0 +1,44 @@
+{
+  "case_id": "example",
+  "title": "Adsorption Kinetic Curves at Two Temperatures",
+  "x_axis": {
+    "label": "Time (min)",
+    "type": "linear",
+    "min": 0.0,
+    "max": 10.0,
+    "ticks": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10
+    ]
+  },
+  "y_axis": {
+    "label": "Uptake (mmol/g)",
+    "type": "linear",
+    "min": 0.0,
+    "max": 5.0,
+    "ticks": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "series": [
+    {
+      "name": "298 K",
+      "color": "#1f77b4",
+      "type": "line"
+    },
+    {
+      "name": "323 K",
+      "color": "#d62728",
+      "type": "line"
+    }
+  ]
+}
