@@ -7,8 +7,9 @@
 | 赛题名称 | Challenge ID | 作品目录 | 独立分支 | 提交状态 | 平台得分 |
 |---|---|---|---|---|---|
 | 科研写作｜专业领域中英术语库建设 | `challenge-4ca18f1d` | [`challenge-4ca18f1d-terminology/`](./challenge-4ca18f1d-terminology/) | `task/challenge-4ca18f1d-terminology` | 已提交（Attempt `#185864`） | **82.00 / 100** |
-| 科研写作｜去除稿件中的冗余防御性表达 | `challenge-44dab433` | [`challenge-44dab433-dedefensive-edit/`](./challenge-44dab433-dedefensive-edit/) | `task/challenge-44dab433-dedefensive-edit` | 已提交（Attempt `#185867`） | 评测中 |
-| 科研写作｜讨论起草中的冗余防御性表达预防 | `challenge-b54a152b` | [`challenge-b54a152b-dedefensive-draft/`](./challenge-b54a152b-dedefensive-draft/) | `task/challenge-b54a152b-dedefensive-draft` | 准备提交 | 待评测 |
+| 科研写作｜去除稿件中的冗余防御性表达 | `challenge-44dab433` | [`challenge-44dab433-dedefensive-edit/`](./challenge-44dab433-dedefensive-edit/) | `task/challenge-44dab433-dedefensive-edit` | 已提交（Attempt `#185867`） | **78.60 / 100** |
+| 科研写作｜讨论起草中的冗余防御性表达预防 | `challenge-b54a152b` | [`challenge-b54a152b-dedefensive-draft/`](./challenge-b54a152b-dedefensive-draft/) | `task/challenge-b54a152b-dedefensive-draft` | 已提交（Attempt `#185868`） | **68.67 / 100** |
+| 科研绘图｜曲线图片的数据恢复与可编辑重绘 | `challenge-c429b75d` | [`challenge-c429b75d-curve-digitize/`](./challenge-c429b75d-curve-digitize/) | `task/challenge-c429b75d-curve-digitize` | 已提交（Attempt 待填） | 评测中 |
 
 ## 仓库规范
 
