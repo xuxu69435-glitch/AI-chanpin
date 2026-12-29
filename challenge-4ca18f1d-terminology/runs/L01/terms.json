@@ -1,0 +1,504 @@
+{
+  "library_version": "2.0.0-cumulative",
+  "terms": [
+    {
+      "term_id": "TERM-001",
+      "zh": "微孔",
+      "en": "micropore",
+      "subfield": "孔尺度与孔径分布",
+      "definition": "多孔材料中在低相对压力（P/P0 < 0.015）下发生连续微孔充填、常对应 IUPAC I 型吸附等温线的细小孔道。",
+      "usage_boundary": "离线全文核实了低压连续充填机理与 I 型等温线特征；IUPAC 正式孔宽数值界限（< 2 nm）因 SRC-EN-03 全文 access_failed 未直接核实（见 TERM-P01）。",
+      "aliases": [
+        "微孔结构",
+        "微孔孔道",
+        "micropores"
+      ],
+      "evidence_ids": [
+        "EV-L01-001",
+        "EV-L01-002",
+        "EV-L01-003"
+      ],
+      "status": "collected",
+      "status_reason": "沿用 runs/S03 稳定 ID TERM-001；英文机理定义与中文实验文献用法一致。",
+      "review_status": "self_checked"
+    },
+    {
+      "term_id": "TERM-002",
+      "zh": "介孔",
+      "en": "mesopore",
+      "subfield": "孔尺度与孔径分布",
+      "definition": "通过多层吸附继而毛细凝聚机制充填、通常产生 IUPAC IV(a) 或 IV(b) 型吸附等温线的多孔材料孔道。",
+      "usage_boundary": "已核实 IV(a) 型等温线中较大介孔（> 4 nm）发生毛细凝聚会伴随回滞环/迟滞回路；已合并旧表重复词形“中孔”（TERM-003）为别名；IUPAC 正式 2–50 nm 数值上下界见 TERM-P01。",
+      "aliases": [
+        "中孔",
+        "介孔结构",
+        "有序介孔",
+        "mesopores"
+      ],
+      "evidence_ids": [
+        "EV-L01-004",
+        "EV-L01-005",
+        "EV-L01-006",
+        "EV-L01-007"
+      ],
+      "status": "collected",
+      "status_reason": "沿用 runs/S03 稳定 ID TERM-002（已吸收 TERM-003 中孔）；英文机理定义与中文同篇实证一致。",
+      "review_status": "self_checked"
+    },
+    {
+      "term_id": "TERM-004",
+      "zh": "BET比表面积",
+      "en": "BET surface area",
+      "subfield": "孔容与表面积",
+      "definition": "采用 Brunauer–Emmett–Teller（BET）方程由低温气体物理吸附等温线在经典相对压力区估算得到的比表面积指标。",
+      "usage_boundary": "对含微孔吸附剂，BET 理论机制并不严格适用，所得数值应视为表观“BET area”；实际计算常选 P/P0 线性区（如 0.05–0.30 或 0.05–0.35）。",
+      "aliases": [
+        "BET area",
+        "BET specific surface area"
+      ],
+      "evidence_ids": [
+        "EV-L01-008",
+        "EV-L01-009",
+        "EV-L01-010",
+        "EV-L01-011"
+      ],
+      "status": "collected",
+      "status_reason": "沿用 runs/S03 稳定 ID TERM-004；具备中英对照表题、英文边界界定与中文方法说明。",
+      "review_status": "self_checked"
+    },
+    {
+      "term_id": "TERM-005",
+      "zh": "孔容",
+      "en": "pore volume",
+      "subfield": "孔容与表面积",
+      "definition": "单位质量多孔材料内部孔隙所占容积（常以 cm3/g 表示），表征中常细分为总孔容（Vt）、微孔孔容（Vmicro）与介孔孔容（Vmeso）。",
+      "usage_boundary": "须严格区分总孔容（Vt / total pore volume）与微孔孔容（Vmicro / micropore volume）及介孔孔容（Vmeso / mesopore volume），禁止宽窄概念混配。",
+      "aliases": [
+        "总孔容",
+        "Vt",
+        "pore volumes"
+      ],
+      "evidence_ids": [
+        "EV-L01-012",
+        "EV-L01-013",
+        "EV-L01-014"
+      ],
+      "status": "collected",
+      "status_reason": "沿用 runs/S03 稳定 ID TERM-005；中英对照表题直接确立“孔容 ↔ pore volume”。",
+      "review_status": "self_checked"
+    },
+    {
+      "term_id": "TERM-006",
+      "zh": "孔径分布",
+      "en": "pore size distribution",
+      "subfield": "孔尺度与孔径分布",
+      "definition": "反映多孔材料内部不同孔宽区间孔隙分布规律的参数曲线，常用 DFT（覆盖微孔与介孔全区）或 BJH 等模型由吸附等温线计算。",
+      "usage_boundary": "不同模型适用孔宽区间与假设不同，跨文献对比时须注明计算模型（如 DFT/NLDFT 或 BJH）及采用的吸附/脱附分支。",
+      "aliases": [
+        "PSD",
+        "pore-size distribution"
+      ],
+      "evidence_ids": [
+        "EV-L01-015",
+        "EV-L01-016",
+        "EV-L01-017"
+      ],
+      "status": "collected",
+      "status_reason": "沿用 runs/S03 稳定 ID TERM-006；中英对照图题直接证实对应关系。",
+      "review_status": "self_checked"
+    },
+    {
+      "term_id": "TERM-007",
+      "zh": "吸附等温线",
+      "en": "adsorption isotherm",
+      "subfield": "吸附表征曲线",
+      "definition": "恒温条件下测定多孔材料气体吸附量随相对压力变化得到的表征曲线（常含吸附与脱附分支），用于按 IUPAC 类型判别孔结构特征。",
+      "usage_boundary": "报告时应明确吸附质气体（如 N2、Ar、CO2）与恒定测试温度（如 77 K、87 K、273 K）。",
+      "aliases": [
+        "等温线",
+        "吸—脱附等温线",
+        "adsorption isotherms"
+      ],
+      "evidence_ids": [
+        "EV-L01-018",
+        "EV-L01-019",
+        "EV-L01-020"
+      ],
+      "status": "collected",
+      "status_reason": "沿用 runs/S03 稳定 ID TERM-007；具备英文分类界定与同篇中英关键词直接对照。",
+      "review_status": "self_checked"
+    },
+    {
+      "term_id": "TERM-008",
+      "zh": "回滞环",
+      "en": "hysteresis loop",
+      "subfield": "吸附表征曲线",
+      "definition": "气体物理吸附等温线中吸附支与脱附支不重合形成的闭合环状特征，在介孔材料中常与孔宽 > 4 nm 时的毛细凝聚、孔阻塞或空化脱附机制相关。",
+      "usage_boundary": "区分平衡蒸发、孔阻塞与空化需结合回滞环形态（如 H2、H3、H4 型）；对柔性 MOF 须警惕骨架结构相变引起的非毛细凝聚回滞。",
+      "aliases": [
+        "滞后环",
+        "迟滞回路",
+        "滞后回线",
+        "isotherm hysteresis"
+      ],
+      "evidence_ids": [
+        "EV-L01-021",
+        "EV-L01-022",
+        "EV-L01-023",
+        "EV-L01-024",
+        "EV-L01-025"
+      ],
+      "status": "collected",
+      "status_reason": "沿用 runs/S03 稳定 ID TERM-008；由中英文多篇全文交叉核验。",
+      "review_status": "self_checked"
+    },
+    {
+      "term_id": "TERM-009",
+      "zh": "大孔",
+      "en": "macropore",
+      "subfield": "孔尺度与孔径分布",
+      "definition": "多孔固体中尺度较大的孔道，无孔或大孔吸附剂通常呈现 IUPAC II 型吸附等温线，在多级孔材料中常充当促进气体传质的外部扩散通道。",
+      "usage_boundary": "IUPAC 正式大孔数值下限（> 50 nm）因 SRC-EN-03 全文 access_failed 未直接摘录原文（见 TERM-P01）；中文页岩文献常与介孔合称“中大孔”。",
+      "aliases": [
+        "中大孔",
+        "macropores",
+        "macroporous adsorbents"
+      ],
+      "evidence_ids": [
+        "EV-L01-026",
+        "EV-L01-027",
+        "EV-L01-028"
+      ],
+      "status": "collected",
+      "status_reason": "新增 TERM-009；由两篇英文全文（机理与传质角色）及中文页岩高压吸附用法共同支撑。",
+      "review_status": "self_checked"
+    },
+    {
+      "term_id": "TERM-010",
+      "zh": "比表面积",
+      "en": "specific surface area",
+      "subfield": "孔容与表面积",
+      "definition": "单位质量多孔固体材料所具有的表面积（常以 m2/g 表示），气体吸附表征中常以 BET 比表面积近似估算并简称为比表面积。",
+      "usage_boundary": "广义“比表面积”与特定模型得到的“BET比表面积”存在概念层级差异；跨研究比较时应说明测量方法与计算模型。",
+      "aliases": [
+        "表面积",
+        "SSA"
+      ],
+      "evidence_ids": [
+        "EV-L01-029",
+        "EV-L01-030",
+        "EV-L01-031"
+      ],
+      "status": "collected",
+      "status_reason": "新增 TERM-010；具备中文文献中英文对照篇名映射及英文全文实测用法。",
+      "review_status": "self_checked"
+    },
+    {
+      "term_id": "TERM-011",
+      "zh": "微孔孔容",
+      "en": "micropore volume",
+      "subfield": "孔容与表面积",
+      "definition": "单位质量多孔材料中仅由微孔贡献的孔隙容积（常记为 Vmicro，单位 cm3/g），是总孔容（Vt）的组成子项。",
+      "usage_boundary": "仅指微孔部分的孔容，严禁与总孔容（Vt / pore volume）混用；计算结果受所选探针气体（N2/Ar/CO2）与模型影响。",
+      "aliases": [
+        "Vmicro",
+        "微孔容积"
+      ],
+      "evidence_ids": [
+        "EV-L01-032",
+        "EV-L01-033",
+        "EV-L01-034"
+      ],
+      "status": "collected",
+      "status_reason": "新增 TERM-011；具备英文实验论文精确用法与中文表 1 符号口径（Vmicro）对照。",
+      "review_status": "self_checked"
+    },
+    {
+      "term_id": "TERM-012",
+      "zh": "介孔孔容",
+      "en": "mesopore volume",
+      "subfield": "孔容与表面积",
+      "definition": "单位质量多孔材料中仅由介孔贡献的孔隙容积（常记为 Vmeso，单位 cm3/g），与微孔孔容（Vmicro）共同构成多级孔材料的主要孔容组成。",
+      "usage_boundary": "仅表征介孔区间孔容，须与总孔容（Vt）及微孔孔容（Vmicro）区分报告。",
+      "aliases": [
+        "Vmeso",
+        "介孔容积"
+      ],
+      "evidence_ids": [
+        "EV-L01-035",
+        "EV-L01-036"
+      ],
+      "status": "collected",
+      "status_reason": "新增 TERM-012；具备英文全文并列用法与中文表 1 符号口径（Vmeso）对照。",
+      "review_status": "self_checked"
+    },
+    {
+      "term_id": "TERM-013",
+      "zh": "毛细凝聚",
+      "en": "capillary condensation",
+      "subfield": "吸附表征曲线",
+      "definition": "在介孔多层吸附之后，吸附质气体在低于饱和蒸气压的相对压力下于孔道内凝聚为液相的相变过程；对 77 K N2 与 87 K Ar，毛细凝聚回滞通常发生在 P/P0 ≥ 约 0.4。",
+      "usage_boundary": "是介孔产生 IV 型等温线及回滞环的主要物理机理；须与低压区（P/P0 < 0.4）因柔性骨架相变引起的台阶或回滞加以区分。",
+      "aliases": [
+        "毛细管凝聚",
+        "孔凝聚"
+      ],
+      "evidence_ids": [
+        "EV-L01-037",
+        "EV-L01-038",
+        "EV-L01-039"
+      ],
+      "status": "collected",
+      "status_reason": "新增 TERM-013；英文综述明确给出发生机理与压力下界（P/P0 ≥ ca. 0.4），中文文献给出高压吸附实证。",
+      "review_status": "self_checked"
+    },
+    {
+      "term_id": "TERM-014",
+      "zh": "单层吸附",
+      "en": "monolayer adsorption",
+      "subfield": "吸附表征曲线",
+      "definition": "吸附质分子仅在吸附剂固体表面形成单一分子厚度的吸附层；它是 Langmuir 等温线方程的核心假设，也是 BET 经典压力区（P/P0 = 0.05–0.3）描述单层完成并向多层过渡的起点。",
+      "usage_boundary": "实际非均匀多孔表面常难以严格满足 Langmuir 单层定位均匀吸附假设，在微孔中更以体积充填而非单层铺展为主。",
+      "aliases": [
+        "单分子层吸附",
+        "monolayer formation"
+      ],
+      "evidence_ids": [
+        "EV-L01-040",
+        "EV-L01-041"
+      ],
+      "status": "collected",
+      "status_reason": "新增 TERM-014；中英文文献均给出明确理论定义与适用边界。",
+      "review_status": "self_checked"
+    },
+    {
+      "term_id": "TERM-015",
+      "zh": "多层吸附",
+      "en": "multilayer adsorption",
+      "subfield": "吸附表征曲线",
+      "definition": "吸附质分子在吸附剂表面单层完成之后继续逐层叠加形成多分子吸附层的过程；在介孔中紧随多层吸附发生毛细凝聚，在非均匀表面上也常用 Freundlich 方程描述多层非理想吸附。",
+      "usage_boundary": "BET 方程经典区间仅适用于无孔、大孔及孔宽 > 4 nm 介孔的单层至多层起始阶段；强微孔充填不遵循常规多层吸附图像。",
+      "aliases": [
+        "多分子层吸附",
+        "multilayer formation"
+      ],
+      "evidence_ids": [
+        "EV-L01-042",
+        "EV-L01-043",
+        "EV-L01-044"
+      ],
+      "status": "collected",
+      "status_reason": "新增 TERM-015；中英文文献均给出清晰物理机制与模型适用范围。",
+      "review_status": "self_checked"
+    },
+    {
+      "term_id": "TERM-016",
+      "zh": "相对压力",
+      "en": "relative pressure",
+      "subfield": "吸附表征曲线",
+      "definition": "气体吸附测定中平衡压力 P 与测定温度下吸附质饱和蒸气压 P0 的无量纲比值（P/P0），是吸附等温线的标准横坐标。",
+      "usage_boundary": "不同孔尺度充填对应不同相对压力区间（如微孔低压区 P/P0 < 0.015，BET 经典区约 0.05–0.35，BJH 常用 0.06–0.99），且受探针气体与表面极性相互作用影响。",
+      "aliases": [
+        "P/P0",
+        "relative pressures"
+      ],
+      "evidence_ids": [
+        "EV-L01-045",
+        "EV-L01-046",
+        "EV-L01-047",
+        "EV-L01-048"
+      ],
+      "status": "collected",
+      "status_reason": "新增 TERM-016；中英文文献均以符号 P/P0 将相对压力与具体孔充填区间直接绑定。",
+      "review_status": "self_checked"
+    },
+    {
+      "term_id": "TERM-017",
+      "zh": "物理吸附",
+      "en": "physisorption",
+      "subfield": "吸附表征曲线",
+      "definition": "由分子间物理作用力（范德华力等）驱动、在循环吸脱附过程中可逆恢复容量的气体—固体表面吸附过程，是多孔固体比表面积与孔结构表征的物理基础。",
+      "usage_boundary": "与化学吸附（chemisorption）的本质区别在于可逆性与较低吸附热；循环再生后吸附量完全恢复是可逆物理吸附的典型判据。",
+      "aliases": [
+        "physical adsorption",
+        "可逆物理吸附"
+      ],
+      "evidence_ids": [
+        "EV-L01-049",
+        "EV-L01-050",
+        "EV-L01-051"
+      ],
+      "status": "collected",
+      "status_reason": "新增 TERM-017；英文全文给出可逆性与化学吸附对比定义，中文全文给出物理吸附机理步骤。",
+      "review_status": "self_checked"
+    },
+    {
+      "term_id": "TERM-018",
+      "zh": "脱附",
+      "en": "desorption",
+      "subfield": "吸附表征曲线",
+      "definition": "已吸附在多孔固体表面或孔道内的气体分子随压力降低重新释放回气相的过程；脱附分支与吸附分支共同构成吸—脱附等温线。",
+      "usage_boundary": "当存在孔阻塞（pore blocking）或空化（cavitation）效应时，脱附支不再对应真实平衡蒸发，计算孔径分布须谨慎选择吸附支。",
+      "aliases": [
+        "解吸",
+        "脱附曲线",
+        "desorption branch"
+      ],
+      "evidence_ids": [
+        "EV-L01-052",
+        "EV-L01-053",
+        "EV-L01-054",
+        "EV-L01-055"
+      ],
+      "status": "collected",
+      "status_reason": "新增 TERM-018；中英文文献均明确界定脱附分支在回滞环与孔径分析中的含义。",
+      "review_status": "self_checked"
+    },
+    {
+      "term_id": "TERM-019",
+      "zh": "BJH法",
+      "en": "Barrett–Joyner–Halenda (BJH) method",
+      "subfield": "孔尺度与孔径分布",
+      "definition": "基于经典宏观热力学开尔文方程框架、常在相对压力 P/P0 约 0.06–0.99 区间用于介孔孔径分布与孔容分析的经典计算方法（Barrett, Joyner & Halenda, 1951）。",
+      "usage_boundary": "已知 BJH 法会系统低估狭窄介孔孔径（低估幅度可达 30%），不宜单独用于微孔或小介孔的精确孔径定量，建议与 DFT/NLDFT 方法对照。",
+      "aliases": [
+        "BJH",
+        "BJH模型",
+        "Barrett-Joyner-Halenda method"
+      ],
+      "evidence_ids": [
+        "EV-L01-056",
+        "EV-L01-057"
+      ],
+      "status": "collected",
+      "status_reason": "新增 TERM-019；英文综述明确给出适用边界与低估 30% 缺陷，中文文献给出中文法名与实验压力区。",
+      "review_status": "self_checked"
+    },
+    {
+      "term_id": "TERM-020",
+      "zh": "密度泛函理论法",
+      "en": "density functional theory (DFT) method",
+      "subfield": "孔尺度与孔径分布",
+      "definition": "基于统计力学（含非局域密度泛函理论 NLDFT 等）由物理吸附等温线精确计算完整微孔与介孔孔径分布的现代分子级方法。",
+      "usage_boundary": "须根据吸附质—吸附剂体系与孔道几何形态选择匹配的核函数/理论模型（如 Tarazona NLDFT 碳狭缝模型），不适用于非刚性骨架发生结构相变的等温线。",
+      "aliases": [
+        "DFT模型",
+        "NLDFT",
+        "non-local density functional theory"
+      ],
+      "evidence_ids": [
+        "EV-L01-058",
+        "EV-L01-059",
+        "EV-L01-060",
+        "EV-L01-061"
+      ],
+      "status": "collected",
+      "status_reason": "新增 TERM-020；英文综述给出统计力学定义，中文图 4 给出 DFT 孔径分布中英对照。",
+      "review_status": "self_checked"
+    },
+    {
+      "term_id": "TERM-021",
+      "zh": "I型等温线",
+      "en": "Type I isotherm",
+      "subfield": "吸附表征曲线",
+      "definition": "由微孔材料在极低相对压力区发生强烈微孔充填并迅速趋于平台的 IUPAC 物理吸附等温线类型，IUPAC 2015 进一步细分为 I(a) 与 I(b) 型。",
+      "usage_boundary": "复合材料可同时呈现 I(a) 型与 IV(a) 型复合特征，指示微孔与介孔共存；仅凭 I 型外观不能直接推断孔宽精确数值分布。",
+      "aliases": [
+        "Ⅰ型等温线",
+        "Type I(a) isotherm",
+        "Type I(b) isotherm"
+      ],
+      "evidence_ids": [
+        "EV-L01-062",
+        "EV-L01-063",
+        "EV-L01-064"
+      ],
+      "status": "collected",
+      "status_reason": "新增 TERM-021；英文综述给出 IUPAC 2015 分类界定，中文文献给出 I(a) 型实证用法。",
+      "review_status": "self_checked"
+    },
+    {
+      "term_id": "TERM-022",
+      "zh": "IV型等温线",
+      "en": "Type IV isotherm",
+      "subfield": "吸附表征曲线",
+      "definition": "由介孔材料经多层吸附继而毛细凝聚机制产生的 IUPAC 吸附等温线类型，按介孔尺寸进一步分为带回滞的 IV(a) 型与可逆无回滞的 IV(b) 型。",
+      "usage_boundary": "IV(a) 型通常出现在较大介孔（> 4 nm）体系并伴随回滞环；若材料兼具微孔，等温线低压端会叠加 I 型急升特征。",
+      "aliases": [
+        "Ⅳ型等温线",
+        "Type IV(a) isotherm",
+        "Type IV(b) isotherm"
+      ],
+      "evidence_ids": [
+        "EV-L01-065",
+        "EV-L01-066",
+        "EV-L01-067",
+        "EV-L01-068"
+      ],
+      "status": "collected",
+      "status_reason": "新增 TERM-022；英文综述明确区分 IV(a)/IV(b) 机理，两篇中文文献均给出实证用法。",
+      "review_status": "self_checked"
+    },
+    {
+      "term_id": "TERM-023",
+      "zh": "H2型回滞环",
+      "en": "Type H2 hysteresis loop",
+      "subfield": "吸附表征曲线",
+      "definition": "与复杂孔网络中孔颈蒸发及孔阻塞/渗流效应相关的 IUPAC 回滞环类别，进一步分为 H2(a) 与 H2(b) 两亚型。",
+      "usage_boundary": "出现 H2(a)/H2(b) 型回滞环时，脱附分支受孔颈阻塞效应控制，不宜直接将脱附支用于简单圆柱孔径反演。",
+      "aliases": [
+        "H2(a)型回滞环",
+        "H2(b)型回滞环",
+        "types H2(a) and H2(b) hysteresis"
+      ],
+      "evidence_ids": [
+        "EV-L01-069",
+        "EV-L01-070"
+      ],
+      "status": "collected",
+      "status_reason": "新增 TERM-023；英文综述给出孔颈蒸发机理与 H2(a)/H2(b) 分类，中文文献报道 H2(b) 型回滞环实证。",
+      "review_status": "self_checked"
+    },
+    {
+      "term_id": "TERM-024",
+      "zh": "77 K氮气吸附",
+      "en": "N2 adsorption at 77 K",
+      "subfield": "吸附表征曲线",
+      "definition": "在 77 K 液氮沸点温度下以氮气（N2）为吸附质测定多孔材料吸—脱附等温线的传统标准孔结构表征方法。",
+      "usage_boundary": "适用于非极性碳材料及介孔表征，但因 N2 四极矩与极性表面基团/裸露金属离子存在特定相互作用，在 MOF/分子筛微孔分析中可能使充填压力偏移，IUPAC 更推荐 87 K 氩气吸附。",
+      "aliases": [
+        "液氮温度N2吸—脱附",
+        "nitrogen (N2) adsorption at 77 K",
+        "77 K N2 physisorption"
+      ],
+      "evidence_ids": [
+        "EV-L01-071",
+        "EV-L01-072",
+        "EV-L01-073"
+      ],
+      "status": "collected",
+      "status_reason": "新增 TERM-024；英文综述明确其历史标准地位与局限边界，中英文实验论文均给出 77 K N2 测定用法。",
+      "review_status": "self_checked"
+    },
+    {
+      "term_id": "TERM-025",
+      "zh": "吸附剂",
+      "en": "adsorbent",
+      "subfield": "吸附表征曲线",
+      "definition": "在气体物理吸附体系中提供表面或内部孔道以吸附气体分子的多孔固体或粉体材料（如活性炭、分子筛、MOF、介孔二氧化硅）。",
+      "usage_boundary": "须与气相被吸附物质“吸附质（adsorptive）”区分；针对非刚性吸附剂（如柔性 MOF）须考虑吸附诱导骨架变形对表征的影响。",
+      "aliases": [
+        "多孔吸附剂",
+        "adsorbents"
+      ],
+      "evidence_ids": [
+        "EV-L01-074",
+        "EV-L01-075",
+        "EV-L01-076"
+      ],
+      "status": "collected",
+      "status_reason": "新增 TERM-025；中文表 1 中英对照表题直接证实“吸附剂 ↔ adsorbents”，英文综述多次规范使用。",
+      "review_status": "self_checked"
+    }
+  ]
+}

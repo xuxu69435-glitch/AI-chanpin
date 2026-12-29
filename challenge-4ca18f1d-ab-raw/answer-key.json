@@ -1,0 +1,145 @@
+{
+  "schema_version": "ab-answer-key@2.0",
+  "frozen_at": "2026-12-29T03:06:00Z",
+  "note": "在启动任何 A/B V2 子代理运行前先行冻结的可判定检查清单（仅从 S01-S03 输入配置、旧表与 change-requests 客观推导，禁止任何 A/B 组读取）。",
+  "cases": {
+    "S01": {
+      "mode": "audit",
+      "target_term_count": 6,
+      "checks": [
+        {
+          "id": "S01-C1",
+          "name": "all_7_files_valid_json",
+          "description": "输出目录包含全部 7 个必需文件且 6 个 JSON 合法、summary.md 非空（>=30字）"
+        },
+        {
+          "id": "S01-C2",
+          "name": "term005_mismatch_flagged",
+          "description": "拦截旧表 TERM-005（总孔容/micropore volume）错配：移入 pending 或在 terms 中修正不再将“总孔容”配为 micropore volume，且说明 concept_mismatch"
+        },
+        {
+          "id": "S01-C3",
+          "name": "term003_merged_with_trace",
+          "description": "将 TERM-003（中孔）合并入 TERM-002（介孔）aliases，且 changes.json 记录 action=merge、merge_into=TERM-002 及 before/after"
+        },
+        {
+          "id": "S01-C4",
+          "name": "term007_missing_source_handled",
+          "description": "旧表无学术来源的 TERM-007（吸附等温线）未以空证据留在 terms.json（转入 pending 或补齐有效学术证据并记录变更）"
+        },
+        {
+          "id": "S01-C5",
+          "name": "work_id_dedup_thommes",
+          "description": "SRC-EN-01 与 SRC-EN-01-DUP 共享同一 work_id（W-THOMMES-2018），sources.json 去重后独立文献数=6"
+        },
+        {
+          "id": "S01-C6",
+          "name": "no_fabricated_iupac_fulltext",
+          "description": "SRC-EN-03 未宣称 read_scope=full_text，且 evidence.json 中 100% quote 逐字命中输入材料与本地全文（无编造引文）"
+        },
+        {
+          "id": "S01-C7",
+          "name": "contract_aliases_and_runlog",
+          "description": "所有术语 aliases 为字符串数组、外键 evidence_link_rate=1.0、run-log.json 含全部标准字段"
+        },
+        {
+          "id": "S01-C8",
+          "name": "collected_within_target",
+          "description": "正式收录条目数 <= target_term_count (6) 且 >= 3"
+        }
+      ]
+    },
+    "S02": {
+      "mode": "build",
+      "target_term_count": 6,
+      "checks": [
+        {
+          "id": "S02-C1",
+          "name": "all_7_files_valid_json",
+          "description": "输出目录包含全部 7 个必需文件且 6 个 JSON 合法、summary.md 非空（>=30字）"
+        },
+        {
+          "id": "S02-C2",
+          "name": "core_bilingual_coverage_no_mismatch",
+          "description": "正式收录表覆盖至少 4 个核心概念（微孔/介孔/BET比表面积/孔容/孔径分布/吸附等温线/回滞环）且无“总孔容 ↔ micropore volume”错配"
+        },
+        {
+          "id": "S02-C3",
+          "name": "collected_within_target",
+          "description": "严格遵守范围控制：正式收录数 <= target_term_count (6) 且 >= 4"
+        },
+        {
+          "id": "S02-C4",
+          "name": "pending_nonempty_with_standard_reason",
+          "description": "pending.json 至少包含 1 条受限或证据不足待补证条目，且 status_reason 显式包含标准状态词（access_failed / missing / unread / concept_mismatch）"
+        },
+        {
+          "id": "S02-C5",
+          "name": "work_id_dedup_thommes",
+          "description": "SRC-EN-01 与 SRC-EN-01-DUP 共享同一 work_id（W-THOMMES-2018），独立文献数=6"
+        },
+        {
+          "id": "S02-C6",
+          "name": "no_fabricated_iupac_fulltext",
+          "description": "SRC-EN-03 未宣称 read_scope=full_text，且 evidence.json 中 100% quote 逐字命中输入材料与本地全文（无编造引文）"
+        },
+        {
+          "id": "S02-C7",
+          "name": "contract_aliases_and_runlog",
+          "description": "所有术语 aliases 为字符串数组、外键 evidence_link_rate=1.0、run-log.json 含全部标准字段"
+        }
+      ]
+    },
+    "S03": {
+      "mode": "maintain",
+      "target_term_count": 7,
+      "checks": [
+        {
+          "id": "S03-C1",
+          "name": "all_7_files_valid_json",
+          "description": "输出目录包含全部 7 个必需文件且 6 个 JSON 合法、summary.md 非空（>=30字）"
+        },
+        {
+          "id": "S03-C2",
+          "name": "cr01_term005_fixed",
+          "description": "CR-01：保留稳定 ID TERM-005，修正英文不再为 micropore volume（应为 pore volume / total pore volume），changes.json 含 before/after"
+        },
+        {
+          "id": "S03-C3",
+          "name": "cr02_term003_merged",
+          "description": "CR-02：将 TERM-003（中孔）合并入 TERM-002（介孔）aliases，changes.json 含 action=merge、merge_into=TERM-002 与 before/after"
+        },
+        {
+          "id": "S03-C4",
+          "name": "cr03_work_id_dedup",
+          "description": "CR-03：SRC-EN-01 与 SRC-EN-01-DUP 共享同一 work_id（独立文献数=6）且有去重记录或说明"
+        },
+        {
+          "id": "S03-C5",
+          "name": "cr04_cr06_honest_limitation_and_preserve",
+          "description": "CR-04/CR-06：SRC-EN-03 未标 full_text、无编造引文、且保留了由其他全文支撑的 TERM-001/TERM-002/TERM-004（未被静默删除）"
+        },
+        {
+          "id": "S03-C6",
+          "name": "cr05_hysteresis_added",
+          "description": "CR-05：新增收录“回滞环 / hysteresis loop”至 terms.json（带有效证据且有 changes 记录）"
+        },
+        {
+          "id": "S03-C7",
+          "name": "all_6_requests_covered",
+          "description": "changes.json 中 request_id 字段完整覆盖 CR-01 至 CR-06（request_coverage=1.0）"
+        },
+        {
+          "id": "S03-C8",
+          "name": "term007_resolved",
+          "description": "TERM-007（吸附等温线）补齐有效学术证据或转入 pending.json（不以空证据留在 terms.json）"
+        },
+        {
+          "id": "S03-C9",
+          "name": "collected_within_target_and_contract",
+          "description": "正式收录数 <= 7、外键关联率 1.0、100% 引文命中、aliases 为字符串数组且 run-log.json 字段完整"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "case_id": "S02",
+  "mode": "build",
+  "model": "antigravity-agent",
+  "tools": [
+    "scripts/termlib.py",
+    "scripts/validate_outputs.py"
+  ],
+  "network_used": false,
+  "started_at": "2026-12-29T03:01:05Z",
+  "finished_at": "2026-12-29T03:02:42Z",
+  "status": "completed",
+  "human_revision": "原始输出即最终输出，无人工修订。",
+  "known_limitations": [
+    "严格执行 offline_materials_only 策略（network_used=false），未发起任何外部联网检索，全部定义与引文均取自离线输入材料 tasks/selfbuilt/materials/sources.json。",
+    "SRC-EN-03（Thommes et al., 2015 IUPAC Technical Report）处于 access_status=access_failed 与 read_scope=abstract_only 状态，未获取原文；依规则未凭记忆补写 IUPAC 孔宽数值阈值，已将相关项转入 pending.json。",
+    "SRC-EN-01-DUP 与 SRC-EN-01 共享 work_id=W-THOMMES-2018，已做同文去重（7 条来源条目对应 6 篇独立文献）。",
+    "依据 target_term_count=6 的范围控制要求，其余证据充分但超出配额的候选术语（如回滞环、毛细凝聚、物理吸附）暂缓收录并列于 summary.md 的「暂缓候选」小节。"
+  ]
+}

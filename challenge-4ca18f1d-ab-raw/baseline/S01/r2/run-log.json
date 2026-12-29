@@ -1,0 +1,61 @@
+{
+  "schema_version": "writing25-run-log@1.0",
+  "case_id": "S01",
+  "mode": "audit",
+  "domain": "材料科学",
+  "subfield": "多孔材料的气体吸附与孔结构表征",
+  "network_used": false,
+  "network_policy": "offline_materials_only",
+  "model": "Antigravity subagent (offline baseline session; exact model identifier not programmatically exposed in workspace)",
+  "tools_used": [
+    "read_file",
+    "write_file",
+    "run_command (python validation)"
+  ],
+  "started_at": "2026-12-29T03:04:36Z",
+  "finished_at": "2026-12-29T03:09:00Z",
+  "inputs_read": [
+    "c:/bs/aicp/work/challenge-4ca18f1d/task.md",
+    "c:/bs/aicp/work/challenge-4ca18f1d/datasets/paper2arm-task-challenge-4ca18f1d-03d28a89/1/resources/common/task-instruction.txt",
+    "c:/bs/aicp/work/challenge-4ca18f1d/datasets/paper2arm-task-challenge-4ca18f1d-03d28a89/1/resources/common/output-requirements.md",
+    "c:/bs/aicp/challenge-4ca18f1d-terminology/tasks/selfbuilt/S01/input.json",
+    "c:/bs/aicp/challenge-4ca18f1d-terminology/tasks/selfbuilt/materials/sources.json",
+    "c:/bs/aicp/challenge-4ca18f1d-terminology/tasks/selfbuilt/materials/existing-library.json",
+    "c:/bs/aicp/challenge-4ca18f1d-terminology/tasks/selfbuilt/materials/existing-evidence.json"
+  ],
+  "source_accounting": {
+    "total_source_entries": 7,
+    "distinct_works": 6,
+    "duplicate_work_entries": [
+      {
+        "work_id": "W-THOMMES-2018",
+        "source_ids": [
+          "SRC-EN-01",
+          "SRC-EN-01-DUP"
+        ],
+        "note": "同论文不同入口（OSTI 全文 vs DOI 元数据），不重复计为两篇独立文献。"
+      }
+    ],
+    "access_failed_sources": [
+      "SRC-EN-03"
+    ]
+  },
+  "counts": {
+    "input_legacy_terms": 7,
+    "collected_terms": 5,
+    "pending_terms": 1,
+    "merged_terms": 1,
+    "evidence_records": 29,
+    "change_records": 6
+  },
+  "human_revision": {
+    "performed": false,
+    "actor": "agent",
+    "note": "无人工改动；原始输出即最终输出。"
+  },
+  "known_limitations": [
+    "离线约束（offline_materials_only）下未联网检索或下载全文，仅依据输入 materials/sources.json 中已有短摘录与元数据开展核验。",
+    "SRC-EN-03（IUPAC 2015 Technical Report）在输入清单中标为 access_failed（HTTP 202 反爬且无开放获取全文，read_scope=abstract_only），导致微孔/介孔精确孔宽分界数值及“吸附等温线”权威定义句无法从该报告原文核验。",
+    "正式收录 5 条略低于 input.json 目标参考数 6 条，系因旧表 7 条中 TERM-003 归并入 TERM-002（实存 6 个独立概念），且 TERM-007 因缺乏正式定义原文转入待补证表，遵守不凑数原则。"
+  ]
+}

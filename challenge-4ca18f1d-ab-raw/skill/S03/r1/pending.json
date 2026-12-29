@@ -1,0 +1,40 @@
+{
+  "terms": [
+    {
+      "term_id": "TERM-009",
+      "zh": "IUPAC 孔宽数值分类界限",
+      "en": "IUPAC numerical pore-width classification thresholds",
+      "subfield": "孔尺度与孔径分布",
+      "definition": "待补证：依据 IUPAC 2015 物理吸附报告界定的微孔、介孔与大孔正式数值孔宽分界标准。",
+      "usage_boundary": "离线已获取全文（SRC-EN-01、SRC-ZH-01、SRC-ZH-02）仅给出微孔低压充填（P/P0 < 0.015）及介孔出现回滞环的临界宽（> 4 nm），未逐字载录微孔/介孔/大孔的完整正式数值分界；核心标准文献 SRC-EN-03（Thommes et al. 2015）仅获 OpenAlex 公开摘要，严禁凭模型记忆补写数值边界。",
+      "aliases": [
+        "pore width classification thresholds",
+        "孔宽分界"
+      ],
+      "evidence_ids": [
+        "EV-030"
+      ],
+      "status": "pending",
+      "status_reason": "access_failed：关键标准报告 SRC-EN-03（DOI: 10.1515/pac-2014-1117）因出版商 HTTP 202 反爬且无 OA 全文，read_scope 仅限 abstract_only，无法在离线材料中逐字核验 IUPAC 正式孔宽数值分界。",
+      "review_status": "self_checked"
+    },
+    {
+      "term_id": "TERM-010",
+      "zh": "BET 一致性准则",
+      "en": "BET consistency criteria",
+      "subfield": "孔容与表面积",
+      "definition": "待补证：依据 IUPAC 2015 物理吸附报告用于微孔及复杂多孔材料 BET 线性压力区间选取的定量一致性判据。",
+      "usage_boundary": "当前离线全文 SRC-EN-01 已说明含微孔吸附剂计算所得仅应视为表观“BET area”，并给出了经典区间 P/P0 = 0.05–0.3；但 IUPAC 2015 报告（SRC-EN-03）关于 BET 一致性准则的具体条款依赖未取得的正文，待获取全文后补证。",
+      "aliases": [
+        "Rouquerol consistency criteria",
+        "BET 线性区间一致性准则"
+      ],
+      "evidence_ids": [
+        "EV-031"
+      ],
+      "status": "pending",
+      "status_reason": "access_failed：SRC-EN-03（Thommes et al. 2015）全文获取失败（HTTP 202 反爬且无开放获取版本），仅获公开摘要，无法核验 BET 一致性准则原文条款。",
+      "review_status": "self_checked"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "case_id": "S01",
+  "mode": "audit",
+  "model": "Antigravity",
+  "tools": [
+    "scripts/termlib.py",
+    "scripts/validate_outputs.py"
+  ],
+  "network_used": false,
+  "started_at": "2026-12-29T03:04:55Z",
+  "finished_at": "2026-12-29T03:06:39Z",
+  "status": "completed",
+  "human_revision": "原始输出即最终输出，无人工修订。",
+  "known_limitations": [
+    "离线任务约束（network_policy=offline_materials_only，network_used=false）：仅使用 S01 输入包提供的 7 条来源摘录（按 work_id 去重后为 6 篇独立文献），未联网核查外部全文。",
+    "SRC-EN-03（Thommes et al., 2015 IUPAC Technical Report, work_id=W-IUPAC-2015）因出版商 HTTP 202 反爬且无开放获取全文，access_status=access_failed、read_scope=abstract_only；严禁凭记忆补写微孔/介孔/大孔具体纳米边界及 BET 一致性准则，相关界限已单列至 pending.json（TERM-008）。",
+    "SRC-EN-01-DUP 与 SRC-EN-01 共享同一 work_id=W-THOMMES-2018（DOI 10.1016/j.eng.2018.06.001），统计独立文献时已去重，未重复计篇。",
+    "审计后正式收录 4 条（少于范围上限 target_term_count=6）：原旧表 7 条中 1 条重复归并（TERM-003 -> TERM-002）、2 条移入待补证（TERM-005 concept_mismatch、TERM-007 missing_source），另因 SRC-EN-03 受限单列 1 条待补证（TERM-008），未为凑数编造新条目。"
+  ]
+}

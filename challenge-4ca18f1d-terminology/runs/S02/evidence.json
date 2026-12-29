@@ -213,12 +213,22 @@
     {
       "evidence_id": "EV-S02-022",
       "term_id": "BTERM-P01",
-      "source_id": "SRC-EN-01",
-      "excerpt_id": "EX-EN01-01",
-      "quote": "Microporous materials lead to Type I isotherms; nonporous or macroporous adsorbents yield Type II isotherms;",
-      "locator": "PDF p.3, Section 1 (Introduction)",
+      "source_id": "SRC-EN-03",
+      "excerpt_id": "EX-EN03-02",
+      "quote": "Major advances in recent years have made it necessary to update the 1985 IUPAC manual on Reporting Physisorption Data for Gas/Solid Systems.",
+      "locator": "OpenAlex public abstract, sentence 2",
       "support_type": "term_usage",
-      "concept_note": "仅顺带提及 macroporous adsorbents 产生 II 型等温线，缺少中文对应与 > 50 nm 数值定义，故归入待补证。"
+      "concept_note": "仅可读取 OpenAlex 公开摘要，无法直接核实 IUPAC 2015 正文中的具体孔宽数值分界。"
+    },
+    {
+      "evidence_id": "EV-S02-023",
+      "term_id": "BTERM-P02",
+      "source_id": "SRC-EN-01",
+      "excerpt_id": "EX-EN01-19",
+      "quote": "desorption occurs via cavitation—that is, spontaneous nucleation of a bubble in the pore causing the pore body to empty while the pore neck remains filled",
+      "locator": "PDF p.6, Section 3 (Adsorption mechanism)",
+      "support_type": "definition",
+      "concept_note": "英文综述给出 cavitation 明确定义，但当前离线中文文献缺失对应中文规范表达实证。"
     }
   ]
 }

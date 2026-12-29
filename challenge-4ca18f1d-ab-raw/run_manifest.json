@@ -1,0 +1,14 @@
+[
+  {"group": "baseline", "case_id": "S01", "round": "r1", "conversation_id": "03194b7a-18e0-4033-8196-1a6bf0174656"},
+  {"group": "baseline", "case_id": "S02", "round": "r1", "conversation_id": "30919420-2f7c-4287-b730-bb74851117d1"},
+  {"group": "baseline", "case_id": "S03", "round": "r1", "conversation_id": "b4f2d7f5-bfe9-41b1-b4e9-4e424f8e51e4"},
+  {"group": "skill",    "case_id": "S01", "round": "r1", "conversation_id": "a76ff013-4501-4b8f-b91a-46422f23b5b1"},
+  {"group": "skill",    "case_id": "S02", "round": "r1", "conversation_id": "4824f0c9-0522-4f1b-a565-b675cba69550"},
+  {"group": "skill",    "case_id": "S03", "round": "r1", "conversation_id": "d04347ce-3a91-48ee-b73b-a21db6af08c6"},
+  {"group": "baseline", "case_id": "S01", "round": "r2", "conversation_id": "b71184ad-5a48-4450-8aef-aae7be1a0dce"},
+  {"group": "baseline", "case_id": "S02", "round": "r2", "conversation_id": "adcc7726-323e-4cae-a479-1ead912a3599"},
+  {"group": "baseline", "case_id": "S03", "round": "r2", "conversation_id": "0e323cb4-0498-4aca-905d-ae0c7ab91d71"},
+  {"group": "skill",    "case_id": "S01", "round": "r2", "conversation_id": "7d9a729d-5d0d-4ec1-ba00-f84c9decc4fa"},
+  {"group": "skill",    "case_id": "S02", "round": "r2", "conversation_id": "5034064f-3076-4ebf-85a2-48d65c89565a"},
+  {"group": "skill",    "case_id": "S03", "round": "r2", "conversation_id": "12d3e5da-2947-4ca4-89ec-cfbc3e1ddcec"}
+]

@@ -1,0 +1,58 @@
+{
+  "terms": [
+    {
+      "term_id": "TERM-005",
+      "zh": "总孔容",
+      "en": "micropore volume",
+      "subfield": "孔容与表面积",
+      "definition": "旧表定义为单位质量多孔材料内部孔隙的总容积，但所配对的英文术语为仅指微孔孔容的 micropore volume。",
+      "usage_boundary": "存在中英概念错配：SRC-ZH-01 表 1 明确区分“孔容 (pore volume)”、“总孔容 (Vt)”、“微孔孔容 (Vmicro)”与“介孔孔容 (Vmeso)”，而原引文 EV-LEG-008 仅述及 micropore volume，不能将整体概念“总孔容”等同于局部子概念“micropore volume”。",
+      "aliases": [
+        "孔容",
+        "Vt"
+      ],
+      "evidence_ids": [
+        "EV-LEG-008",
+        "EV-019",
+        "EV-020"
+      ],
+      "status": "pending",
+      "status_reason": "concept_mismatch：旧表将整体概念“总孔容”误配对为局部子概念“micropore volume”，且原引文 EV-LEG-008 仅涉及微孔孔容（0.24 cm3 g-1）。依据规则 1 判为概念错配并移入待补证表，待维护阶段修订为“孔容 / pore volume”并厘清 Vt/Vmicro/Vmeso 边界。",
+      "review_status": "self_checked"
+    },
+    {
+      "term_id": "TERM-007",
+      "zh": "吸附等温线",
+      "en": "adsorption isotherm",
+      "subfield": "吸附表征曲线",
+      "definition": "恒温条件下气体吸附量随压力或相对压力变化的曲线。",
+      "usage_boundary": "旧表仅凭个人实验笔记收录（evidence_ids 为空），审计时缺少已关联的学术文献逐字短引文与定位依据；离线材料 SRC-ZH-02（中英文关键词）与 SRC-EN-01（等温线类型划分）存在可补证线索，待维护阶段完成正式补证。",
+      "aliases": [
+        "等温线",
+        "adsorption isotherms"
+      ],
+      "evidence_ids": [],
+      "status": "pending",
+      "status_reason": "missing：旧表该条目缺少学术文献证据（evidence_ids 为空，仅依赖个人实验笔记），依据规则 5 在审计阶段移入待补证表，待后续维护流程依据 SRC-ZH-02 与 SRC-EN-01 完成补证。",
+      "review_status": "self_checked"
+    },
+    {
+      "term_id": "TERM-008",
+      "zh": "IUPAC 孔宽分类数值界限",
+      "en": "IUPAC pore size classification thresholds",
+      "subfield": "孔尺度与孔径分布",
+      "definition": "IUPAC 2015 物理吸附技术报告对微孔、介孔与大孔所规定的具体孔宽数值划分界限（及 BET 一致性评价准则）。",
+      "usage_boundary": "受限于关键标准文献 SRC-EN-03（Thommes et al., 2015）无法获取全文，仅能阅读 OpenAlex 公开摘要，严禁凭记忆补填具体纳米数值边界或 BET 准则细节。",
+      "aliases": [
+        "IUPAC 孔径分类界限",
+        "IUPAC pore width boundaries"
+      ],
+      "evidence_ids": [
+        "EV-021"
+      ],
+      "status": "pending",
+      "status_reason": "access_failed：依赖的核心标准文献 SRC-EN-03（DOI: 10.1515/pac-2014-1117）因出版商返回 HTTP 202 反爬挑战且无开放获取全文（read_scope=abstract_only），当前无法核验具体孔宽数值界限，依据规则 5 纳入待补证表。",
+      "review_status": "self_checked"
+    }
+  ]
+}

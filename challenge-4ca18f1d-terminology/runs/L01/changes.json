@@ -1,0 +1,42 @@
+{
+  "changes": [
+    {
+      "change_id": "CHG-L01-001",
+      "action": "deduplicate_source",
+      "target_id": "SRC-EN-01-DUP",
+      "issue_type": "duplicate",
+      "basis": "SRC-EN-01 与 SRC-EN-01-DUP 拥有相同 DOI（10.1016/j.eng.2018.06.001）与 work_id（W-THOMMES-2018）。",
+      "before": {
+        "counted_as_independent_work": true
+      },
+      "after": {
+        "work_id": "W-THOMMES-2018",
+        "counted_as_independent_work": false
+      },
+      "reason": "按 work_id 去重同一论文的 OSTI 全文入口与 DOI 落地页入口，7 条来源记录对应 6 篇独立文献。",
+      "evidence_ids": [],
+      "actor": "agent"
+    },
+    {
+      "change_id": "CHG-L01-002",
+      "action": "assess_limitation",
+      "target_id": "SRC-EN-03",
+      "issue_type": "access_limitation",
+      "basis": "SRC-EN-03 状态为 access_status=access_failed、read_scope=abstract_only，无法读取正文数值标准。",
+      "before": {
+        "read_scope": "abstract_only",
+        "access_status": "access_failed"
+      },
+      "after": {
+        "read_scope": "abstract_only",
+        "access_status": "access_failed",
+        "pending_term_id": "TERM-P01"
+      },
+      "reason": "如实记录 SRC-EN-03 全文访问受限，将 IUPAC 精确孔宽数值界限记入 pending.json（TERM-P01），未凭记忆编造数值。",
+      "evidence_ids": [
+        "EV-L01-077"
+      ],
+      "actor": "agent"
+    }
+  ]
+}

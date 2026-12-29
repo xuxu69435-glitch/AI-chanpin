@@ -1,5 +1,5 @@
 {
-  "library_version": "1.0.0-maintained",
+  "library_version": "2.0.0-maintained",
   "terms": [
     {
       "term_id": "TERM-001",
@@ -8,10 +8,19 @@
       "subfield": "孔尺度与孔径分布",
       "definition": "多孔材料中在低相对压力（P/P0 < 0.015）下发生连续微孔充填、常对应 IUPAC I 型吸附等温线的细小孔道。",
       "usage_boundary": "离线全文核实了低压连续充填机理与 I 型等温线特征；IUPAC 正式孔宽数值界限（< 2 nm）因 SRC-EN-03 全文 access_failed 未在离线全文中直接核实，已转入 pending.json（TERM-P01）跟踪，不凭记忆补写。",
-      "aliases": ["微孔结构", "微孔孔道", "micropores"],
-      "evidence_ids": ["EV-S03-001", "EV-S03-002", "EV-S03-003"],
+      "aliases": [
+        "微孔结构",
+        "微孔孔道",
+        "micropores"
+      ],
+      "evidence_ids": [
+        "EV-S03-001",
+        "EV-S03-002",
+        "EV-S03-003"
+      ],
       "status": "collected",
-      "status_reason": "已有稳定条目，经 CR-04 核查孔宽边界并保留原 ID TERM-001。"
+      "status_reason": "已有稳定条目，经 CR-04 核查孔宽边界并保留原 ID TERM-001。",
+      "review_status": "self_checked"
     },
     {
       "term_id": "TERM-002",
@@ -20,10 +29,21 @@
       "subfield": "孔尺度与孔径分布",
       "definition": "通过多层吸附继而毛细凝聚机制充填、通常产生 IUPAC IV(a) 或 IV(b) 型吸附等温线的多孔材料孔道。",
       "usage_boundary": "已核实 IV(a) 型等温线中较大介孔（> 4 nm）发生毛细凝聚会伴随回滞环/迟滞回路；IUPAC 正式 2-50 nm 数值上下界因 SRC-EN-03 全文 access_failed 暂未直接核实（见 TERM-P01）。已吸收旧表 TERM-003（中孔）为同义别名。",
-      "aliases": ["中孔", "介孔结构", "有序介孔", "mesopores"],
-      "evidence_ids": ["EV-S03-004", "EV-S03-005", "EV-S03-006", "EV-S03-007"],
+      "aliases": [
+        "中孔",
+        "介孔结构",
+        "有序介孔",
+        "mesopores"
+      ],
+      "evidence_ids": [
+        "EV-S03-004",
+        "EV-S03-005",
+        "EV-S03-006",
+        "EV-S03-007"
+      ],
       "status": "collected",
-      "status_reason": "已有稳定条目，经 CR-02 合并重复词形 TERM-003（中孔）并经 CR-04 更新孔宽边界说明。"
+      "status_reason": "已有稳定条目，经 CR-02 合并重复词形 TERM-003（中孔）并经 CR-04 更新孔宽边界说明。",
+      "review_status": "self_checked"
     },
     {
       "term_id": "TERM-004",
@@ -32,10 +52,20 @@
       "subfield": "孔容与表面积",
       "definition": "采用 Brunauer–Emmett–Teller（BET）方程由低温气体物理吸附等温线估算得到的比表面积指标。",
       "usage_boundary": "对含微孔吸附剂，BET 理论机制并不严格适用，所得数值仅应视为表观“BET area”；实际估算常选 P/P0 经典线性区（如 0.05-0.35）。IUPAC 2015 详细一致性准则因 SRC-EN-03 全文 access_failed 暂未逐条摘录。",
-      "aliases": ["比表面积", "BET specific surface area", "BET area"],
-      "evidence_ids": ["EV-S03-008", "EV-S03-009", "EV-S03-010", "EV-S03-011"],
+      "aliases": [
+        "比表面积",
+        "BET specific surface area",
+        "BET area"
+      ],
+      "evidence_ids": [
+        "EV-S03-008",
+        "EV-S03-009",
+        "EV-S03-010",
+        "EV-S03-011"
+      ],
       "status": "collected",
-      "status_reason": "已有稳定条目，中英双语对照与边界依据充分，不因 SRC-EN-03 受限而删除。"
+      "status_reason": "已有稳定条目，中英双语对照与边界依据充分，不因 SRC-EN-03 受限而删除。",
+      "review_status": "self_checked"
     },
     {
       "term_id": "TERM-005",
@@ -44,10 +74,20 @@
       "subfield": "孔容与表面积",
       "definition": "单位质量多孔材料内部孔隙所占容积（常以 cm3/g 表示），表征中常细分为总孔容（Vt）、微孔孔容（Vmicro）和介孔孔容（Vmeso）。",
       "usage_boundary": "须严格区分总孔容（Vt / total pore volume）与微孔孔容（Vmicro / micropore volume）及介孔孔容（Vmeso）；已修正旧表将“总孔容”误配为 micropore volume 的 concept_mismatch。",
-      "aliases": ["总孔容", "Vt", "pore volumes"],
-      "evidence_ids": ["EV-S03-012", "EV-S03-013", "EV-S03-014", "EV-S03-015"],
+      "aliases": [
+        "总孔容",
+        "Vt",
+        "pore volumes"
+      ],
+      "evidence_ids": [
+        "EV-S03-012",
+        "EV-S03-013",
+        "EV-S03-014",
+        "EV-S03-015"
+      ],
       "status": "collected",
-      "status_reason": "经 CR-01 核对并修正旧表 concept_mismatch，由中英对照表题（SRC-ZH-01）与英文原文确立“孔容 ↔ pore volume”，保留原 ID TERM-005。"
+      "status_reason": "经 CR-01 核对并修正旧表 concept_mismatch，由中英对照表题（SRC-ZH-01）与英文原文确立“孔容 ↔ pore volume”，保留原 ID TERM-005。",
+      "review_status": "self_checked"
     },
     {
       "term_id": "TERM-006",
@@ -56,10 +96,18 @@
       "subfield": "孔尺度与孔径分布",
       "definition": "反映多孔材料内部不同孔宽区间孔隙分布规律的参数曲线，常用 DFT（覆盖微孔与介孔全区）或 BJH 等方法由吸附等温线计算。",
       "usage_boundary": "不同计算模型适用孔宽区间不同，结果报告应注明所用模型（如 DFT 或 BJH）及所选吸附/脱附分支。",
-      "aliases": ["PSD", "pore-size distribution"],
-      "evidence_ids": ["EV-S03-016", "EV-S03-017", "EV-S03-018"],
+      "aliases": [
+        "PSD",
+        "pore-size distribution"
+      ],
+      "evidence_ids": [
+        "EV-S03-016",
+        "EV-S03-017",
+        "EV-S03-018"
+      ],
       "status": "collected",
-      "status_reason": "已有稳定条目，具备中英对照图题与多篇全文依据。"
+      "status_reason": "已有稳定条目，具备中英对照图题与多篇全文依据。",
+      "review_status": "self_checked"
     },
     {
       "term_id": "TERM-007",
@@ -68,10 +116,20 @@
       "subfield": "吸附表征曲线",
       "definition": "恒温条件下测定气体吸附量随相对压力变化得到的表征曲线（常同时测定吸—脱附分支），用于按 IUPAC 类型判别孔结构特征。",
       "usage_boundary": "报告时应明确吸附质（如 N2、Ar、CO2）与测试温度（如 77 K）；已补齐旧表缺失的学术文献证据。",
-      "aliases": ["等温线", "吸—脱附等温线", "adsorption isotherms"],
-      "evidence_ids": ["EV-S03-019", "EV-S03-020", "EV-S03-021", "EV-S03-022"],
+      "aliases": [
+        "等温线",
+        "吸—脱附等温线",
+        "adsorption isotherms"
+      ],
+      "evidence_ids": [
+        "EV-S03-019",
+        "EV-S03-020",
+        "EV-S03-021",
+        "EV-S03-022"
+      ],
       "status": "collected",
-      "status_reason": "旧表原缺学术来源（missing），本次维护已依据 SRC-EN-01 与 SRC-ZH-02 补证完成并保留原 ID TERM-007。"
+      "status_reason": "旧表原缺学术来源（missing），本次维护已依据 SRC-EN-01 与 SRC-ZH-02 补证完成并保留原 ID TERM-007。",
+      "review_status": "self_checked"
     },
     {
       "term_id": "TERM-008",
@@ -80,10 +138,21 @@
       "subfield": "吸附表征曲线",
       "definition": "气体物理吸附等温线中吸附支与脱附支不重合形成的闭合环状特征，在介孔材料中常与孔宽 > 4 nm 时的毛细凝聚、孔阻塞或空化脱附机制相关。",
       "usage_boundary": "区分平衡蒸发/脱附、孔阻塞（pore blocking）与空化（cavitation）需结合回滞环形态（如 H2(b)、H4 型）；对非刚性多孔框架（部分 MOF）须警惕骨架结构变形引起的非毛细凝聚回滞。",
-      "aliases": ["滞后环", "迟滞回路", "isotherm hysteresis"],
-      "evidence_ids": ["EV-S03-023", "EV-S03-024", "EV-S03-025", "EV-S03-026", "EV-S03-027"],
+      "aliases": [
+        "滞后环",
+        "迟滞回路",
+        "isotherm hysteresis"
+      ],
+      "evidence_ids": [
+        "EV-S03-023",
+        "EV-S03-024",
+        "EV-S03-025",
+        "EV-S03-026",
+        "EV-S03-027"
+      ],
       "status": "collected",
-      "status_reason": "经 CR-05 新增收录，具备两篇英文全文与两篇中文全文交叉证据支撑。"
+      "status_reason": "经 CR-05 新增收录，具备两篇英文全文与两篇中文全文交叉证据支撑。",
+      "review_status": "self_checked"
     }
   ]
 }

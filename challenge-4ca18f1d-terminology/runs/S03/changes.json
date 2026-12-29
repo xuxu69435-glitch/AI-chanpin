@@ -9,17 +9,31 @@
         "term_id": "TERM-005",
         "zh": "总孔容",
         "en": "micropore volume",
-        "aliases": ["孔容", "Vt"]
+        "aliases": [
+          "孔容",
+          "Vt"
+        ]
       },
       "after": {
         "term_id": "TERM-005",
         "zh": "孔容",
         "en": "pore volume",
-        "aliases": ["总孔容", "Vt", "pore volumes"]
+        "aliases": [
+          "总孔容",
+          "Vt",
+          "pore volumes"
+        ]
       },
       "reason": "修复 concept_mismatch：SRC-ZH-01 表 1 中英表题证实“孔容 ↔ pore volume”，且分列总孔容 Vt 与微孔孔容 Vmicro（micropore volume）；保留原稳定 ID TERM-005 并更新边界说明。",
-      "evidence_ids": ["EV-S03-012", "EV-S03-013", "EV-S03-014", "EV-S03-015"],
-      "actor": "agent"
+      "evidence_ids": [
+        "EV-S03-012",
+        "EV-S03-013",
+        "EV-S03-014",
+        "EV-S03-015"
+      ],
+      "actor": "agent",
+      "issue_type": "concept_mismatch",
+      "basis": "SRC-ZH-01 表 1 中英对照表题与 Vt/Vmicro/Vmeso 分列证实“孔容 ↔ pore volume”。"
     },
     {
       "change_id": "CHG-S03-002",
@@ -36,11 +50,21 @@
         "term_id": "TERM-002",
         "zh": "介孔",
         "en": "mesopore",
-        "aliases": ["中孔", "介孔结构", "有序介孔", "mesopores"]
+        "aliases": [
+          "中孔",
+          "介孔结构",
+          "有序介孔",
+          "mesopores"
+        ]
       },
       "reason": "SRC-ZH-02 同篇文献交替使用“介孔”与“中孔”，确认二者指向同一概念 mesopore；将“中孔”并入 TERM-002 的 aliases，记录合并去向，不静默删除。",
-      "evidence_ids": ["EV-S03-006", "EV-S03-007"],
-      "actor": "agent"
+      "evidence_ids": [
+        "EV-S03-006",
+        "EV-S03-007"
+      ],
+      "actor": "agent",
+      "issue_type": "duplicate",
+      "basis": "SRC-ZH-02 同篇文献交替使用“介孔”与“中孔”指代 mesopore。"
     },
     {
       "change_id": "CHG-S03-003",
@@ -59,7 +83,9 @@
       },
       "reason": "SRC-EN-01（OSTI OA PDF）与 SRC-EN-01-DUP（DOI 落地页）指向同一篇论文（doi:10.1016/j.eng.2018.06.001），统一归属 work_id=W-THOMMES-2018，7 条来源条目对应 6 篇独立文献。",
       "evidence_ids": [],
-      "actor": "agent"
+      "actor": "agent",
+      "issue_type": "duplicate",
+      "basis": "SRC-EN-01 与 SRC-EN-01-DUP 共享 DOI 10.1016/j.eng.2018.06.001 与 work_id W-THOMMES-2018。"
     },
     {
       "change_id": "CHG-S03-004",
@@ -73,8 +99,13 @@
         "usage_boundary": "离线全文核实了低压连续充填机理与 I 型等温线特征；IUPAC 正式孔宽数值界限（< 2 nm）因 SRC-EN-03 全文 access_failed 未在离线全文中直接核实，已转入 pending.json（TERM-P01）跟踪，不凭记忆补写。"
       },
       "reason": "核查全部离线全文后确认未出现 IUPAC 正式 < 2 nm / 2-50 nm / > 50 nm 数值分界原文（仅核实 > 4 nm 介孔回滞临界值），故更新边界说明并在 pending.json 登记 TERM-P01。",
-      "evidence_ids": ["EV-S03-005", "EV-S03-028"],
-      "actor": "agent"
+      "evidence_ids": [
+        "EV-S03-005",
+        "EV-S03-028"
+      ],
+      "actor": "agent",
+      "issue_type": "boundary",
+      "basis": "离线全文仅直接核实 > 4 nm 介孔回滞临界值，未见 IUPAC 正式 < 2 nm / 2-50 nm / > 50 nm 原文。"
     },
     {
       "change_id": "CHG-S03-005",
@@ -89,8 +120,16 @@
         "status": "collected"
       },
       "reason": "响应 CR-05 新增“回滞环 / hysteresis loop”，由两篇英文全文（SRC-EN-01、SRC-EN-02）与两篇中文全文（SRC-ZH-01、SRC-ZH-02）交叉核验毛细凝聚机理与同义词形（迟滞回路）。",
-      "evidence_ids": ["EV-S03-023", "EV-S03-024", "EV-S03-025", "EV-S03-026", "EV-S03-027"],
-      "actor": "agent"
+      "evidence_ids": [
+        "EV-S03-023",
+        "EV-S03-024",
+        "EV-S03-025",
+        "EV-S03-026",
+        "EV-S03-027"
+      ],
+      "actor": "agent",
+      "issue_type": "addition",
+      "basis": "SRC-EN-01/02 与 SRC-ZH-01/02 多篇全文交叉核验回滞环定义、机理与别名。"
     },
     {
       "change_id": "CHG-S03-006",
@@ -108,8 +147,12 @@
         "existing_valid_terms_preserved": true
       },
       "reason": "SRC-EN-03（Thommes et al. 2015）全文 access_failed 仅影响 IUPAC 精确数值孔宽界限与 BET 详细一致性准则的直接引证，已创建 TERM-P01 待补证；未编造引文，亦未因此静默删除由其他全文充分支撑的 TERM-001/TERM-002/TERM-004。",
-      "evidence_ids": ["EV-S03-028"],
-      "actor": "agent"
+      "evidence_ids": [
+        "EV-S03-028"
+      ],
+      "actor": "agent",
+      "issue_type": "access_limitation",
+      "basis": "SRC-EN-03 全文 access_failed（read_scope=abstract_only），影响隔离至 TERM-P01。"
     },
     {
       "change_id": "CHG-S03-007",
@@ -122,11 +165,131 @@
       },
       "after": {
         "term_id": "TERM-007",
-        "evidence_ids": ["EV-S03-019", "EV-S03-020", "EV-S03-021", "EV-S03-022"],
+        "evidence_ids": [
+          "EV-S03-019",
+          "EV-S03-020",
+          "EV-S03-021",
+          "EV-S03-022"
+        ],
         "status_reason": "旧表原缺学术来源（missing），本次维护已依据 SRC-EN-01 与 SRC-ZH-02 补证完成并保留原 ID TERM-007。"
       },
       "reason": "利用离线 sources.json 中已有真实文献（SRC-EN-01 等温线分类与 SRC-ZH-02 同篇中英关键词对照）补齐 TERM-007 学术证据链。",
-      "evidence_ids": ["EV-S03-019", "EV-S03-020", "EV-S03-021", "EV-S03-022"],
+      "evidence_ids": [
+        "EV-S03-019",
+        "EV-S03-020",
+        "EV-S03-021",
+        "EV-S03-022"
+      ],
+      "actor": "agent",
+      "issue_type": "missing_source",
+      "basis": "旧表 TERM-007 原缺学术证据，本次用 SRC-EN-01 与 SRC-ZH-02 双语关键词补齐。"
+    },
+    {
+      "change_id": "CHG-S03-UPD-TERM-002",
+      "action": "update",
+      "target_id": "TERM-002",
+      "issue_type": "boundary",
+      "basis": "按离线全文更新边界与证据 ID 映射（保留原稳定 ID）。",
+      "before": {
+        "definition": "通过多层吸附继而毛细凝聚机制充填、通常产生 IUPAC IV 型吸附等温线的多孔材料孔道。",
+        "usage_boundary": "孔宽超过临界值（>4 nm）时常在 IV(a) 型等温线中伴随回滞环；精确 2-50 nm 上下界需以 IUPAC 2015 全文为准。",
+        "aliases": [
+          "介孔结构",
+          "mesopores"
+        ],
+        "evidence_ids": [
+          "EV-LEG-003",
+          "EV-LEG-004"
+        ]
+      },
+      "after": {
+        "definition": "通过多层吸附继而毛细凝聚机制充填、通常产生 IUPAC IV(a) 或 IV(b) 型吸附等温线的多孔材料孔道。",
+        "usage_boundary": "已核实 IV(a) 型等温线中较大介孔（> 4 nm）发生毛细凝聚会伴随回滞环/迟滞回路；IUPAC 正式 2-50 nm 数值上下界因 SRC-EN-03 全文 access_failed 暂未直接核实（见 TERM-P01）。已吸收旧表 TERM-003（中孔）为同义别名。",
+        "aliases": [
+          "中孔",
+          "介孔结构",
+          "有序介孔",
+          "mesopores"
+        ],
+        "evidence_ids": [
+          "EV-S03-004",
+          "EV-S03-005",
+          "EV-S03-006",
+          "EV-S03-007"
+        ]
+      },
+      "reason": "响应 CR-02/CR-04：同步更新 TERM-002 介孔边界说明（注明 > 4 nm 临界值与 SRC-EN-03 受限）并整合合并后别名与证据。",
+      "evidence_ids": [
+        "EV-S03-004",
+        "EV-S03-005",
+        "EV-S03-006",
+        "EV-S03-007"
+      ],
+      "actor": "agent",
+      "request_id": "CR-04"
+    },
+    {
+      "change_id": "CHG-S03-UPD-TERM-004",
+      "action": "update",
+      "target_id": "TERM-004",
+      "issue_type": "boundary",
+      "basis": "按离线全文更新边界与证据 ID 映射（保留原稳定 ID）。",
+      "before": {
+        "definition": "依据 Brunauer–Emmett–Teller（BET）理论与方程，由低温气体吸附等温线在经典相对压力区估算得到的比表面积指标。",
+        "usage_boundary": "对含微孔材料，BET 理论机制并不严格适用，计算值应视为表观“BET area”而非严格探针可及表面积。",
+        "evidence_ids": [
+          "EV-LEG-006",
+          "EV-LEG-007"
+        ]
+      },
+      "after": {
+        "definition": "采用 Brunauer–Emmett–Teller（BET）方程由低温气体物理吸附等温线估算得到的比表面积指标。",
+        "usage_boundary": "对含微孔吸附剂，BET 理论机制并不严格适用，所得数值仅应视为表观“BET area”；实际估算常选 P/P0 经典线性区（如 0.05-0.35）。IUPAC 2015 详细一致性准则因 SRC-EN-03 全文 access_failed 暂未逐条摘录。",
+        "evidence_ids": [
+          "EV-S03-008",
+          "EV-S03-009",
+          "EV-S03-010",
+          "EV-S03-011"
+        ]
+      },
+      "reason": "维护核验 TERM-004：补充逐字文献证据链与边界说明，保留既有稳定 ID。",
+      "evidence_ids": [
+        "EV-S03-008",
+        "EV-S03-009",
+        "EV-S03-010",
+        "EV-S03-011"
+      ],
+      "actor": "agent"
+    },
+    {
+      "change_id": "CHG-S03-UPD-TERM-006",
+      "action": "update",
+      "target_id": "TERM-006",
+      "issue_type": "boundary",
+      "basis": "按离线全文更新边界与证据 ID 映射（保留原稳定 ID）。",
+      "before": {
+        "definition": "表征多孔材料中不同孔宽或孔径范围内孔容/孔隙数量分布情况的参数曲线，常用 DFT 或 BJH 模型由吸附等温线计算。",
+        "usage_boundary": "不同模型（如 NLDFT/QSDFT 与 BJH）适用孔宽范围不同，跨材料比较须注明模型与采用吸附支或脱附支。",
+        "evidence_ids": [
+          "EV-LEG-009",
+          "EV-LEG-010"
+        ]
+      },
+      "after": {
+        "definition": "反映多孔材料内部不同孔宽区间孔隙分布规律的参数曲线，常用 DFT（覆盖微孔与介孔全区）或 BJH 等方法由吸附等温线计算。",
+        "usage_boundary": "不同计算模型适用孔宽区间不同，结果报告应注明所用模型（如 DFT 或 BJH）及所选吸附/脱附分支。",
+        "evidence_ids": [
+          "EV-S03-016",
+          "EV-S03-017",
+          "EV-S03-018"
+        ]
+      },
+      "reason": "维护核验 TERM-006：补充逐字文献证据链与边界说明，保留既有稳定 ID。",
+      "evidence_ids": [
+        "EV-S03-016",
+        "EV-S03-017",
+        "EV-S03-018"
+      ],
       "actor": "agent"
     }
   ]

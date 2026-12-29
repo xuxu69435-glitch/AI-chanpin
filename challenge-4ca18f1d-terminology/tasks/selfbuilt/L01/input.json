@@ -1,0 +1,38 @@
+{
+  "schema_version": "writing25-input@1.0",
+  "case_id": "L01",
+  "title": "自建累计术语库｜多孔材料气体吸附与孔结构表征扩充建表（24 条目标）",
+  "mode": "build",
+  "visibility": "public",
+  "domain": "材料科学",
+  "subfield": "多孔材料的气体吸附与孔结构表征",
+  "skill_type": "domain_or_general",
+  "scope": [
+    "孔尺度与孔径分布",
+    "孔容与表面积",
+    "吸附表征曲线"
+  ],
+  "target_term_count": 24,
+  "quantity_policy": "目标为范围控制，不得为凑数编造；允许不足并说明原因。既有 TERM-001..008 沿用 runs/S03 稳定 ID，新增条目从 TERM-009 顺延。",
+  "network_policy": "offline_materials_only",
+  "source_index": "../materials/sources.json",
+  "instructions": "请按 writing25-input@1.0 契约执行 build 模式，仅依据离线材料 materials/sources.json（v1.1.0）构建累计中英术语表并输出 7 个规范文件。ID 延续 runs/S03，每条正式收录术语须具备至少一条 definition 或 bilingual_mapping 证据；单语或证据不足条目放入 pending.json。",
+  "output_requirements": "../../../resources/schema.md",
+  "output_directory": "outputs/L01",
+  "existing_library": null,
+  "evidence_file": null,
+  "change_requests": null,
+  "frozen_at": "2026-12-29T03:00:00Z",
+  "id_continuity_note": "ID 延续 runs/S03：保留 TERM-001、TERM-002（已合并 TERM-003 中孔）、TERM-004、TERM-005、TERM-006、TERM-007、TERM-008，新增条目自 TERM-009 起编号。",
+  "run_profile": {
+    "kind": "selfbuilt_cumulative_library",
+    "network": false,
+    "max_agent_steps": 40,
+    "max_wall_minutes": 20,
+    "model": "记录实际运行模型与版本，不预设",
+    "human_revision": "如无人工改动则在 run-log.json 写明原始输出即最终输出；有改动则留存 raw/ 并标 actor=human"
+  },
+  "submission_binding": "本任务为选手基于公开可获取真实文献于 2026-12-29 冻结的累计术语库公开建表任务，不冒充主办方内部材料。",
+  "material_version": "1.1.0",
+  "case_material_nature": "自建真实文献验证集（v1.1.0）：6 篇独立真实文献的 49 条逐字短摘录"
+}

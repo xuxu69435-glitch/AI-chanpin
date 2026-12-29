@@ -1,5 +1,5 @@
 {
-  "library_version": "0.9.1-audited",
+  "library_version": "0.9.2-audited-v2",
   "terms": [
     {
       "term_id": "TERM-001",
@@ -8,10 +8,19 @@
       "subfield": "孔尺度与孔径分布",
       "definition": "多孔材料中在低相对压力（P/P0 < 0.015）下发生连续微孔充填、常对应 IUPAC I 型吸附等温线的细小孔道。",
       "usage_boundary": "离线全文支持低压连续充填机理与 I 型等温线特征；IUPAC 正式孔宽数值界限（如 2 nm）因 SRC-EN-03 全文 access_failed 未在当前离线材料中直接核实。",
-      "aliases": ["微孔结构", "微孔孔道", "micropores"],
-      "evidence_ids": ["EV-S01-001", "EV-S01-002", "EV-S01-003"],
+      "aliases": [
+        "微孔结构",
+        "微孔孔道",
+        "micropores"
+      ],
+      "evidence_ids": [
+        "EV-S01-001",
+        "EV-S01-002",
+        "EV-S01-003"
+      ],
       "status": "collected",
-      "status_reason": "经 audit 核验：英文全文机制定义与中文实验文献用法一致，保留稳定 ID TERM-001。"
+      "status_reason": "经 audit 核验：英文全文机制定义与中文实验文献用法一致，保留稳定 ID TERM-001。",
+      "review_status": "self_checked"
     },
     {
       "term_id": "TERM-002",
@@ -20,10 +29,19 @@
       "subfield": "孔尺度与孔径分布",
       "definition": "通过多层吸附继而毛细凝聚机制充填、通常产生 IUPAC IV(a) 或 IV(b) 型吸附等温线的多孔材料孔道。",
       "usage_boundary": "在 IV(a) 型等温线中，较大介孔（> 4 nm）发生毛细凝聚时伴随回滞环/迟滞回路；精确 2-50 nm 上下界因 SRC-EN-03 全文 access_failed 暂未在离线全文中直接核实。",
-      "aliases": ["中孔", "介孔结构", "mesopores"],
-      "evidence_ids": ["EV-S01-004", "EV-S01-005", "EV-S01-006"],
+      "aliases": [
+        "中孔",
+        "介孔结构",
+        "mesopores"
+      ],
+      "evidence_ids": [
+        "EV-S01-004",
+        "EV-S01-005",
+        "EV-S01-006"
+      ],
       "status": "collected",
-      "status_reason": "经 audit 核验并吸收旧表重复词形 TERM-003（中孔）为别名，保留主 ID TERM-002。"
+      "status_reason": "经 audit 核验并吸收旧表重复词形 TERM-003（中孔）为别名，保留主 ID TERM-002。",
+      "review_status": "self_checked"
     },
     {
       "term_id": "TERM-004",
@@ -32,10 +50,20 @@
       "subfield": "孔容与表面积",
       "definition": "采用 Brunauer–Emmett–Teller（BET）方程由低温气体吸附等温线估算得到的比表面积指标。",
       "usage_boundary": "对含微孔吸附剂，BET 理论机制并不严格适用，计算结果应视为表观“BET area”；实际计算常取相对压力 P/P0 约 0.05-0.35（如页岩体系），不同文献线性区间须注明。",
-      "aliases": ["比表面积", "BET specific surface area", "BET area"],
-      "evidence_ids": ["EV-S01-007", "EV-S01-008", "EV-S01-009", "EV-S01-010"],
+      "aliases": [
+        "比表面积",
+        "BET specific surface area",
+        "BET area"
+      ],
+      "evidence_ids": [
+        "EV-S01-007",
+        "EV-S01-008",
+        "EV-S01-009",
+        "EV-S01-010"
+      ],
       "status": "collected",
-      "status_reason": "经 audit 核验：具备英文机理综述、双语表题直接对照及中文实验方法证据。"
+      "status_reason": "经 audit 核验：具备英文机理综述、双语表题直接对照及中文实验方法证据。",
+      "review_status": "self_checked"
     },
     {
       "term_id": "TERM-006",
@@ -44,10 +72,18 @@
       "subfield": "孔尺度与孔径分布",
       "definition": "描述多孔材料在不同孔宽范围内孔隙分布情况的表征结果，常用 DFT（覆盖微孔与介孔）或 BJH 等模型由吸附等温线计算。",
       "usage_boundary": "不同模型适用孔宽区间不同（如 DFT 覆盖微孔-介孔全区，BJH 多用于相对压力 0.06-0.99 区间），报告时须写明所用模型与等温线分支。",
-      "aliases": ["PSD", "pore-size distribution"],
-      "evidence_ids": ["EV-S01-011", "EV-S01-012", "EV-S01-013"],
+      "aliases": [
+        "PSD",
+        "pore-size distribution"
+      ],
+      "evidence_ids": [
+        "EV-S01-011",
+        "EV-S01-012",
+        "EV-S01-013"
+      ],
       "status": "collected",
-      "status_reason": "经 audit 核验：具备中英对照图题、英文综述及中文实验方法证据。"
+      "status_reason": "经 audit 核验：具备中英对照图题、英文综述及中文实验方法证据。",
+      "review_status": "self_checked"
     }
   ]
 }
