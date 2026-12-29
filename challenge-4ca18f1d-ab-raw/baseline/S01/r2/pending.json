@@ -1,27 +1,28 @@
 {
   "library_version": "1.0.0-audited",
+  "case_id": "S01",
   "terms": [
     {
       "term_id": "TERM-007",
       "zh": "吸附等温线",
       "en": "adsorption isotherm",
       "subfield": "吸附表征曲线",
-      "definition": "恒温条件下气体吸附量随压力或相对压力变化的曲线（旧表自拟定义，尚缺正式文献定义句核验）。",
-      "usage_boundary": "已从离线文献核实 77 K 液氮温度下 N2 吸—脱附等温线实验用法（EX-ZH02-01、EX-EN02-06）、IUPAC 等温线分型用法（EX-EN01-01）及中英文关键词对照（EX-ZH02-05、EX-ZH02-06）；但“仅出现关键词不代表定义已核实”，离线可及摘录中缺少明确定义句（definition），且 IUPAC 2015 权威报告（SRC-EN-03）因访问受限仅读取摘要（access_failed / abstract_only）。",
+      "definition": "恒温条件下气体吸附量随压力或相对压力变化的曲线。",
+      "usage_boundary": "旧表无任何文献依据；本次审核在离线材料中补找到 77 K 液氮吸—脱附实验用法及中英文关键词对照，但关键词与实验测序短语均不足以直接核实一般性定义，且权威来源 IUPAC 2015（SRC-EN-03）全文访问受限，故暂不作正式收录。",
       "aliases": [
         "等温线",
-        "N2等温线",
         "adsorption isotherms"
       ],
       "evidence_ids": [
+        "EV-AUD-013",
+        "EV-AUD-014",
+        "EV-AUD-015",
         "EV-AUD-016",
         "EV-AUD-017",
-        "EV-AUD-018",
-        "EV-AUD-019",
-        "EV-AUD-020"
+        "EV-AUD-018"
       ],
       "status": "pending",
-      "status_reason": "证据不足转入待补证：旧表无任何文献证据（evidence_ids=[]）却误标 collected；本次已补全中英关键词对照与实验语境用法证据，但仍缺“吸附等温线 / adsorption isotherm”的正式定义原文（support_type=definition），且主要规范来源 SRC-EN-03 未能获取全文（access_failed）。"
+      "status_reason": "缺少显式定义（definition）文献引文：旧表仅凭口头笔记收录且无证据；本次已补充中英文关键词对照（EX-ZH02-05、EX-ZH02-06）与 77 K 等温线测试/分类用法（EX-ZH02-01、EX-ZH02-02、EX-EN02-06、EX-EN01-01），但关键词不等同于定义已核实，且 IUPAC 2015 报告（SRC-EN-03）仅读摘要（access_failed），需补查可访问全文中的显式定义句。"
     }
   ]
 }

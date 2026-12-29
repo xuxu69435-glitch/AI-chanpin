@@ -6,155 +6,139 @@
   "subfield": "多孔材料的气体吸附与孔结构表征",
   "terms": [
     {
-      "term_id": "TERM-S02-001",
+      "term_id": "TERM-01",
+      "zh": "微孔",
+      "en": "micropore",
+      "subfield": "孔尺度与孔径分布",
+      "definition": "指在气体物理吸附中于极低压区（如 N2 吸附相对压力 P/P0 < 0.015 或 0.00~0.02）通过连续充填机理发生吸附、对应 IUPAC 2015 分类 I 型（I(a) 与 I(b) 型）等温线特征的纳米孔结构。",
+      "usage_boundary": "适用于多孔材料的孔尺度分级与低压吸附行为描述；未获取 SRC-EN-03（IUPAC 2015 报告）全文前，不补充“< 2 nm”标准原文阈值。不同吸附质（如 Ar 与 N2）在微孔中的充填相对压力位置存在差异（N2 相比 Ar 向更低相对压力偏移）。",
+      "aliases": [
+        "micropores",
+        "微孔结构"
+      ],
+      "evidence_ids": [
+        "EV-01",
+        "EV-02",
+        "EV-03",
+        "EV-04",
+        "EV-05",
+        "EV-06"
+      ],
+      "status": "collected",
+      "status_reason": "已由英文全文 SRC-EN-01（低压连续充填机理与 I(a)/I(b) 型等温线分类）及中文全文 SRC-ZH-01（P/P0 = 0.00~0.02 低压快速吸附与 I(a) 型等温线特征）交叉印证，中英概念对应明确。"
+    },
+    {
+      "term_id": "TERM-02",
       "zh": "介孔",
       "en": "mesopore",
       "subfield": "孔尺度与孔径分布",
-      "definition": "多孔材料中以多层吸附继发毛细凝聚机制填充的中等尺度孔隙，在气体物理吸附中典型表现为 IV(a) 或 IV(b) 型等温线。",
-      "usage_boundary": "在较大介孔（> 4 nm）中，毛细凝聚伴随回滞现象（IV(a) 型等温线与迟滞回路），较小介孔可呈可逆填充（IV(b) 型）；中文文献亦常用“中孔”作为同义词。统计孔容时应使用介孔孔容（Vmeso）与微孔孔容（Vmicro）区分，不得与总孔容（Vt）混用。注：IUPAC 2015 标准的 2–50 nm 孔宽精确界限因 SRC-EN-03（W-IUPAC-2015）访问失败仅获摘要，在本批离线材料中未直接引证。",
+      "definition": "指通过多层吸附继以毛细凝聚机理充填、对应 IUPAC IV(a) 或 IV(b) 型等温线的孔结构；当孔径超过临界值（> 4 nm）时，IV(a) 型等温线因毛细凝聚而产生回滞环（迟滞回路）。",
+      "usage_boundary": "适用于有序介孔材料及多级孔材料的机理与等温线表征；未获取 SRC-EN-03 全文前不凭记忆写入 2–50 nm 标准原文。中文文献中同篇混用的“中孔”已归并入 aliases，而包含大孔的复合词“中大孔”（见 SRC-ZH-03）不可直接等价归并。",
       "aliases": [
         "中孔",
         "mesopores",
-        "mesoporous"
+        "介孔结构"
       ],
       "evidence_ids": [
-        "EV-S02-001",
-        "EV-S02-002",
-        "EV-S02-003",
-        "EV-S02-004",
-        "EV-S02-005",
-        "EV-S02-006"
+        "EV-07",
+        "EV-08",
+        "EV-09",
+        "EV-10",
+        "EV-11",
+        "EV-12"
       ],
       "status": "collected",
-      "status_reason": "具备英文填充机制与临界孔宽说明（EX-EN01-03、EX-EN01-04）、中文同义词及>4 nm迟滞用法（EX-ZH02-02、EX-ZH02-03）及同篇中英对照证据（EX-ZH02-05/EX-ZH02-06）。"
+      "status_reason": "已由英文全文 SRC-EN-01 与中文全文 SRC-ZH-02 共同证实 IV(a)/IV(b) 型等温线机理及 > 4 nm 回滞临界值，且 SRC-ZH-02 中英关键词（介孔二氧化硅 / mesoporous silica）及正文同篇“中孔”混用可支撑词形归并。"
     },
     {
-      "term_id": "TERM-S02-002",
+      "term_id": "TERM-03",
       "zh": "孔径分布",
       "en": "pore size distribution",
       "subfield": "孔尺度与孔径分布",
-      "definition": "描述多孔材料内部不同孔径尺度分布特征的参数曲线，通常由气体物理吸附等温线结合统计力学模型（如 DFT）或热力学模型（如 BJH）计算得到。",
-      "usage_boundary": "基于密度泛函理论（DFT）或分子模拟的统计力学方法可覆盖完整的微孔与介孔范围；经典 BJH 方法主要用于介孔分析且已知可低估孔径多达 30%。当脱附过程存在孔道堵塞或空化效应时，需选择吸附支计算孔径分布。",
+      "definition": "用于描述多孔材料不同孔径尺寸区间分布特征的表征指标，通常由气体物理吸附等温线结合密度泛函理论（DFT/NLDFT）、分子模拟或 BJH 等方法计算得到。",
+      "usage_boundary": "基于统计力学（如分子模拟、DFT 或 NLDFT）的方法可在微孔与介孔全范围内给出较可靠的孔径分布；传统 BJH 法仅用于介孔分析且存在最高达 30% 的孔径低估风险。若存在孔道堵塞或空化效应，须谨慎选择等温线分支（如吸附支）进行计算。",
       "aliases": [
-        "PSD",
-        "DFT孔径分布",
-        "pore size distribution diagram"
+        "PSD"
       ],
       "evidence_ids": [
-        "EV-S02-007",
-        "EV-S02-008",
-        "EV-S02-009",
-        "EV-S02-010",
-        "EV-S02-011",
-        "EV-S02-012"
+        "EV-13",
+        "EV-14",
+        "EV-15",
+        "EV-16",
+        "EV-17",
+        "EV-18",
+        "EV-19"
       ],
       "status": "collected",
-      "status_reason": "具备同图题中英对照直接证据（EX-ZH02-04）、方法覆盖范围说明（EX-EN01-08、EX-EN01-14）及 BJH/DFT 适用边界证据（EX-EN01-13、EX-ZH02-01、EX-ZH03-02）。"
+      "status_reason": "已由 SRC-ZH-02 图 4 中英对照图题（DFT 孔径分布图 / DFT pore size distribution diagram）确立直接双语对应，并结合 SRC-EN-01、SRC-EN-02、SRC-ZH-01 与 SRC-ZH-03 明确 DFT/NLDFT 与 BJH 的适用边界。"
     },
     {
-      "term_id": "TERM-S02-003",
-      "zh": "BET比表面积",
-      "en": "BET specific surface area",
+      "term_id": "TERM-04",
+      "zh": "BET 比表面积",
+      "en": "BET surface area",
       "subfield": "孔容与表面积",
-      "definition": "基于 Brunauer–Emmett–Teller（BET）方程，利用气体物理吸附等温线在单层吸附与起始多层吸附相对压力区间的吸附量估算得到的比表面积。",
-      "usage_boundary": "经典 BET 方程适用相对压力区间为 P/P0 = 0.05–0.3（部分文献取 0.05–0.35），适用于无孔、大孔与介孔材料；对于含微孔吸附剂，因微孔填充发生于低压区且与单层吸附重叠，所得结果应仅视为表观“BET area（BET 面积）”，不应直接等同于真实几何内表面积。",
+      "definition": "采用 Brunauer–Emmett–Teller（BET）方程依据单层吸附及多层吸附起始阶段气体吸附量估算得到的多孔材料比表面积表征值（常用单位为 m2/g 或 m2·g-1）。",
+      "usage_boundary": "经典 BET 相对压力计算区间（P/P0 = 0.05–0.3，部分文献采用 0.05~0.35）适用于无孔、大孔和介孔材料；对于含微孔吸附剂，由于微孔低压充填干扰单层—多层假设，所得数值仅应视为表观“BET area”（表观比表面积），而非真实几何表面积。",
       "aliases": [
-        "比表面积",
-        "BET表面积",
-        "BET surface area",
-        "BET area"
+        "BET specific surface area",
+        "BET area",
+        "比表面积"
       ],
       "evidence_ids": [
-        "EV-S02-013",
-        "EV-S02-014",
-        "EV-S02-015",
-        "EV-S02-016",
-        "EV-S02-017",
-        "EV-S02-018"
+        "EV-20",
+        "EV-21",
+        "EV-22",
+        "EV-23",
+        "EV-24",
+        "EV-25"
       ],
       "status": "collected",
-      "status_reason": "具备同表题中英对照证据（EX-ZH01-03）、经典压力区间与微孔表观面积边界（EX-EN01-07、EX-EN01-11、EX-ZH03-01）及英文全称用法（EX-EN02-06）。"
+      "status_reason": "已由 SRC-ZH-01 表 1 中英对照表题确立“BET比表面积 / BET surface area”对齐，并结合 SRC-EN-01、SRC-EN-02 与 SRC-ZH-03 明确经典 P/P0 区间及含微孔材料的表观面积边界。"
     },
     {
-      "term_id": "TERM-S02-004",
+      "term_id": "TERM-05",
       "zh": "孔容",
       "en": "pore volume",
       "subfield": "孔容与表面积",
-      "definition": "单位质量多孔材料内部孔隙所占体积（常用单位为 cm3/g 或 cm3·g-1），可按总孔容及微孔、介孔等分级孔容进行定量表征。",
-      "usage_boundary": "实验中常区分总孔容（Vt）、微孔孔容（Vmicro）与介孔孔容（Vmeso），记录或对比数据时须标明口径，不得将分孔容混同为总孔容；采用 BJH 法（如 P/P0 = 0.06–0.99）测得的孔容主要对应介孔与大孔区间，不能完整涵盖微孔填充体积。",
+      "definition": "表征多孔材料单位质量所包含孔隙体积的物理量（常用单位为 cm3/g 或 cm3·g-1），用于衡量材料的气体存储空间与孔道发育程度。",
+      "usage_boundary": "应用中须严格区分整体总孔容（Vt，正文中常简称为“孔容”）与按孔尺度划分的子孔容口径——微孔孔容（micropore volume, Vmicro）和介孔孔容（mesopore volume, Vmeso），不可将子孔容与整体孔容混用；同时须标注测定相对压力区间与计算方法（如 P/P0 = 0.06~0.99 下的 BJH 法）。",
       "aliases": [
-        "总孔容",
-        "微孔孔容",
-        "介孔孔容",
-        "Vt",
-        "Vmicro",
-        "Vmeso",
-        "total pore volume",
-        "micropore volume",
-        "mesopore volume"
+        "pore volumes"
       ],
       "evidence_ids": [
-        "EV-S02-019",
-        "EV-S02-020",
-        "EV-S02-021",
-        "EV-S02-022",
-        "EV-S02-023"
+        "EV-26",
+        "EV-27",
+        "EV-28",
+        "EV-29",
+        "EV-30",
+        "EV-31",
+        "EV-32"
       ],
       "status": "collected",
-      "status_reason": "具备同表题中英对照（EX-ZH01-03）、总/微/介孔容分级指标（EX-ZH01-05、EX-EN02-02、EX-EN02-04）及 BJH 测定边界（EX-ZH03-02）。"
+      "status_reason": "已由 SRC-ZH-01 表 1 中英对照表题确立“孔容 / pore volume”对齐，并通过表 1 分列（Vt / Vmicro / Vmeso）及 SRC-EN-02 的 micropore volume、mesopore volume 用法严格界定整体与子孔容口径边界。"
     },
     {
-      "term_id": "TERM-S02-005",
+      "term_id": "TERM-06",
       "zh": "吸附等温线",
       "en": "adsorption isotherm",
       "subfield": "吸附表征曲线",
-      "definition": "在恒定温度（如 77 K 液氮温度）下，材料对气体的吸附量（及脱附量）随相对压力 P/P0 变化的平衡关系曲线，用于表征孔结构类型与吸附行为。",
-      "usage_boundary": "按 2015 IUPAC 分类，微孔材料呈 I(a)/I(b) 型，无孔或大孔材料呈 II 型，介孔材料呈 IV(a)/IV(b) 型，分级多孔材料可兼有多种类型特征；需区分实测物理吸—脱附等温线（adsorption–desorption isotherms）与 Langmuir、Freundlich 等理论吸附等温线方程。",
+      "definition": "在恒定温度（如 77 K 液氮温度）下测定气体吸附量或吸—脱附量随相对压力（P/P0）变化所得的表征曲线，可依据 IUPAC 分类（如 I(a)/I(b)、II、IV(a)/IV(b) 型等）判别多孔材料的孔尺度类型与吸附机理。",
+      "usage_boundary": "用于物理吸附机理判别、比表面积及孔径分布计算的基础曲线；实际表征常同时测定吸附分支与脱附分支（吸—脱附等温线，adsorption–desorption isotherms），在存在毛细凝聚回滞或孔道堵塞/空化时须区分吸附支与脱附支的适用性。",
       "aliases": [
-        "吸—脱附等温线",
-        "氮气吸附/脱附曲线",
-        "N2等温线",
         "adsorption isotherms",
-        "adsorption–desorption isotherms"
+        "吸—脱附等温线",
+        "N2等温线"
       ],
       "evidence_ids": [
-        "EV-S02-024",
-        "EV-S02-025",
-        "EV-S02-026",
-        "EV-S02-027",
-        "EV-S02-028",
-        "EV-S02-029"
+        "EV-33",
+        "EV-34",
+        "EV-35",
+        "EV-36",
+        "EV-37",
+        "EV-38"
       ],
       "status": "collected",
-      "status_reason": "具备同篇中英关键词对应（EX-ZH02-05/EX-ZH02-06）、77 K 测试定义语境（EX-ZH02-01、EX-EN02-06）及 IUPAC 等温线分类用法（EX-EN01-01、EX-ZH01-06）。"
-    },
-    {
-      "term_id": "TERM-S02-006",
-      "zh": "回滞环",
-      "en": "hysteresis loop",
-      "subfield": "吸附表征曲线",
-      "definition": "在多孔材料气体吸附—脱附等温线中，因较大介孔毛细凝聚或受阻脱附效应，吸附曲线与脱附曲线在较高相对压力区不重合而形成的封闭滞后环路。",
-      "usage_boundary": "对于沸点下的氮气与氩气吸附，毛细凝聚回滞通常出现于 P/P0 ≥ ca. 0.4（对应介孔孔宽超过约 4 nm 临界值），但具体复合孔材料亦见 P/P0 = 0.2~0.3 出现 H2(b) 型回滞环的报道；IUPAC 分类含 H2(a)、H2(b)、H3、H4 等类型；若存在孔道堵塞或空化效应，脱附支不能直接用于传统孔径计算。中文文献中“回滞环”“迟滞回路”“滞后回线”为同一概念的同义表达。",
-      "aliases": [
-        "滞后回线",
-        "迟滞回路",
-        "hysteresis",
-        "H2(a) hysteresis",
-        "H2(b) hysteresis",
-        "H3型滞后回线",
-        "H4-type hysteresis loop"
-      ],
-      "evidence_ids": [
-        "EV-S02-030",
-        "EV-S02-031",
-        "EV-S02-032",
-        "EV-S02-033",
-        "EV-S02-034",
-        "EV-S02-035",
-        "EV-S02-036"
-      ],
-      "status": "collected",
-      "status_reason": "具备中英文明确形成机制与定义（EX-EN01-04、EX-ZH03-05）、三种中文同义表达实证（EX-ZH01-01、EX-ZH02-02、EX-ZH03-05）及 IUPAC 分型与脱附机制边界（EX-EN01-05、EX-EN01-10、EX-EN02-01）。"
+      "status_reason": "已由 SRC-ZH-02 同篇中英关键词（吸附等温线 / adsorption isotherms）确立直接双语对应，并结合 SRC-EN-01、SRC-EN-02 与 SRC-ZH-01 的等温线分类及吸—脱附测试语境核实概念边界。"
     }
   ]
 }

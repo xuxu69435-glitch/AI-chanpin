@@ -4,18 +4,25 @@
       "change_id": "CHG-001",
       "action": "deduplicate_source",
       "target_id": "SRC-EN-01-DUP",
-      "reason": "SRC-EN-01-DUP（DOI 落地页，metadata_only）与 SRC-EN-01（OSTI 开放获取全文，full_text）指向同一篇论文（work_id=W-THOMMES-2018），按同文去重规则合并计数为 1 篇独立文献，避免重复计数。",
+      "merge_into": "SRC-EN-01",
+      "issue_type": "duplicate",
+      "basis": "SRC-EN-01（OSTI 全文）与 SRC-EN-01-DUP（DOI 元数据页）共享 work_id=W-THOMMES-2018；配套 source-cards/cards.md 与 sources.json 亦属同源材料。",
+      "before": {
+        "source_entries": [
+          "SRC-EN-01",
+          "SRC-EN-01-DUP"
+        ],
+        "source_cards": [
+          "cards.md"
+        ]
+      },
+      "after": {
+        "primary_source_id": "SRC-EN-01",
+        "unique_work_id": "W-THOMMES-2018",
+        "independent_works_count": 6
+      },
+      "reason": "按同文多入口与来源卡去重规则，将 SRC-EN-01-DUP 与配套来源卡归并计数，7 条来源入口去重后记为 6 篇独立文献。",
       "evidence_ids": [],
-      "actor": "agent"
-    },
-    {
-      "change_id": "CHG-002",
-      "action": "assess_limitation",
-      "target_id": "SRC-EN-03",
-      "reason": "SRC-EN-03（Thommes et al., 2015 IUPAC Technical Report）因出版商反爬挑战返回 HTTP 202 且无开放获取全文，仅读取 OpenAlex 公开摘要（access_status=access_failed, read_scope=abstract_only）。因此不凭记忆补写 IUPAC 孔宽数值界限或 BET 一致性四准则，并将直接依赖该全文的 TERM-P01 与 TERM-P02 记入 pending.json。",
-      "evidence_ids": [
-        "EV-029"
-      ],
       "actor": "agent"
     }
   ]

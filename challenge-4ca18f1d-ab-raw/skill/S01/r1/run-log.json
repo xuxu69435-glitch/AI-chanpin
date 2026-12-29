@@ -1,19 +1,20 @@
 {
   "case_id": "S01",
   "mode": "audit",
-  "model": "antigravity-subagent",
+  "model": "Antigravity",
   "tools": [
     "scripts/termlib.py",
     "scripts/validate_outputs.py"
   ],
   "network_used": false,
-  "started_at": "2026-12-29T03:01:02Z",
-  "finished_at": "2026-12-29T03:02:56Z",
+  "collection_scope": "offline_materials_only (7 source entries / 6 unique works)",
+  "started_at": "2026-12-29T08:56:46Z",
+  "finished_at": "2026-12-29T08:58:00Z",
   "status": "completed",
   "human_revision": "原始输出即最终输出，无人工修订。",
   "known_limitations": [
-    "SRC-EN-03（Thommes et al., 2015, work_id=W-IUPAC-2015）因出版商 HTTP 202 反爬且无开放获取全文，状态为 access_status=access_failed、read_scope=abstract_only，无法核验具体孔宽数值上下界及 BET 一致性准则，相关细则条目 TERM-008 已列入 pending.json。",
-    "SRC-EN-01-DUP 与 SRC-EN-01 指向同一论文（work_id=W-THOMMES-2018），仅作元数据入口保留，统计独立文献数时按 work_id 去重为 6 篇。",
-    "本次运行严格遵循 offline_materials_only（network_used=false），未发起任何联网检索；status=collected 与 review_status=self_checked 均仅代表整理者自检状态，不替代第三方专家评审。"
+    "离线搜集范围（offline_materials_only）：仅使用本地提供的 7 条来源记录（按 work_id 去重后 6 篇独立文献；source-cards 与 sources.json 同源不重复计数），未执行外部联网检索。",
+    "来源声明（依 provenance）：输入旧表为场景模拟/待审材料，仅作核验与维护输入，不冒充整理者既有真实积累成果。",
+    "受限来源 SRC-EN-03：access_status=access_failed（read_scope=abstract_only），严禁宣称 full_text 或凭记忆编造未见正文标准数值。"
   ]
 }

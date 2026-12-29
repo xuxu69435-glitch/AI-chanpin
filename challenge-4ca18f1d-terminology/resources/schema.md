@@ -1,6 +1,6 @@
-# 输出契约与字段定义 (`writing25-input@1.0`, Skill v2.0)
+# 输出契约与字段定义 (`writing25-input@1.0`, Skill v3.0)
 
-本文档依据官方 `output-requirements.md` 逐字段定义 7 个标准 UTF-8 输出文件，并补充 v2.0 的扩展可选字段（向后兼容 v1.0）及校验脚本的引文比对规范。所有文件写至 `input.json` 指定的 `output_directory`，不覆盖原始材料。若运行环境提供 `templates/`，输出顶层键与字段名应优先对齐模板并保留下述语义关联。
+本文档依据官方 `output-requirements.md` 逐字段定义 7 个标准 UTF-8 输出文件，并说明 v3.0 对官方 `templates/` 的自动对齐机制、`raw/` + `actor="human"` 人工修订快照规范及引文比对规则。所有文件写至目标输出目录，不覆盖原始材料。当环境中存在 `templates/*.json` 时，`termlib.py` 与 `validate_outputs.py` 会自动加载并保留模板定义的全部顶层键。
 
 ## 1. `terms.json`
 
@@ -20,7 +20,7 @@
 | `terms[].evidence_ids` | array[string] | 是 | 关联的 `evidence_id` 列表；`collected` 条目不得为空 |
 | `terms[].status` | string | 是 | 固定为 `"collected"` |
 | `terms[].status_reason` | string | 是 | 收录依据说明（非空） |
-| `terms[].review_status` | string | 推荐（可选） | 整理者自检状态：`"unreviewed"` 或 `"self_checked"`（默认向后兼容旧表缺失该字段） |
+| `terms[].review_status` | string | 推荐（可选） | 整理者自检/人工复核状态：`"unreviewed"`、`"self_checked"` 或 `"human_reviewed"`（向后兼容旧表缺失该字段） |
 
 示例：
 ```json

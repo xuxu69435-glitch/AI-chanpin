@@ -1,3 +1,48 @@
 {
-  "terms": []
+  "library_version": "1.0.0-audited",
+  "case_id": "S01",
+  "mode": "audit",
+  "terms": [
+    {
+      "term_id": "TERM-005",
+      "zh": "总孔容",
+      "en": "micropore volume",
+      "subfield": "孔容与表面积",
+      "definition": "单位质量多孔材料内部孔隙的总容积（旧表定义；与所配英文 micropore volume 概念不一致，待拆分或修订）。",
+      "usage_boundary": "存在明确中英概念错配（concept_mismatch）：中文“总孔容（Vt）”对应总孔隙容积，而英文“micropore volume（Vmicro）”仅指微孔孔容；此外离线材料中虽有“孔容 <-> pore volume”（EX-ZH01-03）及“Vt / Vmicro / Vmeso”分列（EX-ZH01-05），但缺少“total pore volume”逐字原文短引文（missing）。",
+      "aliases": [
+        "孔容",
+        "Vt"
+      ],
+      "evidence_ids": [
+        "EV-LEG-008",
+        "EV-AUD-007",
+        "EV-AUD-008"
+      ],
+      "status": "pending",
+      "pending_reason_code": "concept_mismatch",
+      "status_reason": "由 collected 降级为 pending（concept_mismatch + missing）：1）旧表将“总孔容”误对应为“micropore volume（微孔孔容）”，EV-LEG-008 仅能证明 micropore volume，概念不对应；2）已补充 SRC-ZH-01 表题对照（孔容 <-> pore volume）与分列符号（Vt / Vmicro / Vmeso），但离线材料缺少“total pore volume”逐字英文引文，需在维护阶段确认修订为“孔容 / pore volume”或拆分为“总孔容”与“微孔孔容”并补全定义引文。"
+    },
+    {
+      "term_id": "TERM-007",
+      "zh": "吸附等温线",
+      "en": "adsorption isotherm",
+      "subfield": "吸附表征曲线",
+      "definition": "恒温条件下气体吸附量随压力或相对压力变化的曲线（旧表定义，尚缺文献定义原文直接支撑）。",
+      "usage_boundary": "本次审核已从离线文献中补齐术语用法（77 K 下 N2 吸—脱附等温线）与中英文关键词对照（吸附等温线 <-> adsorption isotherms），但依据任务规则“仅出现关键词不代表定义已核实”，且权威来源 IUPAC 2015（SRC-EN-03）当前处于 access_failed / abstract_only，缺乏明确界定“恒温条件下吸附量随压力变化曲线”的定义性原文引文。",
+      "aliases": [
+        "等温线",
+        "adsorption isotherms"
+      ],
+      "evidence_ids": [
+        "EV-AUD-013",
+        "EV-AUD-014",
+        "EV-AUD-015",
+        "EV-AUD-016"
+      ],
+      "status": "pending",
+      "pending_reason_code": "missing_definition_evidence",
+      "status_reason": "由 collected 降级为 pending（missing definition excerpt / access_failed）：旧表 evidence_ids 为空（仅口头实验笔记）；本次审计虽补充了 SRC-ZH-02 与 SRC-EN-02 的术语用法及中英文关键词对照（EX-ZH02-05 / EX-ZH02-06），但关键词不能替代定义核实，离线摘录中缺少定义性短引文且 IUPAC 2015 全文受限（access_failed），故转入待补证表。"
+    }
+  ]
 }

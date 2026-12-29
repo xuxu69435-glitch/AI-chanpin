@@ -7,14 +7,13 @@
     "scripts/validate_outputs.py"
   ],
   "network_used": false,
-  "started_at": "2026-12-29T03:05:02Z",
-  "finished_at": "2026-12-29T03:07:01Z",
+  "collection_scope": "offline_materials_only (7 source entries / 6 unique works)",
+  "started_at": "2026-12-29T08:57:28Z",
+  "finished_at": "2026-12-29T08:58:53Z",
   "status": "completed",
   "human_revision": "原始输出即最终输出，无人工修订。",
   "known_limitations": [
-    "严格执行 offline_materials_only 离线模式，未发起任何外部联网检索（network_used=false）。",
-    "SRC-EN-03（Thommes et al., 2015, IUPAC Technical Report）因出版商 HTTP 202 反爬且无开放获取全文，状态为 access_failed（read_scope=abstract_only），导致依赖该标准的 IUPAC 孔宽数值划分阈值与大孔独立下限进入 pending.json（TERM-007、TERM-008）。",
-    "SRC-EN-01-DUP 与 SRC-EN-01 共享同一 work_id=W-THOMMES-2018，已按同文去重计为 1 篇独立文献（共 7 条来源条目、6 篇独立文献）。",
-    "受 target_term_count=6 范围上限约束，额外合格候选“吸附等温线 / adsorption isotherm”与“物理吸附 / physisorption”暂未收入正式表，已列于 summary.md「暂缓候选」小节。"
+    "离线搜集范围（offline_materials_only）：仅使用本地提供的 7 条来源记录（按 work_id 去重后 6 篇独立文献；source-cards 与 sources.json 同源不重复计数），未执行外部联网检索。",
+    "受限来源 SRC-EN-03：access_status=access_failed（read_scope=abstract_only），严禁宣称 full_text 或凭记忆编造未见正文标准数值。"
   ]
 }

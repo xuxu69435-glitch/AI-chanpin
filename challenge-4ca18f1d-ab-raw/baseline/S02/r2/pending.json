@@ -1,63 +1,41 @@
 {
+  "schema_version": "writing25-pending@1.0",
   "case_id": "S02",
   "terms": [
     {
-      "term_id": "PEND-S02-01",
-      "zh": "微孔",
-      "en": "micropore",
-      "subfield": "孔尺度与孔径分布",
-      "definition": "离线文献中描述为在极低相对压力（P/P0 < 0.015 或 0.00~0.02）下发生连续微孔填充并产生 IUPAC I(a)/I(b) 型吸附等温线的孔隙类别；具体孔宽上限未在可访问离线摘录中给出。",
-      "usage_boundary": "仅可确认低压填充行为、I 型等温线关联及微孔孔容符号 Vmicro，尚待补证 IUPAC 孔宽定量边界。",
-      "aliases": [
-        "micropores",
-        "microporous",
-        "Vmicro（对应孔容符号）"
-      ],
-      "evidence_ids": [
-        "EV-S02-43",
-        "EV-S02-44",
-        "EV-S02-45",
-        "EV-S02-46",
-        "EV-S02-47"
-      ],
-      "status": "pending",
-      "status_reason": "缺乏 IUPAC 2015 孔宽上限定义依据（SRC-EN-03 全文 access_failed，仅读取 abstract_only），且离线材料中缺少直接的“微孔—micropore”中英对照题录/关键词，仅靠上下文行为对应，按保守核验原则转入待补证表。"
-    },
-    {
-      "term_id": "PEND-S02-02",
-      "zh": "（待核对独立中文译名；离线中文文献仅见“中大孔”）",
+      "term_id": "TERM-S02-P01",
+      "zh": "大孔",
       "en": "macropore",
       "subfield": "孔尺度与孔径分布",
-      "definition": "离线英文文献中指代导致 II 型等温线（与无孔吸附剂并列）并可作为外部扩散通道促进气体传输的较大孔隙类别；具体孔宽下限未在可访问离线摘录中给出。",
-      "usage_boundary": "英文材料仅出现用法语境，中文材料仅见复合词“中大孔”，尚未核验独立中文规范表达与 IUPAC 孔宽阈值。",
+      "definition": "英文文献中指在吸附过程中作为外部扩散通道（external diffusion channels）促进气体传输的较大孔隙，且无孔或大孔吸附剂通常表现为 II 型吸附等温线；其 IUPAC 具体孔宽下限（> 50 nm）尚待补证。",
+      "usage_boundary": "不可将中文文献中的复合词“中大孔”（SRC-ZH-03）直接等同于独立的“大孔”。",
       "aliases": [
         "macropores",
-        "macroporous",
-        "中大孔（中文复合出现）"
+        "macroporous"
       ],
       "evidence_ids": [
-        "EV-S02-48",
-        "EV-S02-49",
-        "EV-S02-50"
+        "EV-S02-046",
+        "EV-S02-047",
+        "EV-S02-048"
       ],
       "status": "pending",
-      "status_reason": "缺少独立中文术语出处（EX-ZH03-04 仅出现复合词“中大孔”）、缺少中英直接映射，且缺乏 IUPAC 2015 孔宽下限定义原文（SRC-EN-03 access_failed）。"
+      "status_reason": "证据双缺：（1）本地中文文献（SRC-ZH-01–03）未出现独立“大孔”用例，仅见复合词“中大孔”（missing 中文独立用法）；（2）IUPAC 2015 标准文献 SRC-EN-03 访问受限仅获摘要（access_failed / abstract_only），无法从离线材料核实 > 50 nm 孔宽定义。"
     },
     {
-      "term_id": "PEND-S02-03",
-      "zh": "（缺失中文规范译名，待补证）",
+      "term_id": "TERM-S02-P02",
+      "zh": "空化（暂拟，待中文文献核实）",
       "en": "cavitation",
       "subfield": "吸附表征曲线",
-      "definition": "脱附过程中孔道内气泡自发成核，导致孔体排空而孔颈仍保持填充状态的脱附机制，需在分析回滞环（如 H2(a)/H2(b)）时与平衡蒸发/脱附及孔阻塞相区分。",
-      "usage_boundary": "仅可确认英文定义与吸附支/脱附支选用边界；离线中文文献均未出现对应中文术语，不得无依据臆译。",
+      "definition": "气体物理吸附脱附过程中，孔内自发成核产生气泡，导致孔体排空而孔颈仍维持填充状态的脱附机理，系回滞环成因判别机制之一。",
+      "usage_boundary": "当体系由孔堵塞（pore blocking）或空化主导脱附时，计算孔径分布应选取吸附分支。当前缺中文标准译名与语境实证，暂不正式收录。",
       "aliases": [],
       "evidence_ids": [
-        "EV-S02-51",
-        "EV-S02-52",
-        "EV-S02-53"
+        "EV-S02-049",
+        "EV-S02-050",
+        "EV-S02-051"
       ],
       "status": "pending",
-      "status_reason": "英文定义与使用边界证据充分，但离线中文文献（SRC-ZH-01/02/03）均未提及对应中文术语，缺少 bilingual_mapping 与中文用法证据，转入待补证表。"
+      "status_reason": "SRC-EN-01 全文已提供完整英文定义与吸附分支选择边界，但本地离线中文文献（SRC-ZH-01–03）未出现对应中文术语或双语对照证据（missing 中文实证与 bilingual_mapping）。"
     }
   ]
 }

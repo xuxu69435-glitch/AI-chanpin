@@ -1,49 +1,49 @@
 {
   "schema_version": "writing25-run-log@1.0",
   "case_id": "S03",
-  "round": "r2",
-  "arm": "baseline",
-  "skill_used": false,
   "mode": "maintain",
-  "model": "Gemini (Antigravity baseline subagent, inherit)",
+  "execution_role": "baseline_agent",
+  "model": "Antigravity runtime agent (baseline subagent)",
   "tools_used": [
     "read_file",
     "write_file",
-    "run_command (python local validation)"
+    "run_command (PowerShell / Python)"
   ],
   "network_used": false,
   "network_policy": "offline_materials_only",
-  "start_time": "2026-12-29T03:04:36Z",
-  "end_time": "2026-12-29T03:06:54Z",
-  "input_files": [
-    "c:/bs/aicp/work/challenge-4ca18f1d/task.md",
-    "c:/bs/aicp/work/challenge-4ca18f1d/datasets/paper2arm-task-challenge-4ca18f1d-03d28a89/1/resources/common/task-instruction.txt",
-    "c:/bs/aicp/work/challenge-4ca18f1d/datasets/paper2arm-task-challenge-4ca18f1d-03d28a89/1/resources/common/output-requirements.md",
-    "c:/bs/aicp/challenge-4ca18f1d-terminology/tasks/selfbuilt/S03/input.json",
-    "c:/bs/aicp/challenge-4ca18f1d-terminology/tasks/selfbuilt/materials/sources.json",
-    "c:/bs/aicp/challenge-4ca18f1d-terminology/tasks/selfbuilt/materials/existing-library.json",
-    "c:/bs/aicp/challenge-4ca18f1d-terminology/tasks/selfbuilt/materials/existing-evidence.json",
-    "c:/bs/aicp/challenge-4ca18f1d-terminology/tasks/selfbuilt/materials/change-requests.json"
-  ],
-  "output_directory": "c:/bs/aicp/work/ab2/baseline/S03/r2",
+  "start_time": "2026-12-29T08:59:43Z",
+  "end_time": "2026-12-29T08:59:43Z",
   "human_revision": {
-    "has_human_edits": false,
-    "actor": "agent",
+    "has_human_revision": false,
     "note": "无人工改动，原始输出即最终输出。"
   },
-  "counts": {
-    "legacy_terms": 7,
-    "collected_terms": 6,
-    "pending_terms": 2,
-    "target_term_count": 7,
-    "source_entries": 7,
-    "unique_works": 6,
-    "evidence_records": 35,
-    "change_records": 7
+  "inputs": {
+    "input_config": "challenge-4ca18f1d-terminology/tasks/selfbuilt/S03/input.json",
+    "existing_library": {
+      "path": "challenge-4ca18f1d-terminology/tasks/selfbuilt/materials/existing-library.json",
+      "library_version": "0.9.0-selfbuilt-legacy"
+    },
+    "existing_evidence": "challenge-4ca18f1d-terminology/tasks/selfbuilt/materials/existing-evidence.json",
+    "sources": {
+      "path": "challenge-4ca18f1d-terminology/tasks/selfbuilt/materials/sources.json",
+      "material_version": "1.1.0"
+    },
+    "change_requests": "challenge-4ca18f1d-terminology/tasks/selfbuilt/materials/change-requests.json"
+  },
+  "outputs_summary": {
+    "output_directory": "work/ab3/baseline/S03/r2",
+    "library_version": "1.0.0-maintained",
+    "collected_count": 7,
+    "pending_term_count": 0,
+    "subclaim_uncertainty_count": 3,
+    "source_entries_count": 7,
+    "unique_works_count": 6,
+    "evidence_count": 39,
+    "changes_count": 7
   },
   "known_limitations": [
-    "离线运行未联网（network_policy=offline_materials_only），仅使用输入材料包已落盘的有限短摘录。",
-    "SRC-EN-03（W-IUPAC-2015，Thommes et al. 2015）全文处于 access_failed（仅获 OpenAlex 公开摘要），导致微孔/介孔/大孔的 IUPAC 正式数值孔宽分界及微孔 BET Rouquerol 一致性准则细节无法在本轮离线核验。",
-    "正式收录数为 6 条（目标上限 7 条），因旧表 TERM-003 合并入 TERM-002、新增 TERM-008（回滞环）后，旧表 TERM-007（吸附等温线）虽补充了实证用法与关键词对照但缺少明确定义引文，按不编造凑数原则转入 pending.json。"
+    "离线运行未联网，完全依据随包提供的 7 条来源记录（去重后 6 篇独立文献）与短摘录完成核验。",
+    "SRC-EN-03（Thommes et al. 2015 IUPAC 报告）全文状态为 access_failed（仅获 OpenAlex 摘要），导致微孔/介孔正式数值孔宽分界、BET 一致性准则及吸附等温线权威定义原句无法从原文直接核验。",
+    "未为达成特定条目而编造引文，亦未因 SRC-EN-03 受限而静默删除旧表已有有效条目。"
   ]
 }

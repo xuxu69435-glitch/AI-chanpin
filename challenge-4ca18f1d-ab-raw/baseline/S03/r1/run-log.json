@@ -2,19 +2,23 @@
   "schema_version": "writing25-run-log@1.0",
   "case_id": "S03",
   "mode": "maintain",
-  "model": "Antigravity baseline agent (offline execution)",
+  "run_variant": "baseline",
+  "round": "r1",
+  "model": "Antigravity baseline agent (session runtime model)",
   "tools_used": [
     "read_file",
     "write_file",
-    "run_command (local Python build & consistency verification)"
+    "run_command (PowerShell / Python)"
   ],
-  "network_policy": "offline_materials_only",
   "network_used": false,
-  "start_time": "2026-12-29T03:00:43Z",
-  "end_time": "2026-12-29T03:02:52Z",
-  "budget_limits": {
-    "max_agent_steps": 40,
-    "max_wall_minutes": 20
+  "network_policy": "offline_materials_only",
+  "skill_directory_accessed": false,
+  "start_time": "2026-12-29T08:48:03Z",
+  "end_time": "2026-12-29T08:50:41Z",
+  "human_revision": {
+    "has_human_revision": false,
+    "actor": "agent",
+    "note": "无人工改动，原始输出即最终输出。"
   },
   "inputs_read": [
     "c:/bs/aicp/work/challenge-4ca18f1d/task.md",
@@ -22,28 +26,33 @@
     "c:/bs/aicp/work/challenge-4ca18f1d/datasets/paper2arm-task-challenge-4ca18f1d-03d28a89/1/resources/common/output-requirements.md",
     "c:/bs/aicp/challenge-4ca18f1d-terminology/tasks/selfbuilt/S03/input.json",
     "c:/bs/aicp/challenge-4ca18f1d-terminology/tasks/selfbuilt/materials/sources.json",
+    "c:/bs/aicp/challenge-4ca18f1d-terminology/tasks/selfbuilt/materials/source-cards/cards.md",
     "c:/bs/aicp/challenge-4ca18f1d-terminology/tasks/selfbuilt/materials/existing-library.json",
     "c:/bs/aicp/challenge-4ca18f1d-terminology/tasks/selfbuilt/materials/existing-evidence.json",
     "c:/bs/aicp/challenge-4ca18f1d-terminology/tasks/selfbuilt/materials/change-requests.json"
   ],
-  "human_revision": {
-    "has_human_edits": false,
-    "actor": "agent",
-    "note": "无人工改动，原始输出即最终输出。"
-  },
+  "outputs_written": [
+    "terms.json",
+    "pending.json",
+    "sources.json",
+    "evidence.json",
+    "changes.json",
+    "run-log.json",
+    "summary.md"
+  ],
   "counts": {
-    "legacy_terms_count": 7,
-    "collected_terms_count": 6,
-    "pending_terms_count": 2,
-    "evidence_count": 33,
-    "source_entries_count": 7,
-    "unique_works_count": 6,
-    "changes_count": 8,
-    "target_term_count": 7
+    "legacy_terms": 7,
+    "collected_terms": 7,
+    "pending_terms": 0,
+    "pending_verifications": 2,
+    "evidence_records": 40,
+    "source_entries": 7,
+    "unique_source_works": 6,
+    "change_records": 8
   },
   "known_limitations": [
-    "SRC-EN-03（Thommes et al., 2015 IUPAC Technical Report）全文访问状态为 access_failed（仅含 OpenAlex 公开摘要），导致无法在离线包内原文核验微孔/介孔/大孔定量孔宽分界（已记录于 PEND-001 及 TERM-001/TERM-002 边界）与 BET 一致性准则具体条文（已记录于 TERM-004 边界）。",
-    "TERM-007（吸附等温线 / adsorption isotherm）在离线文献中仅存在关键词双语对照与 77 K N2 测定语境，缺少概念定义句，因此转为 pending，正式收录共 6 条（略低于 target_term_count=7，依 quantity_policy 不凑数）。",
-    "所有文献引文仅基于 materials/sources.json 提供的已核对短摘录，未执行联网检索或读取包外原文。"
+    "离线运行未连接网络；仅依据本地提供的 7 条来源入口（去重后 6 篇独立文献）中的逐字摘录完成核验。",
+    "SRC-EN-03（Thommes et al., 2015 IUPAC 报告）全文状态为 access_failed（仅获 OpenAlex 公开摘要两句），因此未能从原文直接核验 IUPAC 正式孔宽数值分界及微孔材料 BET 一致性准则细则。",
+    "总孔容（TERM-005）在离线摘录中直接对应“pore volume / pore volumes”与符号 Vt，未直接检索到“total pore volume”完整英文短语。"
   ]
 }
