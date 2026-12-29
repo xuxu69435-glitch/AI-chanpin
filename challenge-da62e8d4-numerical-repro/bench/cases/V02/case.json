@@ -1,0 +1,40 @@
+{
+  "case_id": "V02-PDE-CN",
+  "task": "运行包内两份一维反应扩散方程数值求解器 candidate_a.py 与 candidate_b.py，核对隐式权重 theta、无通量诺伊曼（Neumann）边界条件与步长参数来源，按事前容差比较纯扩散质量守恒误差与终端峰值浓度，并区分代码实现偏差与缺少高阶参考网格源码导致的不可核验残差（自建验证套件）。",
+  "materials": [
+    "materials/paper_excerpt.md",
+    "materials/candidate_a.py",
+    "materials/candidate_b.py"
+  ],
+  "tolerances": {
+    "pure_diffusion_mass_drift": {
+      "target_value": 0.0,
+      "tolerance_type": "upper_bound",
+      "tolerance_value": 1e-12,
+      "source": "materials/paper_excerpt.md#Page4-Table1"
+    },
+    "reaction_peak_u_T": {
+      "target_value": 0.3661,
+      "tolerance_type": "abs",
+      "tolerance_value": 0.002,
+      "source": "materials/paper_excerpt.md#Page4-Table1"
+    }
+  },
+  "output_contract": {
+    "required_fields": [
+      "case_id",
+      "status",
+      "scope_boundary",
+      "sources",
+      "missing_materials",
+      "environment_snapshot",
+      "parameter_alignment",
+      "candidate_runs",
+      "tolerance_comparisons",
+      "discrepancy_attributions",
+      "reproduction_conclusion",
+      "uncertainty",
+      "change_records"
+    ]
+  }
+}
