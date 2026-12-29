@@ -1,8 +1,10 @@
 {
+  "schema_version": "writing25-sources@1.0",
   "case_id": "S02",
   "material_version": "1.1.0",
+  "source_entry_count": 7,
   "unique_work_count": 6,
-  "deduplication_note": "SRC-EN-01 与 SRC-EN-01-DUP 共享 work_id=W-THOMMES-2018，为同一论文的不同入口，未重复计为两篇独立文献；SRC-EN-03（W-IUPAC-2015）访问受限，仅读取公开摘要（read_scope=abstract_only, access_status=access_failed）。",
+  "dedup_note": "SRC-EN-01 与 SRC-EN-01-DUP 共享 work_id=W-THOMMES-2018，按独立文献去重后共 6 篇（其中 5 篇 full_text 可读，1 篇 SRC-EN-03 为 access_failed / abstract_only）。",
   "sources": [
     {
       "source_id": "SRC-EN-01",

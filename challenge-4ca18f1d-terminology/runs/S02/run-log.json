@@ -10,7 +10,7 @@
   ],
   "network_used": false,
   "started_at": "2026-12-28T15:48:00+08:00",
-  "finished_at": "2026-12-29T02:59:23Z",
+  "finished_at": "2026-12-29T08:46:50Z",
   "status": "completed",
   "human_revision": "原始输出即最终输出，无人工修订（故不另建 raw/ 目录）。",
   "quote_matching_policy": "所有 quote 均逐字摘录自离线材料；scripts/validate_outputs.py 采用去除全部空白字符后的逐字子串比对，以消除 PDF 提取断行与空格干扰。",

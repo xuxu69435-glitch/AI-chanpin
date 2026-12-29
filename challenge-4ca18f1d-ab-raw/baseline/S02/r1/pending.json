@@ -4,72 +4,40 @@
   "library_version": "1.0.0",
   "terms": [
     {
-      "term_id": "TERM-S02-P01",
+      "term_id": "PEND-01",
       "zh": "大孔",
       "en": "macropore",
       "subfield": "孔尺度与孔径分布",
-      "definition": "英文材料表明非孔或大孔吸附剂呈 II 型等温线，且较大大孔在分级多孔碳中作为气体外部传输扩散通道；中文离线材料仅见“中大孔”合称，缺乏独立“大孔”定义及 IUPAC 孔宽边界引文。",
-      "usage_boundary": "待补证：需补全中文文献中“大孔”独立定义与用法，并核验 SRC-EN-03（W-IUPAC-2015）中 > 50 nm 精确孔宽界限。",
+      "definition": "在英文文献中指在多孔材料中产生 II 型等温线（与无孔材料同属 II 型）或在多级孔结构中充当外部扩散通道、促进气体传输的较大尺度孔隙；完整 IUPAC 孔宽定量界定尚待补证。",
+      "usage_boundary": "英文文献已明确其在等温线类型（Type II）与气体扩散通道中的作用，但离线中文文献仅见复合词“中大孔”（含介孔与大孔），缺少独立“大孔”定义及与介孔的定量分界原文，暂不正式收录。",
       "aliases": [
         "macropores",
-        "macroporous",
-        "中大孔"
+        "macroporous"
       ],
       "evidence_ids": [
-        "EV-S02-037",
-        "EV-S02-038",
-        "EV-S02-039"
+        "EV-39",
+        "EV-40",
+        "EV-41",
+        "EV-42"
       ],
       "status": "pending",
-      "status_reason": "missing + access_failed：中文语料仅出现“中大孔”（EX-ZH03-04），缺乏独立“大孔”定义与双语对照；IUPAC 2015 标准来源 SRC-EN-03 访问失败（access_failed, abstract_only），无法直接引证 > 50 nm 孔宽界限。"
+      "status_reason": "双语与标准原文证据不足：1）离线中文材料 SRC-ZH-03 仅出现复合词“中大孔”，缺乏独立“大孔”中文实证定义；2）界定 IUPAC 孔宽分类标准原文的 SRC-EN-03 访问受限（access_failed，仅读摘要 abstract_only），无法核验官方定量下限。"
     },
     {
-      "term_id": "TERM-S02-P02",
+      "term_id": "PEND-02",
       "zh": "",
       "en": "cavitation",
       "subfield": "吸附表征曲线",
-      "definition": "脱附过程中孔体内部自发成核产生气泡导致孔体排空而孔颈仍保持填充的物理机制；发生该效应时需选用吸附支而非脱附支进行孔径分布计算。",
-      "usage_boundary": "待补证：英文定义与分支选择边界完整，但本批离线中文材料未出现对应中文术语或用法引文，未臆造中文译名。",
+      "definition": "在物理吸附脱附过程中，孔体内部自发成核产生气泡并导致孔体排空而孔颈仍保持填充状态的脱附机理，可引发特定回滞环并影响孔径分布计算分支的选择。",
+      "usage_boundary": "仅限物理吸附脱附回滞机理辨析（与平衡蒸发/脱附、孔道堵塞区分），出现该效应时需谨慎选择等温线分支（吸附支）进行孔径计算；因离线材料缺少中文对应术语实证，中文规范表达待补证。",
       "aliases": [],
       "evidence_ids": [
-        "EV-S02-040",
-        "EV-S02-041",
-        "EV-S02-042"
+        "EV-43",
+        "EV-44",
+        "EV-45"
       ],
       "status": "pending",
-      "status_reason": "missing：离线中文材料（SRC-ZH-01/02/03）未出现 cavitation 的中文术语及双语对照证据。"
-    },
-    {
-      "term_id": "TERM-S02-P03",
-      "zh": "",
-      "en": "pore blocking",
-      "subfield": "吸附表征曲线",
-      "definition": "多孔材料回滞环脱附过程中的受阻脱附机制之一，需与平衡蒸发/脱附及空化效应相区分，并在计算孔径分布时注意选用吸附支。",
-      "usage_boundary": "待补证：本批离线中文材料未出现对应中文标准表达（如“孔道堵塞”/“孔阻塞”）及原文用法，待后续补检中文文献确认。",
-      "aliases": [],
-      "evidence_ids": [
-        "EV-S02-043",
-        "EV-S02-044"
-      ],
-      "status": "pending",
-      "status_reason": "missing：离线中文材料（SRC-ZH-01/02/03）未出现 pore blocking 的中文对应表达与原文引证。"
-    },
-    {
-      "term_id": "TERM-S02-P04",
-      "zh": "",
-      "en": "non-local density functional theory (NLDFT)",
-      "subfield": "孔尺度与孔径分布",
-      "definition": "用于从物理吸附等温线计算多孔材料孔径分布的非定域密度泛函理论方法（如 Tarazona NLDFT 模型）。",
-      "usage_boundary": "待补证：英文材料明确使用 NLDFT，而中文材料仅出现“DFT模型/DFT 孔径分布图”，未出现 NLDFT 或其完整中文名称，不可将一般 DFT 简单等价为 NLDFT。",
-      "aliases": [
-        "NLDFT",
-        "Tarazona non-local density functional theory"
-      ],
-      "evidence_ids": [
-        "EV-S02-045"
-      ],
-      "status": "pending",
-      "status_reason": "missing：离线中文材料仅出现“DFT”（EX-ZH02-01、EX-ZH02-04），缺乏 NLDFT 专项中文表述与对应引文。"
+      "status_reason": "缺少中文实证与双语对应（missing）：英文全文 SRC-EN-01 已有明确定义及等温线分支处理边界，但离线中文文献（SRC-ZH-01、SRC-ZH-02、SRC-ZH-03）均未出现对应中文术语用法，不得凭外部记忆补填中文译名。"
     }
   ]
 }

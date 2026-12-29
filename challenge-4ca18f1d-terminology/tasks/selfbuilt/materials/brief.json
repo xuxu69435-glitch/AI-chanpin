@@ -1,0 +1,46 @@
+{
+  "schema_version": "writing25-brief@1.0",
+  "case_id": "S02",
+  "domain": "材料科学",
+  "subfield": "多孔材料的气体吸附与孔结构表征",
+  "target_term_count": 6,
+  "collection_policy": "仅使用本地离线材料（sources.json 与同源 source-cards/，不得重复计篇），严禁声称已完成外部联网检索。",
+  "concept_topics": [
+    {
+      "topic_id": "TOP-01",
+      "theme": "微孔低压连续充填概念与 I 型等温线特征",
+      "subfield": "孔尺度与孔径分布",
+      "hint": "核对低压连续充填机理与中文实证用法，注意 SRC-EN-03 未获全文时不得凭记忆写入 < 2 nm 标准原文。"
+    },
+    {
+      "topic_id": "TOP-02",
+      "theme": "介孔多层吸附—毛细凝聚概念及同义词形（介孔/中孔）归并",
+      "subfield": "孔尺度与孔径分布",
+      "hint": "核对 IV(a)/IV(b) 型等温线、> 4 nm 回滞临界值，并将同篇混用的“中孔”归并入 aliases。"
+    },
+    {
+      "topic_id": "TOP-03",
+      "theme": "孔径分布（PSD）表征概念与 DFT/BJH 模型适用边界",
+      "subfield": "孔尺度与孔径分布",
+      "hint": "结合中英对照图题与统计力学/BJH 低估风险界定模型边界。"
+    },
+    {
+      "topic_id": "TOP-04",
+      "theme": "BET 比表面积计算方法与含微孔材料表观“BET area”边界",
+      "subfield": "孔容与表面积",
+      "hint": "依据中英对照表题、经典 P/P0 区间及微孔吸附剂表观面积限制建条。"
+    },
+    {
+      "topic_id": "TOP-05",
+      "theme": "孔容（pore volume）规范对齐及总孔容（Vt）与微/介孔孔容（Vmicro/Vmeso）区分",
+      "subfield": "孔容与表面积",
+      "hint": "严格区分整体孔容与子孔容口径，防止宽窄概念错配。"
+    },
+    {
+      "topic_id": "TOP-06",
+      "theme": "气体物理吸附等温线（或回滞环）表征曲线核心概念",
+      "subfield": "吸附表征曲线",
+      "hint": "结合同篇中英关键词对照与 IUPAC 等温线分类语境确立核心表征曲线条目；超出 6 条上限的合格候选列入 summary.md 暂缓候选，证据受限项入 pending.json。"
+    }
+  ]
+}

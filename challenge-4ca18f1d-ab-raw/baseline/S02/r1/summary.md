@@ -1,40 +1,56 @@
-# S02 专业领域中英术语库建设运行摘要（Baseline / build）
+# S02 专业领域中英术语库建设结果汇总（mode=build, r1）
 
-## 1. 任务与执行条件
-- **案例编号**：`S02`（自建验证集｜Skill 建表能力，公开任务复跑）
-- **运行模式**：`build`（从零建表）
-- **领域与子方向**：材料科学 — 多孔材料的气体吸附与孔结构表征
-- **目标范围**：孔尺度与孔径分布、孔容与表面积、吸附表征曲线（目标条目数 `target_term_count = 6`）
-- **网络条件**：`offline_materials_only`（未联网，仅依据 `materials/sources.json` 离线短摘录建表）
-- **人工修订**：无（原始输出即最终输出）
+## 1. 任务与执行概况
 
-## 2. 来源核查与去重情况
-- **来源条目总数**：7 条（对应 **6 篇**独立文献 `work_id`）
-  - **可访问全文（5 篇）**：`SRC-EN-01`（`W-THOMMES-2018`）、`SRC-EN-02`（`W-PMC13695153`）、`SRC-ZH-01`（`W-LIU-2024`）、`SRC-ZH-02`（`W-FAN-2025`）、`SRC-ZH-03`（`W-CAO-2015`）
-  - **同论文重复入口去重（1 条）**：`SRC-EN-01-DUP` 与 `SRC-EN-01` 指向同一论文 `W-THOMMES-2018`（仅 `metadata_only`），已标记 `dedup_status=duplicate_entry_of_SRC-EN-01`，未重复计数。
-  - **访问受限（1 篇）**：`SRC-EN-03`（`W-IUPAC-2015`）因出版商反爬挑战导致全文访问失败（`access_status=access_failed`，`read_scope=abstract_only`），仅可读取 2 句公开摘要。
+- **案例编号**：`S02`（自建验证集｜Skill 建表能力，`mode=build`）
+- **目标领域与子方向**：材料科学 — 多孔材料的气体吸附与孔结构表征（`孔尺度与孔径分布`、`孔容与表面积`、`吸附表征曲线`）
+- **网络与材料边界**：严格遵守 `offline_materials_only`（未联网），仅基于 `input.json`、`brief.json`、`sources.json` 及同源阅读版 `source-cards/cards.md` 建表。
+- **来源去重统计**：输入共 7 条文献入口记录，其中 `SRC-EN-01` 与 `SRC-EN-01-DUP` 共享同一 `work_id=W-THOMMES-2018`，`source-cards/cards.md` 为同一批文献的阅读版，去重后实际独立文献为 **6 篇**（中文全文 3 篇、英文全文 2 篇、英文仅摘要且访问受限 1 篇）。
+- **人工修订情况**：无人工改动，原始自动输出即最终输出。
 
-## 3. 收录与待补证统计
-- **正式收录（`terms.json`）**：**6 条**（覆盖 3 个目标子方向各 2 条，`status=collected`）
-- **待补证（`pending.json`）**：**4 条**（`status=pending`）
-- **逐条文献证据（`evidence.json`）**：**45 条**（全部引文均为 `sources.json` 逐字短摘录，标明 `support_type` 与具体 `locator`）
-- **变更记录（`changes.json`）**：**0 条**（`mode=build` 新建表，按规范保留空数组）
+## 2. 数量统计
 
-## 4. 正式收录术语清单与关键核验要点
+| 类别 | 数量 | 说明 |
+|---|---:|---|
+| 正式收录术语（`terms.json`） | 6 | 对应 `brief.json` 中 `TOP-01` 至 `TOP-06`，符合 `target_term_count=6` |
+| 待补证术语（`pending.json`） | 2 | 存在中文实证缺失或权威标准原文访问受限的条目 |
+| 暂缓候选术语（本文件记录） | 3 | 证据充分但超出 6 条上限，按规则暂缓列入 |
+| 文献证据条目（`evidence.json`） | 45 | 逐条绑定 `source_id`、`excerpt_id` 与逐字原文短引文 |
+| 变更记录（`changes.json`） | 0 | `build` 新建模式无旧表变更 |
 
-| term_id | 中文 | 英文 | 子方向 | 关键归并与使用边界 |
-|---|---|---|---|---|
-| `TERM-S02-001` | 介孔 | mesopore | 孔尺度与孔径分布 | 归并“中孔”；明确 > 4 nm 引发迟滞回路及 `Vmeso` 区分；标注 IUPAC 2–50 nm 界限因 `SRC-EN-03` 未获全文而未直接引证 |
-| `TERM-S02-002` | 孔径分布 | pore size distribution | 孔尺度与孔径分布 | 同图题中英对照；明确 BJH 低估介孔孔径可达 30% 及 DFT 适用微孔–介孔全范围 |
-| `TERM-S02-003` | BET比表面积 | BET specific surface area | 孔容与表面积 | 同表题中英对照；限定 P/P0 0.05–0.3（或 0.35）适用区间，微孔材料仅作表观“BET area” |
-| `TERM-S02-004` | 孔容 | pore volume | 孔容与表面积 | 同表题中英对照；严格区分 `Vt` / `Vmicro` / `Vmeso` 及 BJH 计算口径 |
-| `TERM-S02-005` | 吸附等温线 | adsorption isotherm | 吸附表征曲线 | 同篇关键词对照；涵盖 77 K N2 测试与 I(a)/II/IV(a) 分型，区分实测曲线与理论方程 |
-| `TERM-S02-006` | 回滞环 | hysteresis loop | 吸附表征曲线 | 归并“回滞环”“迟滞回路”“滞后回线”；涵盖 P/P0 ≥ ca. 0.4（含特例 0.2~0.3）、H2(b)/H3/H4 型及孔道堵塞/空化风险 |
+## 3. 正式收录术语一览（6 条）
 
-## 5. 待补证条目与未完成部分说明
-1. **`TERM-S02-P01`（大孔 / macropore）**：中文语料仅出现“中大孔”合称（`EX-ZH03-04`），缺少独立“大孔”定义；且 `SRC-EN-03`（IUPAC 2015 报告）访问失败，无法直接引证 > 50 nm 孔宽界限。
-2. **`TERM-S02-P02`（`""` / cavitation）**：`SRC-EN-01` 提供了机理定义与吸附支选择边界，但离线中文文献未出现对应中文术语。
-3. **`TERM-S02-P03`（`""` / pore blocking）**：`SRC-EN-01` 提供了回滞环解析用法，但离线中文文献未出现对应中文表述。
-4. **`TERM-S02-P04`（`""` / non-local density functional theory (NLDFT)）**：`SRC-EN-02` 明确使用 NLDFT，但中文材料仅见泛指“DFT 模型”，缺乏 NLDFT 专项中文引证。
+| `term_id` | 中文规范表达 | 英文规范表达 | 子方向 | 归并别名（`aliases`） | 证据数 |
+|---|---|---|---|---|---:|
+| `TERM-01` | 微孔 | micropore | 孔尺度与孔径分布 | `micropores`, `微孔结构` | 6 |
+| `TERM-02` | 介孔 | mesopore | 孔尺度与孔径分布 | `中孔`, `mesopores`, `介孔结构` | 6 |
+| `TERM-03` | 孔径分布 | pore size distribution | 孔尺度与孔径分布 | `PSD` | 7 |
+| `TERM-04` | BET 比表面积 | BET surface area | 孔容与表面积 | `BET specific surface area`, `BET area`, `比表面积` | 6 |
+| `TERM-05` | 孔容 | pore volume | 孔容与表面积 | `pore volumes` | 7 |
+| `TERM-06` | 吸附等温线 | adsorption isotherm | 吸附表征曲线 | `adsorption isotherms`, `吸—脱附等温线`, `N2等温线` | 6 |
 
-> **范围控制说明**：语料中另有“微孔 / micropore”“毛细凝聚 / capillary condensation”“物理吸附 / physisorption”等概念具有较充足的双语引文，为贴合 `target_term_count=6` 范围控制，本轮在 3 个子方向各优先收录最具代表性与归并/边界价值的 2 条核心术语。
+### 关键概念核验与边界处理
+1. **未补写未读标准原文**：`SRC-EN-03`（IUPAC 2015 报告）访问失败且仅获摘要（`abstract_only`），因此在 `TERM-01`（微孔）与 `TERM-02`（介孔）中仅写入已读全文实证的低压连续充填区间（`P/P0 < 0.015`、`0.00~0.02`）及 IV(a) 回滞临界值（`> 4 nm`），未凭记忆补写 `< 2 nm`、`2–50 nm` 等 IUPAC 标准原文阈值。
+2. **同义词形归并**：`SRC-ZH-02` 正文同时混用“介孔”与“中孔”，已在 `TERM-02` 中将“中孔”归并入 `aliases`；而 `SRC-ZH-03` 中的“中大孔”涵盖介孔与大孔两类尺度，未做错误归并。
+3. **模型与口径边界**：`TERM-03` 区分了统计力学（DFT/NLDFT）全范围准确性与 BJH 法低估孔径（可达 30%）的风险；`TERM-04` 明确含微孔吸附剂只能报告表观“BET area”；`TERM-05` 严格区分总孔容（`Vt`）与微孔孔容（`Vmicro`）、介孔孔容（`Vmeso`），防止宽窄概念错配。
+
+## 4. 待补证条目（2 条，见 `pending.json`）
+
+1. **`PEND-01`（`大孔` / `macropore`）**：`SRC-EN-01` 与 `SRC-EN-02` 虽有英文用法（Type II 等温线、外部扩散通道），但离线中文文献仅见复合词“中大孔”（`SRC-ZH-03`），缺少独立“大孔”中文定义与用法，且 `SRC-EN-03`（IUPAC 2015 报告）访问失败仅读摘要，暂无法核验孔宽定量下限原文。
+2. **`PEND-02`（`[待补中文对应词]` / `cavitation`）**：`SRC-EN-01` 提供了清晰的英文定义（孔体内部自发气泡成核导致脱附而孔颈保持填充），但离线中文文献无对应中文术语实证，不得凭外部记忆补填中文译名。
+
+## 5. 超出 6 条上限的暂缓候选（Qualified Candidates Deferred）
+
+以下候选术语在离线中英文全文中均具备双语实证，但受 `target_term_count = 6` 上限控制，暂不写入 `terms.json`，留待后续扩库（如维护/扩充任务）优先纳入：
+
+1. **回滞环 / 迟滞回路 / 滞后回线（`hysteresis loop` / `hysteresis`）**：
+   - 来源依据：`SRC-EN-01`（`EX-EN01-04`, `EX-EN01-05`, `EX-EN01-16`）、`SRC-EN-02`（`EX-EN02-01`）、`SRC-ZH-01`（`EX-ZH01-01`）、`SRC-ZH-02`（`EX-ZH02-02`）、`SRC-ZH-03`（`EX-ZH03-05`）。涉及 H2(a)/H2(b)/H3/H4 型分类及中文“回滞环 / 迟滞回路 / 滞后回线”三词归并。
+2. **毛细凝聚（`capillary condensation`）**：
+   - 来源依据：`SRC-EN-01`（`EX-EN01-03`, `EX-EN01-04`, `EX-EN01-10`）与 `SRC-ZH-03`（`EX-ZH03-04`），明确其作为介孔充填及高压区非饱和急剧上升的核心物理机理。
+3. **物理吸附（`physisorption`）**：
+   - 来源依据：`SRC-EN-02`（`EX-EN02-05` 可逆物理吸附与化学吸附区分）与 `SRC-ZH-02`（`EX-ZH02-09` 物理吸附作用力）。
+
+## 6. 已知限制与未完成部分
+
+- `SRC-EN-03`（DOI: `10.1515/pac-2014-1117`）因出版商 HTTP 202 反爬挑战无法获取全文，仅读取 OpenAlex 公开摘要，导致 IUPAC 2015 权威孔宽阈值及部分回滞/空化规范定义无法在本轮核实。
+- 本次运行为全离线构建（`network=false`），未执行外部在线文献检索；所列英文与中文术语边界严格受限于本次提供的 6 篇独立文献摘要/全文摘录。

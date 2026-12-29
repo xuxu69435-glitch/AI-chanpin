@@ -1,14 +1,21 @@
 {
   "schema_version": "writing25-sources@1.0",
   "material_version": "1.1.0",
-  "case_id": "S03",
-  "source_summary": {
+  "deduplication_summary": {
     "total_source_entries": 7,
-    "unique_works_count": 6,
+    "unique_works_by_work_id": 6,
     "accessible_full_text_works": 5,
-    "access_failed_abstract_only_works": 1,
-    "duplicate_metadata_entries": 1,
-    "deduplication_note": "SRC-EN-01（OSTI 接受稿全文）与 SRC-EN-01-DUP（DOI 落地页元数据）共享同一 work_id=W-THOMMES-2018 与同一 DOI，合并计为 1 篇独立文献，禁止重复计数。"
+    "abstract_only_failed_works": 1,
+    "duplicate_groups": [
+      {
+        "work_id": "W-THOMMES-2018",
+        "primary_source_id": "SRC-EN-01",
+        "duplicate_source_ids": [
+          "SRC-EN-01-DUP"
+        ],
+        "note": "SRC-EN-01（OSTI 全文）与 SRC-EN-01-DUP（DOI 落地页元数据）指向同一论文，按 work_id 去重后计为 1 篇独立文献。"
+      }
+    ]
   },
   "sources": [
     {
@@ -119,12 +126,8 @@
           "locator": "PDF p.6, Section 3 (Adsorption mechanism)"
         }
       ],
-      "canonical_source_id": "SRC-EN-01",
-      "is_duplicate_entry": false,
-      "counted_in_unique_works": true,
-      "related_duplicate_source_ids": [
-        "SRC-EN-01-DUP"
-      ]
+      "is_primary_entry": true,
+      "deduplication_note": "主入口（OSTI 开放获取全文）；与 SRC-EN-01-DUP 共享同一 work_id=W-THOMMES-2018。"
     },
     {
       "source_id": "SRC-EN-01-DUP",
@@ -145,10 +148,9 @@
           "locator": "PDF p.1, Title / DOI metadata"
         }
       ],
-      "canonical_source_id": "SRC-EN-01",
-      "is_duplicate_entry": true,
-      "counted_in_unique_works": false,
-      "dedup_disposition": "merged_into_SRC-EN-01_for_work_counting"
+      "is_primary_entry": false,
+      "duplicate_of": "SRC-EN-01",
+      "deduplication_note": "同论文 DOI 落地页元数据入口（work_id=W-THOMMES-2018），归并至 SRC-EN-01，统计文献数量时不重复计数。"
     },
     {
       "source_id": "SRC-EN-02",
@@ -198,9 +200,7 @@
           "locator": "Full-text XML, Results (Pore size distribution)"
         }
       ],
-      "canonical_source_id": "SRC-EN-02",
-      "is_duplicate_entry": false,
-      "counted_in_unique_works": true
+      "is_primary_entry": true
     },
     {
       "source_id": "SRC-EN-03",
@@ -226,9 +226,8 @@
           "locator": "OpenAlex public abstract, sentence 2"
         }
       ],
-      "canonical_source_id": "SRC-EN-03",
-      "is_duplicate_entry": false,
-      "counted_in_unique_works": true
+      "is_primary_entry": true,
+      "impact_assessment": "由于出版商返回 HTTP 202 反爬挑战且无开放获取全文，仅读取到 OpenAlex 公开摘要两句（abstract_only / access_failed）。因此无法从本来源核验 IUPAC 2015 正式孔宽数值分界（微孔/介孔/大孔具体纳米界值）及 BET 线性区选择一致性准则，相关内容在术语边界与不确定性中明确标出，未编造引文。"
     },
     {
       "source_id": "SRC-ZH-01",
@@ -273,9 +272,7 @@
           "locator": "PDF p.4, 3.4 孔道结构"
         }
       ],
-      "canonical_source_id": "SRC-ZH-01",
-      "is_duplicate_entry": false,
-      "counted_in_unique_works": true
+      "is_primary_entry": true
     },
     {
       "source_id": "SRC-ZH-02",
@@ -335,9 +332,7 @@
           "locator": "PDF p.7, 2.2 吸附机理分析"
         }
       ],
-      "canonical_source_id": "SRC-ZH-02",
-      "is_duplicate_entry": false,
-      "counted_in_unique_works": true
+      "is_primary_entry": true
     },
     {
       "source_id": "SRC-ZH-03",
@@ -377,9 +372,7 @@
           "locator": "PDF p.4, 2.2 页岩及干酪根氮气吸附/脱附曲线"
         }
       ],
-      "canonical_source_id": "SRC-ZH-03",
-      "is_duplicate_entry": false,
-      "counted_in_unique_works": true
+      "is_primary_entry": true
     }
   ]
 }

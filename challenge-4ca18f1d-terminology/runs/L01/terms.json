@@ -1,5 +1,5 @@
 {
-  "library_version": "2.0.0-cumulative",
+  "library_version": "3.0.0-cumulative-reviewed",
   "terms": [
     {
       "term_id": "TERM-001",
@@ -360,7 +360,7 @@
       "en": "Barrett–Joyner–Halenda (BJH) method",
       "subfield": "孔尺度与孔径分布",
       "definition": "基于经典宏观热力学开尔文方程框架、常在相对压力 P/P0 约 0.06–0.99 区间用于介孔孔径分布与孔容分析的经典计算方法（Barrett, Joyner & Halenda, 1951）。",
-      "usage_boundary": "已知 BJH 法会系统低估狭窄介孔孔径（低估幅度可达 30%），不宜单独用于微孔或小介孔的精确孔径定量，建议与 DFT/NLDFT 方法对照。",
+      "usage_boundary": "已知 BJH 法会系统低估狭窄介孔孔径（低估幅度可达 30%），不宜单独用于微孔或小介孔的精确孔径定量，建议与 DFT/NLDFT 方法对照。（人工复核注：SRC-ZH-03 原文拼写为“Johner”，规范英文人名拼写应以 SRC-EN-01“Barrett–Joyner–Halenda”为准，引文保留原貌不改字。）",
       "aliases": [
         "BJH",
         "BJH模型",
@@ -372,7 +372,7 @@
       ],
       "status": "collected",
       "status_reason": "新增 TERM-019；英文综述明确给出适用边界与低估 30% 缺陷，中文文献给出中文法名与实验压力区。",
-      "review_status": "self_checked"
+      "review_status": "human_reviewed"
     },
     {
       "term_id": "TERM-020",

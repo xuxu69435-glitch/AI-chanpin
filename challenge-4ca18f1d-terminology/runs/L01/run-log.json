@@ -8,9 +8,9 @@
   ],
   "network_used": false,
   "started_at": "2026-12-29T02:57:21Z",
-  "finished_at": "2026-12-29T02:59:24Z",
+  "finished_at": "2026-12-29T08:46:51Z",
   "status": "completed",
-  "human_revision": "原始输出即最终输出，无人工修订。",
+  "human_revision": "已完成 1 项人工复核修订（actor='human'，见 changes.json CHG-L01-003）：自动生成的原始术语表已完整留存于 runs/L01/raw/terms.json，人工复核在 TERM-019（BJH法）边界说明中补充了文献人名拼写变体（Johner vs Joyner）核对提示。",
   "known_limitations": [
     "本案例运行于自建真实文献验证集（tasks/selfbuilt/L01，materials v1.1.0），不冒充主办方内部材料。",
     "SRC-EN-03（Thommes et al. 2015, doi:10.1515/pac-2014-1117）全文 access_failed，IUPAC 精确孔宽数值界限记入 pending.json（TERM-P01）。",

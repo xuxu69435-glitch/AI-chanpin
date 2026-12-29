@@ -1,7 +1,9 @@
 {
   "schema_version": "writing25-sources@1.0",
   "material_version": "1.1.0",
-  "audit_read_note": "本次离线 audit 严格基于输入 materials/sources.json 中的既有文献元数据与逐字短摘录进行核查；SRC-EN-01 与 SRC-EN-01-DUP 共享 work_id=W-THOMMES-2018（同论文不重复计数）；SRC-EN-03 状态为 access_failed（仅 abstract_only）。",
+  "record_count": 7,
+  "unique_work_count": 6,
+  "dedup_note": "7 条来源记录按 work_id 去重后为 6 篇独立文献（SRC-EN-01 与 SRC-EN-01-DUP 均指向 W-THOMMES-2018）；source-cards/cards.md 为同一批文献的阅读版，未重复计数。",
   "sources": [
     {
       "source_id": "SRC-EN-01",

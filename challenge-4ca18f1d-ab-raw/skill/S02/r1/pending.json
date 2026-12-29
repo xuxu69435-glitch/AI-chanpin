@@ -2,20 +2,19 @@
   "terms": [
     {
       "term_id": "TERM-P01",
-      "zh": "IUPAC 孔宽分类界限",
-      "en": "IUPAC pore width classification",
+      "zh": "IUPAC 孔宽数值分类界限",
+      "en": "IUPAC pore-size classification thresholds",
       "subfield": "孔尺度与孔径分布",
-      "definition": "依据 2015 年 IUPAC 物理吸附报告（更新自 1985 年手册）对微孔、介孔、大孔孔宽数值边界及等温线/回滞环细分的标准划分依据（当前离线材料未包含该报告正文）。",
-      "usage_boundary": "不可凭记忆补写具体数值界限（如微孔/介孔/大孔纳米阈值或 BET 一致性四准则）；需待获取 SRC-EN-03 全文后核验并补全具体定义与边界。",
+      "definition": "待核验概念：2015 IUPAC 技术报告（Thommes et al.）中关于微孔、介孔、大孔的精确孔宽数值分界标准及 BET 一致性判据正文原文。",
+      "usage_boundary": "当前仅读取 SRC-EN-03 的 OpenAlex 公开摘要，严禁凭模型记忆补入未在已读材料中出现的具体纳米分界值。",
       "aliases": [
-        "IUPAC 孔径分类标准",
-        "IUPAC pore size classification"
+        "IUPAC 2015 pore width thresholds"
       ],
       "evidence_ids": [
-        "EV-029"
+        "EV-P01"
       ],
       "status": "pending",
-      "status_reason": "access_failed：核心标准文献 SRC-EN-03（Thommes et al., 2015 IUPAC Technical Report）因出版商反爬挑战（HTTP 202）且无开放获取全文，read_scope 仅为 abstract_only，摘要未包含具体孔宽分类数值定义，须获取全文后补证。",
+      "status_reason": "access_failed: 核心标准文献 SRC-EN-03 (W-IUPAC-2015) 因出版商 HTTP 202 反爬且无开放获取全文，仅取得 OpenAlex 摘要（read_scope=abstract_only），缺少正文数值分界原文，进入待补证表。",
       "review_status": "self_checked"
     },
     {
@@ -23,19 +22,18 @@
       "zh": "大孔",
       "en": "macropore",
       "subfield": "孔尺度与孔径分布",
-      "definition": "在气体物理吸附及多级孔材料中常作为外部扩散通道、吸附等温线可呈 II 型且高相对压力区伴随吸附量上升的较大尺度孔道；离线材料尚未提供该术语的独立中文规范双语对照或精确孔宽界限定义。",
-      "usage_boundary": "不可直接并入“介孔”或凭记忆补写孔宽下限数值；中文材料中目前仅见“中大孔”混合简称，需补充中文明确界定及 IUPAC 标准原文依据后方可正式收录。",
+      "definition": "待核验概念：英文文献中作为外部扩散传输通道且对应 II 型等温线特征的较大孔隙（macropores），中文材料仅在“中大孔”复合表述中出现。",
+      "usage_boundary": "离线材料中缺少“大孔”的独立中文定义、直接中英双语映射及 SRC-EN-03 中的 IUPAC 孔宽下限标准，暂不纳入正式表。",
       "aliases": [
         "macropores",
-        "macroporous"
+        "中大孔"
       ],
       "evidence_ids": [
-        "EV-030",
-        "EV-031",
-        "EV-032"
+        "EV-P02",
+        "EV-P03"
       ],
       "status": "pending",
-      "status_reason": "missing / access_failed：离线材料中英文摘录仅在等温线类型（Type II）与外部扩散通道语境出现 term_usage，中文仅见“中大孔”提及，缺少独立“大孔”定义（definition）或直接双语映射（bilingual_mapping），且精确界限依赖访问受限的 SRC-EN-03 全文，故暂入待补证表。",
+      "status_reason": "missing / access_failed: 离线材料仅见英文用法（EX-EN01-01、EX-EN02-03）与中文“中大孔”用法（EX-ZH03-04），缺乏独立中文定义与直接双语映射（missing），且依赖的 IUPAC 孔宽标准源 SRC-EN-03 访问受限（access_failed）。",
       "review_status": "self_checked"
     }
   ]

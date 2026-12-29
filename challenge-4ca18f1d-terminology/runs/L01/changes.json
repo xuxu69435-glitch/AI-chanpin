@@ -37,6 +37,27 @@
         "EV-L01-077"
       ],
       "actor": "agent"
+    },
+    {
+      "change_id": "CHG-L01-003",
+      "action": "update",
+      "target_id": "TERM-019",
+      "issue_type": "boundary",
+      "basis": "对比 SRC-ZH-03（EX-ZH03-02 原文印作 Johner）与 SRC-EN-01（EX-EN01-13 规范拼写 Joyner）。",
+      "before": {
+        "usage_boundary": "已知 BJH 法会系统低估狭窄介孔孔径（低估幅度可达 30%），不宜单独用于微孔或小介孔的精确孔径定量，建议与 DFT/NLDFT 方法对照。",
+        "review_status": "self_checked"
+      },
+      "after": {
+        "usage_boundary": "已知 BJH 法会系统低估狭窄介孔孔径（低估幅度可达 30%），不宜单独用于微孔或小介孔的精确孔径定量，建议与 DFT/NLDFT 方法对照。（人工复核注：SRC-ZH-03 原文拼写为“Johner”，规范英文人名拼写应以 SRC-EN-01“Barrett–Joyner–Halenda”为准，引文保留原貌不改字。）",
+        "review_status": "human_reviewed"
+      },
+      "reason": "人工专家复核：保留中文文献逐字引文原貌（Johner）不改字，同时在 TERM-019 使用边界中注明规范英文拼写为 Barrett–Joyner–Halenda，防止读者误引拼写变体；自动原始输出已留存于 runs/L01/raw/terms.json。",
+      "evidence_ids": [
+        "EV-L01-058",
+        "EV-L01-059"
+      ],
+      "actor": "human"
     }
   ]
 }

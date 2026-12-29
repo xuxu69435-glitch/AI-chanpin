@@ -1,42 +1,35 @@
 {
   "terms": [
     {
-      "term_id": "TERM-007",
-      "zh": "IUPAC 孔宽分类界限",
-      "en": "IUPAC pore-width classification",
+      "term_id": "TERM-P01",
+      "zh": "IUPAC 孔尺度数值分类界限",
+      "en": "IUPAC pore size classification thresholds",
       "subfield": "孔尺度与孔径分布",
-      "definition": "待补证：2015 年 IUPAC 物理吸附技术报告中关于微孔、介孔、大孔孔宽数值界限及等温线/回滞环细分的标准判别体系。",
-      "usage_boundary": "当前仅能依据 SRC-EN-01 确认其引用了 2015 IUPAC 分类中的 I(a)/I(b) 型微孔等温线与 H2(a)/H2(b) 型回滞环，并依据 SRC-EN-03 公开摘要确认该报告旨在更新 1985 年 IUPAC 物理吸附数据报告指南；具体孔宽数值界限须待取得 SRC-EN-03 全文后核实，严禁凭模型记忆补填。",
-      "aliases": [
-        "2015 IUPAC classifications"
-      ],
+      "definition": "待补证：IUPAC 2015 技术报告中关于微孔、介孔与大孔的精确孔宽数值划分界限及标准细则。",
+      "usage_boundary": "受限说明：核心标准文献 SRC-EN-03（Thommes et al., 2015）仅通过 OpenAlex 读取标题与摘要，未取得正文全文，严禁凭模型记忆写入具体纳米分界值。",
+      "aliases": [],
       "evidence_ids": [
-        "EV-032",
-        "EV-033",
-        "EV-034"
-      ],
-      "status": "pending",
-      "status_reason": "access_failed：关键标准文献 SRC-EN-03（Thommes et al., 2015, Pure Appl. Chem.）因出版商 HTTP 202 反爬限制且无开放获取全文，read_scope 仅为 abstract_only，离线摘录未包含具体孔宽数值划分阈值，须待获取原文全文后补证。",
-      "review_status": "self_checked"
-    },
-    {
-      "term_id": "TERM-008",
-      "zh": "大孔",
-      "en": "macropore",
-      "subfield": "孔尺度与孔径分布",
-      "definition": "待补证：物理吸附中产生 II 型等温线特征、并在多级孔吸附材料中作为外部气体扩散传输通道的较大孔道结构。",
-      "usage_boundary": "离线材料仅提供英文用法（macroporous adsorbents、larger macropores）及中文复合表达“中大孔”，尚缺独立“大孔”与“macropore”的直接双语对照及明确物理/孔宽下限定义；待补充中文单语明确界定及 SRC-EN-03（IUPAC 2015）全文孔宽数值阈值后决定是否转正。",
-      "aliases": [
-        "macropores",
-        "macroporous"
-      ],
-      "evidence_ids": [
-        "EV-035",
-        "EV-036",
         "EV-037"
       ],
       "status": "pending",
-      "status_reason": "missing / access_failed：离线材料仅见英文 term_usage（EX-EN01-01, EX-EN02-03）与中文“中大孔”合称（EX-ZH03-04），缺乏独立“大孔 / macropore”的 definition 或直接 bilingual_mapping 证据（missing），且其 IUPAC 孔宽阈值依赖未获取全文的 SRC-EN-03（access_failed）。",
+      "status_reason": "access_failed: SRC-EN-03（W-IUPAC-2015）因出版商 HTTP 202 反爬且无 OA 全文，read_scope 仅为 abstract_only，待获取全文后补证。",
+      "review_status": "self_checked"
+    },
+    {
+      "term_id": "TERM-P02",
+      "zh": "空化脱附",
+      "en": "cavitation",
+      "subfield": "吸附表征曲线",
+      "definition": "待补证：孔颈仍保持被吸附液相充填时，孔体内部自发形核产生气泡导致孔体排空的一种脱附机理。",
+      "usage_boundary": "当前离线材料中仅见英文综述 SRC-EN-01 对 cavitation 机理的界定及与平衡蒸发/孔堵塞（pore blocking）的区分，中文文献中尚无对应中文标准译名与实证用例，需补充中文双语依据后方可正式收录。",
+      "aliases": [
+        "空化效应"
+      ],
+      "evidence_ids": [
+        "EV-038"
+      ],
+      "status": "pending",
+      "status_reason": "missing: 具备英文机理定义（EX-EN01-19），但离线中文文献缺失对应中文表达与双语映射证据，按规则转入待补证。",
       "review_status": "self_checked"
     }
   ]

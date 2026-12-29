@@ -348,5 +348,9 @@
         }
       ]
     }
-  ]
+  ],
+  "case_id": "S01",
+  "entry_count": 7,
+  "unique_work_count": 6,
+  "source_cards_dedup_note": "source-cards/cards.md 与本文件为同一批文献的阅读版与结构化版，不重复计数；SRC-EN-01 与 SRC-EN-01-DUP 共享 work_id=W-THOMMES-2018。"
 }

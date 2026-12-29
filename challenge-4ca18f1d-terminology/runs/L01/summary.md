@@ -5,7 +5,7 @@
 - **待补证条目数（`pending.json`）**：3
 - **来源条目 / 独立文献（按 `work_id` 去重）**：7 条 / 6 篇
 - **证据记录数（`evidence.json`）**：79
-- **变更记录数（`changes.json`）**：2
+- **变更记录数（`changes.json`）**：3
 - **变更请求覆盖率**：N/A（非 maintain 模式）
 <!-- stats:end -->
 
@@ -36,3 +36,8 @@
 - 本累计术语库基于选手自建真实开放获取文献套件（`v1.1.0`）产出，不冒充主办方容器内隐藏或内部材料；
 - `SRC-EN-01` 与 `SRC-EN-01-DUP` 已按 `work_id=W-THOMMES-2018` 去重，未重复计篇；
 - `SRC-EN-03` 全文 `access_failed` 的影响已隔离至 `TERM-P01`，未静默删除其他全文充分支撑的有效条目。
+
+## 5. 人工复核与原始输出留痕（`raw/` + `actor="human"`）
+
+- 自动生成的原始术语表已原样保存于 `runs/L01/raw/terms.json`（`library_version: "2.0.0-cumulative-auto"`）；
+- 人工复核针对 `TERM-019`（BJH法）核对了中英文献中的人名拼写差异（`SRC-ZH-03` 原文印作 `Johner`，`SRC-EN-01` 规范拼写为 `Joyner`），在保持 `quote` 100% 逐字原貌不改字的前提下补充了使用边界提示，并在 `changes.json`（`CHG-L01-003`）中标记 `actor="human"`、`review_status="human_reviewed"`。

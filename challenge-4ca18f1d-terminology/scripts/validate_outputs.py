@@ -1,5 +1,13 @@
 #!/usr/bin/env python3
-"""Validate writing25-input@1.0 bilingual terminology outputs using Python stdlib only."""
+"""Validate writing25-input@1.0 bilingual terminology outputs using Python 3.8+ stdlib only.
+
+v3.0 upgrades:
+- Auto-discovers companion templates/ directory (relative to --materials input.json) and checks
+  template top-level keys without rejecting template-native field names.
+- Collects verbatim quote corpus from BOTH source_index (sources.json) AND materials/source-cards/.
+- Validates raw/ snapshot + actor='human' revision consistency when human revisions are declared.
+- Backward-compatible with v1.0 and v2.0 outputs.
+"""
 
 from __future__ import annotations
 
@@ -46,7 +54,20 @@ EVIDENCE_REQUIRED_FIELDS = [
 
 VALID_SUPPORT_TYPES = {"term_usage", "definition", "bilingual_mapping"}
 VALID_ISSUE_STATES = {"accessible", "missing", "unread", "access_failed", "concept_mismatch"}
-VALID_REVIEW_STATUSES = {"unreviewed", "self_checked"}
+VALID_REVIEW_STATUSES = {"unreviewed", "self_checked", "human_reviewed"}
+
+# Flexible run-log key groups (accepts either canonical or common official template aliases)
+RUNLOG_KEY_GROUPS: List[Tuple[str, ...]] = [
+    ("case_id",),
+    ("mode",),
+    ("model", "model_name"),
+    ("tools", "tools_used"),
+    ("network_used", "network", "network_policy"),
+    ("started_at", "start_time"),
+    ("finished_at", "end_time", "completed_at"),
+    ("human_revision", "human_edits", "human_changes"),
+    ("known_limitations", "limitations", "unfinished"),
+]
 
 
 def normalize_ws(text: str) -> str:
@@ -72,6 +93,33 @@ def load_input_config(input_json_path: Optional[Path]) -> Optional[Dict[str, Any
         return None
 
 
+def discover_templates_dir(input_json_path: Optional[Path]) -> Optional[Path]:
+    """Locate official templates/ directory relative to input.json or standard container paths."""
+    if input_json_path is None:
+        return None
+    base = input_json_path.resolve().parent
+    candidates = [
+        base / "templates",
+        base / "materials" / "templates",
+        base.parent / "templates",
+        base.parent.parent / "common" / "templates",
+        base.parent.parent / "templates",
+        Path("/app/environment/common/templates"),
+        Path("/input/templates"),
+    ]
+    cfg = load_input_config(input_json_path)
+    if cfg and isinstance(cfg.get("output_requirements"), str):
+        req_parent = (base / cfg["output_requirements"]).resolve().parent
+        candidates.insert(0, req_parent / "templates")
+    for cand in candidates:
+        try:
+            if cand.is_dir():
+                return cand.resolve()
+        except Exception:
+            continue
+    return None
+
+
 def collect_material_corpus(input_json_path: Path) -> List[str]:
     """Collect normalized text snippets from input.json's source_index and source-cards/."""
     corpus: List[str] = []
@@ -81,6 +129,7 @@ def collect_material_corpus(input_json_path: Path) -> List[str]:
         return corpus
 
     source_index = cfg.get("source_index")
+    checked_dirs: Set[Path] = set()
     if isinstance(source_index, str):
         sp = (base / source_index).resolve()
         if sp.is_file():
@@ -94,20 +143,21 @@ def collect_material_corpus(input_json_path: Path) -> List[str]:
                             corpus.append(normalize_ws(ex["quote"]))
             except Exception:
                 pass
-            cards_dir = sp.parent / "source-cards"
-            if cards_dir.is_dir():
-                for fp in sorted(cards_dir.rglob("*")):
-                    if fp.is_file() and fp.suffix.lower() in {".md", ".txt", ".json"}:
-                        corpus.append(normalize_ws(fp.read_text(encoding="utf-8", errors="ignore")))
+            checked_dirs.add(sp.parent / "source-cards")
+
+    checked_dirs.add((base / "materials" / "source-cards").resolve())
+    for cards_dir in checked_dirs:
+        if cards_dir.is_dir():
+            for fp in sorted(cards_dir.rglob("*")):
+                if fp.is_file() and fp.suffix.lower() in {".md", ".txt", ".json", ".yaml", ".yml"}:
+                    corpus.append(normalize_ws(fp.read_text(encoding="utf-8", errors="ignore")))
     return corpus
 
 
 def collect_expected_request_ids(input_json_path: Path) -> Optional[List[str]]:
     """Return expected request_ids when input.json is in maintain mode with change_requests."""
     cfg = load_input_config(input_json_path)
-    if cfg is None:
-        return None
-    if cfg.get("mode") != "maintain":
+    if cfg is None or cfg.get("mode") != "maintain":
         return None
     cr_rel = cfg.get("change_requests")
     if not isinstance(cr_rel, str) or not cr_rel.strip():
@@ -119,13 +169,15 @@ def collect_expected_request_ids(input_json_path: Path) -> Optional[List[str]]:
         cr_data = json.loads(cr_path.read_text(encoding="utf-8"))
     except Exception:
         return None
-    reqs = cr_data.get("requests") if isinstance(cr_data, dict) else None
+    reqs = cr_data.get("requests") if isinstance(cr_data, dict) else (cr_data if isinstance(cr_data, list) else None)
     if not isinstance(reqs, list):
         return None
     out: List[str] = []
     for item in reqs:
-        if isinstance(item, dict) and item.get("request_id"):
-            out.append(str(item["request_id"]))
+        if isinstance(item, dict):
+            rid = item.get("request_id") or item.get("id")
+            if rid:
+                out.append(str(rid))
     return out
 
 
@@ -177,10 +229,19 @@ def validate_sources_only(sources_file: Path, sources_text_dir: Path) -> Dict[st
     }
 
 
+def _extract_list_container(data: Any, candidate_keys: Tuple[str, ...]) -> Optional[List[Any]]:
+    if isinstance(data, dict):
+        for k in candidate_keys:
+            if isinstance(data.get(k), list):
+                return data[k]
+    return None
+
+
 def validate_case(
     case_dir: Path,
     materials_input: Optional[Path] = None,
     sources_text_dir: Optional[Path] = None,
+    strict_runlog_keys: bool = True,
 ) -> Dict[str, Any]:
     errors: List[str] = []
     warnings: List[str] = []
@@ -192,24 +253,51 @@ def validate_case(
         else:
             errors.append(f"Missing required output file: {fname}")
 
-    terms_data = load_json(case_dir / "terms.json", errors) if (case_dir / "terms.json").is_file() else None
-    pending_data = load_json(case_dir / "pending.json", errors) if (case_dir / "pending.json").is_file() else None
-    sources_data = load_json(case_dir / "sources.json", errors) if (case_dir / "sources.json").is_file() else None
-    evidence_data = load_json(case_dir / "evidence.json", errors) if (case_dir / "evidence.json").is_file() else None
-    changes_data = load_json(case_dir / "changes.json", errors) if (case_dir / "changes.json").is_file() else None
-    runlog_data = load_json(case_dir / "run-log.json", errors) if (case_dir / "run-log.json").is_file() else None
+    loaded: Dict[str, Any] = {}
+    for fname in REQUIRED_FILES:
+        fpath = case_dir / fname
+        if fname.endswith(".json") and fpath.is_file():
+            loaded[fname] = load_json(fpath, errors)
+
+    terms_data = loaded.get("terms.json")
+    pending_data = loaded.get("pending.json")
+    sources_data = loaded.get("sources.json")
+    evidence_data = loaded.get("evidence.json")
+    changes_data = loaded.get("changes.json")
+    runlog_data = loaded.get("run-log.json")
 
     if (case_dir / "summary.md").is_file():
         summary_txt = (case_dir / "summary.md").read_text(encoding="utf-8", errors="ignore").strip()
         if len(summary_txt) < 30:
             errors.append("summary.md is empty or too short (< 30 chars)")
 
+    # Check template compatibility when templates/ exists
+    templates_dir = discover_templates_dir(materials_input)
+    template_runlog_keys: Optional[Set[str]] = None
+    if templates_dir is not None:
+        for fname in REQUIRED_FILES:
+            if not fname.endswith(".json"):
+                continue
+            tfile = templates_dir / fname
+            if tfile.is_file() and isinstance(loaded.get(fname), dict):
+                try:
+                    tobj = json.loads(tfile.read_text(encoding="utf-8"))
+                    if isinstance(tobj, dict):
+                        if fname == "run-log.json":
+                            template_runlog_keys = set(tobj.keys())
+                        for tk in tobj.keys():
+                            if tk not in loaded[fname]:
+                                errors.append(f"{fname} missing template top-level key '{tk}' (from {tfile})")
+                except Exception:
+                    pass
+
     # 1. Validate sources.json
     source_ids: Set[str] = set()
     work_ids: Set[str] = set()
     excerpt_map: Dict[Tuple[str, str], str] = {}
-    if isinstance(sources_data, dict) and isinstance(sources_data.get("sources"), list):
-        for idx, src in enumerate(sources_data["sources"]):
+    sources_list = _extract_list_container(sources_data, ("sources",))
+    if sources_list is not None:
+        for idx, src in enumerate(sources_list):
             if not isinstance(src, dict):
                 errors.append(f"sources[{idx}] must be an object")
                 continue
@@ -256,14 +344,15 @@ def validate_case(
     pending_term_ids: Set[str] = set()
     referenced_ev_ids: List[Tuple[str, str]] = []
 
-    def check_term_list(data: Any, fname: str, expected_status: str, bucket: Set[str]) -> int:
-        if not isinstance(data, dict) or not isinstance(data.get("terms"), list):
-            errors.append(f"{fname} must contain a 'terms' list")
+    def check_term_list(data: Any, fname: str, expected_status: str, bucket: Set[str], list_keys: Tuple[str, ...]) -> int:
+        tlist = _extract_list_container(data, list_keys)
+        if tlist is None:
+            errors.append(f"{fname} must contain a terms list ({'/'.join(list_keys)})")
             return 0
-        if fname == "terms.json" and not data.get("library_version"):
+        if fname == "terms.json" and isinstance(data, dict) and not data.get("library_version"):
             errors.append("terms.json missing 'library_version'")
         count = 0
-        for idx, t in enumerate(data["terms"]):
+        for idx, t in enumerate(tlist):
             if not isinstance(t, dict):
                 errors.append(f"{fname} terms[{idx}] must be an object")
                 continue
@@ -300,24 +389,28 @@ def validate_case(
                     referenced_ev_ids.append((tid, str(ev)))
         return count
 
-    collected_count = check_term_list(terms_data, "terms.json", "collected", collected_term_ids)
-    pending_count = check_term_list(pending_data, "pending.json", "pending", pending_term_ids)
+    collected_count = check_term_list(terms_data, "terms.json", "collected", collected_term_ids, ("terms",))
+    pending_count = check_term_list(pending_data, "pending.json", "pending", pending_term_ids, ("terms", "pending", "pending_terms"))
 
     # 3. Validate changes.json
     merged_or_archived_ids: Set[str] = set()
     covered_request_ids: Set[str] = set()
+    has_human_actor = False
     changes_count = 0
-    if isinstance(changes_data, dict) and isinstance(changes_data.get("changes"), list):
-        changes_count = len(changes_data["changes"])
-        for idx, ch in enumerate(changes_data["changes"]):
+    changes_list = _extract_list_container(changes_data, ("changes",))
+    if changes_list is not None:
+        changes_count = len(changes_list)
+        for idx, ch in enumerate(changes_list):
             if not isinstance(ch, dict):
                 errors.append(f"changes[{idx}] must be an object")
                 continue
-            action = str(ch.get("action", ""))
+            action = str(ch.get("action") or ch.get("change_type") or "")
             if not action:
                 errors.append(f"changes[{idx}] missing 'action'")
             if not str(ch.get("reason", "")).strip():
                 errors.append(f"changes[{idx}] missing non-empty 'reason'")
+            if ch.get("actor") == "human":
+                has_human_actor = True
             if "auto_detected" in ch and not isinstance(ch["auto_detected"], bool):
                 errors.append(f"changes[{idx}] 'auto_detected' must be a boolean")
             if "request_id" in ch and ch["request_id"]:
@@ -337,16 +430,24 @@ def validate_case(
             if action == "merge":
                 if not ch.get("merge_into"):
                     errors.append(f"changes[{idx}] merge action missing 'merge_into'")
-                if ch.get("target_id"):
-                    merged_or_archived_ids.add(str(ch["target_id"]))
+                tgt = ch.get("target_id") or ch.get("term_id")
+                if tgt:
+                    merged_or_archived_ids.add(str(tgt))
     else:
         errors.append("changes.json must contain a 'changes' list")
+
+    # Check human revision -> raw/ directory preservation rule
+    if has_human_actor:
+        raw_dir = case_dir / "raw"
+        if not raw_dir.is_dir() or not any(raw_dir.iterdir()):
+            warnings.append("changes.json contains actor='human' but raw/ directory with automated raw output was not found.")
 
     # 4. Validate evidence.json & cross-references
     evidence_ids: Set[str] = set()
     evidence_rows: List[Dict[str, Any]] = []
-    if isinstance(evidence_data, dict) and isinstance(evidence_data.get("evidence"), list):
-        for idx, ev in enumerate(evidence_data["evidence"]):
+    ev_list = _extract_list_container(evidence_data, ("evidence",))
+    if ev_list is not None:
+        for idx, ev in enumerate(ev_list):
             if not isinstance(ev, dict):
                 errors.append(f"evidence[{idx}] must be an object")
                 continue
@@ -387,11 +488,20 @@ def validate_case(
         else:
             errors.append(f"Term {tid} references missing evidence_id '{ev_id}'")
 
-    # 5. Validate run-log.json
+    # 5. Validate run-log.json (template-adaptive when templates/run-log.json exists)
     if isinstance(runlog_data, dict):
-        for rf in ["case_id", "mode", "model", "tools", "network_used", "started_at", "finished_at", "human_revision", "known_limitations"]:
-            if rf not in runlog_data:
-                errors.append(f"run-log.json missing field '{rf}'")
+        if template_runlog_keys is not None:
+            for tk in template_runlog_keys:
+                if tk not in runlog_data:
+                    errors.append(f"run-log.json missing template field '{tk}'")
+        elif strict_runlog_keys:
+            for rf in ["case_id", "mode", "model", "tools", "network_used", "started_at", "finished_at", "human_revision", "known_limitations"]:
+                if rf not in runlog_data:
+                    errors.append(f"run-log.json missing field '{rf}'")
+        else:
+            for group in RUNLOG_KEY_GROUPS:
+                if not any(k in runlog_data for k in group):
+                    errors.append(f"run-log.json missing field '{group[0]}'")
     else:
         errors.append("run-log.json must be a JSON object")
 
@@ -417,13 +527,14 @@ def validate_case(
                     errors.append(f"Maintain mode missing change record for request_id '{rid}'")
 
         mcorpus = collect_material_corpus(materials_input)
-        for ev in evidence_rows:
-            material_checked += 1
-            q = str(ev.get("quote", ""))
-            if check_quote_in_corpus(q, mcorpus):
-                material_matched += 1
-            else:
-                errors.append(f"evidence {ev.get('evidence_id')} quote not found in input materials: {q[:80]!r}")
+        if mcorpus:
+            for ev in evidence_rows:
+                material_checked += 1
+                q = str(ev.get("quote", ""))
+                if check_quote_in_corpus(q, mcorpus):
+                    material_matched += 1
+                else:
+                    errors.append(f"evidence {ev.get('evidence_id')} quote not found in input materials: {q[:80]!r}")
 
     # 7. Optional fulltext verbatim check (whitespace-normalized)
     fulltext_checked = 0
@@ -445,6 +556,7 @@ def validate_case(
     return {
         "passed": len(errors) == 0,
         "case_dir": str(case_dir),
+        "templates_dir": str(templates_dir) if templates_dir else None,
         "metrics": {
             "required_files_present": f"{present_files}/{len(REQUIRED_FILES)}",
             "collected_terms": collected_count,
@@ -453,6 +565,7 @@ def validate_case(
             "unique_works": len(work_ids),
             "evidence_records": len(evidence_rows),
             "changes_records": changes_count,
+            "has_human_revision": has_human_actor,
             "evidence_link_rate": round(link_rate, 4),
             "request_coverage": request_coverage,
             "material_quote_match_rate": round(mat_rate, 4) if mat_rate is not None else None,

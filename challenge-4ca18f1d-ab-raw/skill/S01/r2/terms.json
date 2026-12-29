@@ -1,13 +1,13 @@
 {
-  "library_version": "1.0.0-audited",
+  "library_version": "2.0.0",
   "terms": [
     {
       "term_id": "TERM-001",
       "zh": "微孔",
       "en": "micropore",
       "subfield": "孔尺度与孔径分布",
-      "definition": "多孔材料中在极低相对压力（P/P0 < 0.015）下发生连续微孔充填、常对应 IUPAC I 型（包括 I(a)/I(b) 亚型）吸附等温线的细小孔道。",
-      "usage_boundary": "当前仅在气体物理吸附语境下依据现有全文界定其低压连续充填与 I 型等温线特征；IUPAC 2015 规定的具体孔宽数值上限因 SRC-EN-03 访问受限（access_failed）暂无法从本包材料核验（另列于 TERM-008 待补证）。",
+      "definition": "多孔材料中在极低相对压力（P/P0 < 0.015）下发生连续微孔充填、常对应 IUPAC I(a)/I(b) 型吸附等温线的细小孔道。",
+      "usage_boundary": "仅在气体物理吸附语境下界定其低压连续充填特征；因核心标准源 SRC-EN-03（IUPAC 2015）访问受限（access_failed，仅获摘要），具体 IUPAC 孔宽数值上限待补证（见 TERM-P01），本条不凭记忆补填未见原文的数值界限。",
       "aliases": [
         "微孔结构",
         "微孔孔道",
@@ -16,11 +16,10 @@
       "evidence_ids": [
         "EV-LEG-001",
         "EV-LEG-002",
-        "EV-AUD-001",
-        "EV-AUD-002"
+        "EV-016"
       ],
       "status": "collected",
-      "status_reason": "经审计核验：具备英文机理综述（SRC-EN-01）definition 证据与中文实验论文（SRC-ZH-01）term_usage 证据，已移除未由离线全文核验的数值上限推断。",
+      "status_reason": "具备英文机理定义（SRC-EN-01）与中文实验用法（SRC-ZH-01）双语全文证据支撑；已按离线边界移除未见原文核实的数值示例。",
       "review_status": "self_checked"
     },
     {
@@ -29,7 +28,7 @@
       "en": "mesopore",
       "subfield": "孔尺度与孔径分布",
       "definition": "通过多层吸附继而毛细凝聚机制充填、通常产生 IUPAC IV(a) 或 IV(b) 型吸附等温线的多孔材料孔道。",
-      "usage_boundary": "孔宽超过临界值（> 4 nm）时在 IV(a) 型等温线中伴随毛细凝聚回滞环（SRC-EN-01 与 SRC-ZH-02 已证实）；IUPAC 2015 规定的精确纳米上下界因 SRC-EN-03 未获全文（access_failed）暂无法从本包材料核验（见 TERM-008）。已合并旧表重复条目 TERM-003（中孔）。",
+      "usage_boundary": "在气体物理吸附语境下，当介孔孔宽超过临界值（> 4 nm）时常在 IV(a) 型等温线中伴随毛细凝聚回滞环（已由 SRC-EN-01 与 SRC-ZH-02 原文实证）；精确的 IUPAC 孔宽上下界因 SRC-EN-03（IUPAC 2015）access_failed 待补证（见 TERM-P01）。同义词形“中孔”（原 TERM-003）已合并至本条 aliases。",
       "aliases": [
         "介孔结构",
         "中孔",
@@ -39,10 +38,10 @@
         "EV-LEG-003",
         "EV-LEG-004",
         "EV-LEG-005",
-        "EV-AUD-003"
+        "EV-017"
       ],
       "status": "collected",
-      "status_reason": "经审计核验并合并 TERM-003（中孔）：具备英文机理综述 definition 证据与中文实验论文同篇互换使用证据，已清除未核验数值上下界。",
+      "status_reason": "具备英文机理定义（SRC-EN-01）与中文实验用法（SRC-ZH-02）双语全文证据支撑；已合并原重复条目 TERM-003（中孔）并移除未见原文核实的数值上下界。",
       "review_status": "self_checked"
     },
     {
@@ -50,8 +49,8 @@
       "zh": "BET比表面积",
       "en": "BET surface area",
       "subfield": "孔容与表面积",
-      "definition": "依据 Brunauer–Emmett–Teller（BET）理论与方程，由低温气体吸附等温线在经典相对压力区（常见 P/P0 = 0.05–0.3 或 0.05–0.35）估算得到的比表面积指标。",
-      "usage_boundary": "经典 BET 方程适用于无孔、大孔与介孔材料的单层至多层吸附起始阶段；对含微孔吸附剂，理论假设不严格成立，计算值仅应视为表观“BET area”而非严格探针可及真实表面积。",
+      "definition": "依据 Brunauer–Emmett–Teller（BET）理论与方程，由低温气体吸附等温线在单层吸附与起始多层形成区间（经典范围 P/P0 = 0.05–0.3）估算得到的比表面积指标。",
+      "usage_boundary": "BET 方程在经典相对压力区适用于无孔、大孔及介孔材料；对含微孔吸附剂，由于存在低压微孔充填等机制局限，计算结果应仅视为表观“BET area”而非严格几何或探针可及表面积。",
       "aliases": [
         "比表面积",
         "BET specific surface area",
@@ -60,12 +59,11 @@
       "evidence_ids": [
         "EV-LEG-006",
         "EV-LEG-007",
-        "EV-AUD-004",
-        "EV-AUD-005",
-        "EV-AUD-006"
+        "EV-011",
+        "EV-012"
       ],
       "status": "collected",
-      "status_reason": "经审计核验：具备 SRC-ZH-01 双语表题直接对照（bilingual_mapping）及 SRC-EN-01、SRC-ZH-03 适用范围与表观性界定证据。",
+      "status_reason": "具备中英对照表题直接映射（SRC-ZH-01）及英文原理与适用边界阐述（SRC-EN-01）充分证据支撑。",
       "review_status": "self_checked"
     },
     {
@@ -73,8 +71,8 @@
       "zh": "孔径分布",
       "en": "pore size distribution",
       "subfield": "孔尺度与孔径分布",
-      "definition": "表征多孔材料中不同孔宽或孔径范围内孔容分布情况的参数表征，常用统计力学模型（如 DFT、NLDFT）或经典 BJH 模型由吸附等温线计算。",
-      "usage_boundary": "不同模型适用性与偏差不同：经典 BJH 法用于介孔分析时可能低估孔径达 30%；存在孔堵塞或空化效应时，须谨慎选择等温线分支（如吸附支）进行计算，跨材料比较须注明所用模型与分支。",
+      "definition": "由气体吸附等温线计算得到、表征多孔材料在整个微孔与介孔尺度范围内孔径分布特征的定量分布结果，常采用分子模拟或密度泛函理论（DFT）等统计力学方法或 BJH 模型求算。",
+      "usage_boundary": "不同计算模型适用性与精度差异显著：DFT（如 NLDFT）等统计力学方法可在完整微孔—介孔范围准确评估孔径分布，而用于介孔分析的 BJH 方法已知会低估孔径最高达 30%；存在孔堵塞或空化效应时需合理选择吸附支进行计算。",
       "aliases": [
         "PSD",
         "pore-size distribution"
@@ -82,13 +80,11 @@
       "evidence_ids": [
         "EV-LEG-009",
         "EV-LEG-010",
-        "EV-AUD-007",
-        "EV-AUD-008",
-        "EV-AUD-009",
-        "EV-AUD-010"
+        "EV-014",
+        "EV-015"
       ],
       "status": "collected",
-      "status_reason": "经审计核验：具备 SRC-ZH-02 中英对照图题（bilingual_mapping）及 SRC-EN-01/SRC-EN-02 模型与分支选择边界证据；已删除离线材料未涉及的 QSDFT 提及。",
+      "status_reason": "具备中英对照图题直接映射（SRC-ZH-02）与英文计算方法及局限界定（SRC-EN-01）充分证据支撑。",
       "review_status": "self_checked"
     }
   ]

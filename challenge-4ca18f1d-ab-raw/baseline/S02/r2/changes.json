@@ -1,6 +1,7 @@
 {
+  "schema_version": "writing25-changes@1.0",
   "case_id": "S02",
   "mode": "build",
-  "changes": [],
-  "note": "build 模式从离线材料新建术语表，无既有旧表变更记录。"
+  "note": "build 模式从离线材料新建术语库，无旧表修订或合并操作，按规范保留空数组。",
+  "changes": []
 }

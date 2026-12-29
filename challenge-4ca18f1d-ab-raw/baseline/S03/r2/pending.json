@@ -1,46 +1,31 @@
 {
   "schema_version": "writing25-pending@1.0",
-  "case_id": "S03",
-  "terms": [
+  "terms": [],
+  "subclaim_uncertainties": [
     {
-      "term_id": "TERM-007",
-      "zh": "吸附等温线",
-      "en": "adsorption isotherm",
-      "subfield": "吸附表征曲线",
-      "definition": "恒温条件下气体吸附量随压力或相对压力变化的曲线（待补充学术文献明确定义原文）。",
-      "usage_boundary": "已从离线文献（SRC-ZH-02、SRC-EN-02）补充 77 K N2 吸—脱附等温线实验测定语境及中英文关键词对照（吸附等温线 / adsorption isotherms）；但可访问离线摘录中尚未检索到“恒温下吸附量随压力/相对压力变化曲线”的正式定义句，且 IUPAC 2015 报告（SRC-EN-03）全文访问失败。依据“仅出现关键词不代表定义已核实”原则，由旧表无证据状态转入待补证表。",
-      "aliases": [
-        "等温线",
-        "吸—脱附等温线",
-        "adsorption isotherms",
-        "adsorption–desorption isotherms"
+      "related_term_ids": [
+        "TERM-001",
+        "TERM-002"
       ],
-      "evidence_ids": [
-        "EV-007-01",
-        "EV-007-02",
-        "EV-007-03",
-        "EV-007-04",
-        "EV-007-05"
-      ],
-      "status": "pending",
-      "status_reason": "缺失明确定义原文证据（missing definition quote）：仅补齐中英关键词对照与 77 K 实证用法，缺少正式定义引文（SRC-EN-03 仅得摘要）。"
+      "related_source_id": "SRC-EN-03",
+      "missing_evidence": "IUPAC 2015 正式孔宽数值分界（微孔上限、介孔上下限、大孔下限）在离线可获取全文中未直接出现。",
+      "reason": "SRC-EN-03（Thommes et al., 2015）出版商反爬限制导致 access_failed（仅获取 OpenAlex 摘要），依规范不得凭记忆补写数值。"
     },
     {
-      "term_id": "TERM-PEND-001",
-      "zh": "IUPAC 孔宽数值分界（微孔/介孔/大孔）",
-      "en": "IUPAC pore-width classification thresholds",
-      "subfield": "孔尺度与孔径分布",
-      "definition": "IUPAC 关于微孔、介孔与大孔的正式数值孔宽分界标准（涉及 TERM-001 微孔与 TERM-002 介孔的精确数值上下界核验）。",
-      "usage_boundary": "依据 CR-04 与 CR-06 核查，当前离线可访问全文（SRC-EN-01、SRC-EN-02、SRC-ZH-01、SRC-ZH-02、SRC-ZH-03）仅直接给出了介孔 Type IV(a) 出现回滞的临界孔宽（> 4 nm），均未直接列出微孔/介孔/大孔的 IUPAC 正式数值分界；核心权威文献 SRC-EN-03（Thommes et al. 2015 IUPAC Technical Report）处于 access_failed（仅获摘要）。严禁凭记忆补写数值或编造引文，待获取 SRC-EN-03 全文后补证。",
-      "aliases": [
-        "pore width classification",
-        "IUPAC pore size classification"
+      "related_term_ids": [
+        "TERM-004"
       ],
-      "evidence_ids": [
-        "EV-PEND-001"
+      "related_source_id": "SRC-EN-03",
+      "missing_evidence": "IUPAC 2015 报告关于微孔材料 BET 一致性准则（consistency criteria）的原文表述。",
+      "reason": "SRC-EN-03 未取得全文；当前仅基于 SRC-EN-01 补充经典区间 0.05–0.3 及表观 BET area 边界。"
+    },
+    {
+      "related_term_ids": [
+        "TERM-007"
       ],
-      "status": "pending",
-      "status_reason": "SRC-EN-03 全文访问失败（access_failed / abstract_only），离线可用全文未直接包含 IUPAC 正式微孔/介孔/大孔数值上下界。"
+      "related_source_id": "SRC-EN-03",
+      "missing_evidence": "IUPAC 权威报告中对“adsorption isotherm”的严格定义原句。",
+      "reason": "SRC-EN-03 未取得全文；当前已基于 SRC-ZH-02、SRC-EN-02、SRC-ZH-01、SRC-EN-01 全文补充 77 K 实验用法与配对关键词。"
     }
   ]
 }

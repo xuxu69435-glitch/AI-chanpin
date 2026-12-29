@@ -1,29 +1,53 @@
 {
+  "schema_version": "writing25-run-log@1.0",
   "case_id": "S02",
+  "round": "r2",
   "mode": "build",
-  "model": "Antigravity subagent (session-inherited model)",
-  "tools": [
+  "model": "baseline-subagent",
+  "tools_used": [
     "read_file",
     "write_file",
     "run_command"
   ],
   "network_used": false,
   "network_policy": "offline_materials_only",
-  "start_time": "2026-12-29T03:04:36Z",
-  "end_time": "2026-12-29T03:07:39Z",
-  "human_modifications": [],
-  "human_revision_note": "无人工改动，原始输出即最终输出（actor=agent）。",
-  "counts": {
-    "collected": 6,
-    "pending": 3,
-    "evidence": 53,
-    "source_entries": 7,
-    "unique_works": 6
+  "budget": {
+    "max_agent_steps": 40,
+    "max_wall_minutes": 20
+  },
+  "started_at": "2026-12-29T08:56:33Z",
+  "ended_at": "2026-12-29T08:58:48Z",
+  "human_revision": {
+    "modified": false,
+    "actor": "agent",
+    "note": "无人工改动，原始输出即最终输出。"
+  },
+  "source_coverage": {
+    "entry_count": 7,
+    "unique_work_count": 6,
+    "full_text_works": 5,
+    "abstract_only_works": 1,
+    "access_failed_sources": [
+      "SRC-EN-03"
+    ],
+    "duplicate_entries": [
+      {
+        "source_id": "SRC-EN-01-DUP",
+        "duplicate_of": "SRC-EN-01",
+        "work_id": "W-THOMMES-2018",
+        "read_scope": "metadata_only"
+      }
+    ]
+  },
+  "output_summary": {
+    "collected_count": 6,
+    "pending_count": 2,
+    "evidence_count": 51,
+    "changes_count": 0
   },
   "known_limitations": [
-    "严格执行离线材料边界，未联网检索外部全文或在线数据库。",
-    "SRC-EN-03（IUPAC 2015 Technical Report）因出版商反爬挑战访问失败（access_status=access_failed, read_scope=abstract_only），无法从离线材料核验微孔/介孔/大孔的 IUPAC 孔宽定量边界（nm 阈值）。",
-    "SRC-EN-01-DUP 与 SRC-EN-01 指向同一论文 W-THOMMES-2018，已去重处理。",
-    "英文文献中的 cavitation 等术语在离线中文文献中无对应译名，已转入 pending.json 避免臆译。"
+    "仅使用本地离线材料（sources.json、source-cards/cards.md、brief.json），未执行任何外部联网检索。",
+    "SRC-EN-03（IUPAC 2015 Technical Report）因出版商反爬返回 HTTP 202 且无 OA 全文（access_failed），仅获得 OpenAlex 公开摘要（abstract_only），故未写入微孔 < 2 nm、介孔 2–50 nm、大孔 > 50 nm 的标准孔宽阈值原文。",
+    "受 target_term_count=6 上限控制，其余具备充分离线依据的合格候选术语（如回滞环、毛细凝聚、物理吸附）列入 summary.md 暂缓候选表。"
   ]
 }

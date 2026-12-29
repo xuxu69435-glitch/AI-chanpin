@@ -1,6 +1,11 @@
 {
   "library_version": "0.9.0-selfbuilt-legacy",
   "material_note": "自建旧表情景（仅用于验证 audit/maintain 流程，故意埋入重复词形、概念错配与缺来源旧笔记，不冒充主办方材料）。",
+  "provenance": {
+    "origin": "selfbuilt_simulated_legacy_fixture",
+    "created_at": "2026-12-28",
+    "warning": "本旧表为测试 audit 与 maintain 流程而构造的模拟历史词表，不得原封不动冒充为已核验通过的真实术语积累成果。"
+  },
   "terms": [
     {
       "term_id": "TERM-001",

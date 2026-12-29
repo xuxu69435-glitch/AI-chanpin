@@ -1,19 +1,18 @@
 {
   "schema_version": "writing25-sources@1.0",
   "material_version": "1.1.0",
-  "deduplication_summary": {
+  "material_note": "自建真实文献验证集来源索引（v1.1.0 仅向已有 6 篇文献追加短摘录，未修改任何 v1.0.0 既有 ID）：所有 excerpt 均逐字摘录自本地下载的公开开放获取文献或 OpenAlex 公开摘要，未修改原文字句。",
+  "work_deduplication_summary": {
     "total_source_entries": 7,
     "unique_work_count": 6,
     "accessible_full_text_works": 5,
-    "abstract_only_or_failed_works": 1,
-    "duplicate_work_groups": [
+    "abstract_only_access_failed_works": 1,
+    "duplicate_entries": [
       {
+        "source_id": "SRC-EN-01-DUP",
+        "duplicate_of": "SRC-EN-01",
         "work_id": "W-THOMMES-2018",
-        "primary_source_id": "SRC-EN-01",
-        "alias_source_ids": [
-          "SRC-EN-01-DUP"
-        ],
-        "note": "SRC-EN-01（OSTI 接受稿全文）与 SRC-EN-01-DUP（DOI 落地页元数据）共享同一 DOI (10.1016/j.eng.2018.06.001) 与 work_id (W-THOMMES-2018)，指向同一篇论文，统计独立文献数时仅计 1 篇。"
+        "reason": "DOI landing metadata entry for the same paper as SRC-EN-01 (OSTI Accepted Manuscript); must not be counted as an independent second work."
       }
     ]
   },
@@ -126,7 +125,10 @@
           "locator": "PDF p.6, Section 3 (Adsorption mechanism)"
         }
       ],
-      "deduplication_role": "primary_full_text"
+      "counts_as_independent_work": true,
+      "related_duplicate_source_ids": [
+        "SRC-EN-01-DUP"
+      ]
     },
     {
       "source_id": "SRC-EN-01-DUP",
@@ -147,8 +149,8 @@
           "locator": "PDF p.1, Title / DOI metadata"
         }
       ],
-      "deduplication_role": "duplicate_entry_metadata_only",
-      "canonical_source_id": "SRC-EN-01"
+      "counts_as_independent_work": false,
+      "duplicate_of": "SRC-EN-01"
     },
     {
       "source_id": "SRC-EN-02",
@@ -198,7 +200,7 @@
           "locator": "Full-text XML, Results (Pore size distribution)"
         }
       ],
-      "deduplication_role": "unique_work"
+      "counts_as_independent_work": true
     },
     {
       "source_id": "SRC-EN-03",
@@ -224,7 +226,7 @@
           "locator": "OpenAlex public abstract, sentence 2"
         }
       ],
-      "deduplication_role": "unique_work"
+      "counts_as_independent_work": true
     },
     {
       "source_id": "SRC-ZH-01",
@@ -269,7 +271,7 @@
           "locator": "PDF p.4, 3.4 孔道结构"
         }
       ],
-      "deduplication_role": "unique_work"
+      "counts_as_independent_work": true
     },
     {
       "source_id": "SRC-ZH-02",
@@ -329,7 +331,7 @@
           "locator": "PDF p.7, 2.2 吸附机理分析"
         }
       ],
-      "deduplication_role": "unique_work"
+      "counts_as_independent_work": true
     },
     {
       "source_id": "SRC-ZH-03",
@@ -369,7 +371,7 @@
           "locator": "PDF p.4, 2.2 页岩及干酪根氮气吸附/脱附曲线"
         }
       ],
-      "deduplication_role": "unique_work"
+      "counts_as_independent_work": true
     }
   ]
 }

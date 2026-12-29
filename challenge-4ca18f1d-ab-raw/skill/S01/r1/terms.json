@@ -6,8 +6,8 @@
       "zh": "微孔",
       "en": "micropore",
       "subfield": "孔尺度与孔径分布",
-      "definition": "多孔材料中在极低相对压力（P/P0 < 0.015）下发生连续微孔充填、常对应 IUPAC I 型（I(a)/I(b) 型）吸附等温线的细小孔道。",
-      "usage_boundary": "因核心标准文献 SRC-EN-03（IUPAC 2015）仅取得摘要（access_failed），精确孔宽数值上限待全文核验；当前仅在气体物理吸附语境下依据低压连续充填特征界定。",
+      "definition": "多孔材料中在极低相对压力（P/P0 < 0.015）下发生连续微孔充填、常对应 IUPAC I 型（含 I(a) 与 I(b) 型）吸附等温线的细小孔道。",
+      "usage_boundary": "当前仅依据气体物理吸附机理界定其低压连续充填特征；核心标准源 SRC-EN-03（IUPAC 2015）因 access_failed 仅读到公开摘要，精确孔宽数值上限待获取全文后核验。",
       "aliases": [
         "微孔结构",
         "微孔孔道",
@@ -15,11 +15,10 @@
       ],
       "evidence_ids": [
         "EV-LEG-001",
-        "EV-LEG-002",
-        "EV-011"
+        "EV-LEG-002"
       ],
       "status": "collected",
-      "status_reason": "经核验：具备英文机理综述（SRC-EN-01）与中文实验论文（SRC-ZH-01）双语支撑；因 SRC-EN-03 未取得全文，已从使用边界移除未回查的精确数值上限并标注受限说明。",
+      "status_reason": "已核验：具备英文综述机理定义（SRC-EN-01）与中文实验全文双语用法支撑（SRC-ZH-01）；未取得 IUPAC 2015 全文前不凭记忆补写孔宽数值边界。",
       "review_status": "self_checked"
     },
     {
@@ -27,8 +26,8 @@
       "zh": "介孔",
       "en": "mesopore",
       "subfield": "孔尺度与孔径分布",
-      "definition": "通过多层吸附继而毛细凝聚机制充填、通常产生 IUPAC IV 型（IV(a) 或 IV(b) 型）吸附等温线的多孔材料孔道。",
-      "usage_boundary": "孔宽超过临界值（>4 nm）时在 IV(a) 型等温线中伴随回滞环（迟滞回路）；因核心标准文献 SRC-EN-03（IUPAC 2015）仅取得摘要（access_failed），精确孔宽数值上下界待全文补证；中文文献中“中孔”与之同义互换使用。",
+      "definition": "通过多层吸附继而毛细凝聚机制充填、通常产生 IUPAC IV(a) 或 IV(b) 型吸附等温线的多孔材料孔道。",
+      "usage_boundary": "据 SRC-EN-01 与 SRC-ZH-02，较大介孔（> 4 nm）在 IV(a) 型等温线中伴随毛细凝聚回滞环；中文文献亦常混用“中孔”指代同一概念，已将 TERM-003 并入 aliases。SRC-EN-03（IUPAC 2015）access_failed 仅见摘要，精确孔宽上下界待全文核验。",
       "aliases": [
         "介孔结构",
         "中孔",
@@ -37,11 +36,10 @@
       "evidence_ids": [
         "EV-LEG-003",
         "EV-LEG-004",
-        "EV-LEG-005",
-        "EV-012"
+        "EV-LEG-005"
       ],
       "status": "collected",
-      "status_reason": "经核验：具备中英文全文机理与实验证据；已将旧表重复词形 TERM-003（中孔）合并入本条并更新使用边界（移除未取得 IUPAC 全文支撑的数值上下界，保留有全文依据的 >4 nm 迟滞临界特征）。",
+      "status_reason": "已核验并合并：具备英文机理定义与中文全文证据，已将同义重复条目 TERM-003（中孔）合并至本条 aliases。",
       "review_status": "self_checked"
     },
     {
@@ -49,8 +47,8 @@
       "zh": "BET比表面积",
       "en": "BET surface area",
       "subfield": "孔容与表面积",
-      "definition": "依据 Brunauer–Emmett–Teller（BET）理论与方程，由低温气体吸附等温线在经典相对压力区（单层及多层起始吸附区，约 P/P0 = 0.05–0.3 或 0.05–0.35）估算得到的比表面积指标。",
-      "usage_boundary": "对非孔、大孔和介孔材料适用经典 BET 区间；对含微孔材料，BET 理论机制并不严格适用，计算值应视为表观“BET area”而非严格探针可及真实表面积（IUPAC 2015 一致性准则待全文核验）。",
+      "definition": "依据 Brunauer–Emmett–Teller（BET）方程，由低温气体吸附等温线在单层吸附与多层吸附起始经典相对压力区（如 P/P0 = 0.05–0.3）估算得到的表面积指标。",
+      "usage_boundary": "BET 经典方程适用于非孔、大孔与介孔材料；对含微孔吸附剂，由于微孔充填机制不同，计算结果仅应视为表观“BET area”而非严格几何探针可及表面积。",
       "aliases": [
         "比表面积",
         "BET specific surface area",
@@ -59,12 +57,11 @@
       "evidence_ids": [
         "EV-LEG-006",
         "EV-LEG-007",
-        "EV-013",
-        "EV-014",
-        "EV-015"
+        "EV-ADD-001",
+        "EV-ADD-002"
       ],
       "status": "collected",
-      "status_reason": "经核验：具备中英对照表题（SRC-ZH-01）、英文机理综述（SRC-EN-01）与中文方法描述（SRC-ZH-03）充分支撑，已补全适用压力区间与微孔“BET area”表观边界。",
+      "status_reason": "已核验：具备中英对照表题双语映射、经典相对压力适用界定及微孔体系表观 BET area 边界证据。",
       "review_status": "self_checked"
     },
     {
@@ -72,8 +69,8 @@
       "zh": "孔径分布",
       "en": "pore size distribution",
       "subfield": "孔尺度与孔径分布",
-      "definition": "表征多孔材料中不同孔宽或孔径范围内孔容/孔隙数量分布情况的参数曲线，常用基于统计力学的 DFT/NLDFT 模型或 BJH 模型由吸附等温线计算。",
-      "usage_boundary": "不同模型适用孔宽范围与精度不同（如 BJH 法分析介孔时可能低估孔径达 30%，而 DFT/NLDFT 可覆盖微孔与介孔全区）；存在孔阻塞或空化效应时，须慎重选择等温线分支（吸附支）进行计算，跨材料比较须注明模型与分支。",
+      "definition": "表征多孔材料中不同孔宽或孔径范围内孔隙分布情况的定量特征，可基于统计力学方法（如分子模拟或 DFT）或传统 BJH 等模型由吸附等温线计算得到。",
+      "usage_boundary": "不同模型适用孔宽范围与精度差异显著（如 BJH 方法在介孔分析中可低估孔径达 30%，而 DFT 可覆盖微孔与介孔全范围），跨材料对比须标明所选模型与等温线分支（吸附支/脱附支）。",
       "aliases": [
         "PSD",
         "pore-size distribution"
@@ -81,12 +78,10 @@
       "evidence_ids": [
         "EV-LEG-009",
         "EV-LEG-010",
-        "EV-016",
-        "EV-017",
-        "EV-018"
+        "EV-ADD-004"
       ],
       "status": "collected",
-      "status_reason": "经核验：具备中英对照图题（SRC-ZH-02）与英文综述（SRC-EN-01）支撑；已移除旧表边界中未见于离线材料的“QSDFT”字样，改按材料原文依据补充 DFT/BJH 精度差异与等温线分支选择边界。",
+      "status_reason": "已核验：具备中英对照图题双语映射与统计力学/DFT 计算方法界定。",
       "review_status": "self_checked"
     }
   ]
