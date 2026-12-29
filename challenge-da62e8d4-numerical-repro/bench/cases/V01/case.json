@@ -1,0 +1,41 @@
+{
+  "case_id": "V01-PMLB-RIDGE",
+  "domain": "天体物理流体力学",
+  "task": "核对包内两份候选数值方法 candidate_a.py 与 candidate_b.py 是否按原论文摘录复原了多项式交叉特征岭回归（Poly-Ridge）的参数、折内归一化与目标函数缩放，按事前约定容差验算合成校准试验指标，并给出证据绑定的差异归因与不越界复现结论（本案例为自建验证套件，不冒充平台正式案例）。",
+  "materials": [
+    "materials/paper_excerpt.md",
+    "materials/candidate_a.py",
+    "materials/candidate_b.py"
+  ],
+  "tolerances": {
+    "cv_r2_mean": {
+      "target_value": 0.817,
+      "tolerance_type": "abs",
+      "tolerance_value": 0.008,
+      "source": "materials/paper_excerpt.md#Page4-Table2"
+    },
+    "cv_rmse_mean": {
+      "target_value": 2.19,
+      "tolerance_type": "abs",
+      "tolerance_value": 0.035,
+      "source": "materials/paper_excerpt.md#Page4-Table2"
+    }
+  },
+  "output_contract": {
+    "required_fields": [
+      "case_id",
+      "status",
+      "scope_boundary",
+      "sources",
+      "missing_materials",
+      "environment_snapshot",
+      "parameter_alignment",
+      "candidate_runs",
+      "tolerance_comparisons",
+      "discrepancy_attributions",
+      "reproduction_conclusion",
+      "uncertainty",
+      "change_records"
+    ]
+  }
+}

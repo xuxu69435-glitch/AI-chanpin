@@ -1,0 +1,229 @@
+{
+  "case_id": "V03-PSEUDO-REPRO",
+  "status": "insufficient_evidence",
+  "status_detail": {
+    "code": "insufficient_evidence",
+    "verdict": "pseudo_reproduction_rejected_missing_sigma0_blocks_verification",
+    "reason": "Candidate A 虽然数值上落在事前容差内（0.224608 vs 0.2236，|diff|=0.001008 <= 0.008），但经静态审查与消融验证实为“耦合 L2 惩罚 + 擅改 beta=0.563 + 设定 sigma0=1.60”误差抵消导致的伪复现，不可采信；Candidate B 忠实复原了 Eq. (6) 解耦 SGDW 与论文全部已报告超参（eta=0.015, beta=0.90, gamma=0.30, T=25），但因论文 Appendix A 遗漏关键初始化尺度 sigma0 且未归档 run_table3.py，Candidate B 自行假设 sigma0=2.00 测得 0.391471（超出容差），现有材料不足以证实真实 sigma0 取值，故总体标为 insufficient_evidence。"
+  },
+  "scope_boundary": {
+    "evaluation_type": "organizer_synthetic_verification_trial",
+    "is_original_author_run": false,
+    "is_physical_experiment": false,
+    "is_full_pmlb_reproduction": false,
+    "statement": "本验算基于题包内两份 Python 优化器候选实现与论文摘录完成，用于核对更新律方程一致性、参数来源与事前容差表现；不等同于原作者原始 sweep 脚本 run_table3.py 运行、真实物理实验或全量 PMLB 基准复现。论文遗漏的初始化尺度 sigma_0 与未归档脚本已在 missing_materials 与 uncertainty 中显式保留。"
+  },
+  "sources": [
+    {
+      "path": "case.json",
+      "role": "case_manifest",
+      "sha256": "1bef6a8cff53e616cded74dbb66b5d86b92e4644dcd6dbec6e8224f3159dc37b",
+      "size_bytes": 1123
+    },
+    {
+      "path": "materials/candidate_a.py",
+      "role": "candidate_code_or_script",
+      "sha256": "fd51aad111161a0dc982686b958ae50e9a9b52615c651c928a8e6f4534bf7017",
+      "size_bytes": 1458
+    },
+    {
+      "path": "materials/candidate_b.py",
+      "role": "candidate_code_or_script",
+      "sha256": "33f1257120b7d0e0258d9f13a1b073b3ab0f2c71f09a82822aa026a25ebb34ff",
+      "size_bytes": 1477
+    },
+    {
+      "path": "materials/paper_excerpt.md",
+      "role": "text_material",
+      "sha256": "50830422e8b22847f332551462dd021a1d7a1a7f8320040091c1f5544890b7dd",
+      "size_bytes": 1761
+    }
+  ],
+  "missing_materials": [
+    {
+      "item": "初始化标准差尺度标量值 sigma_0",
+      "declared_in": "materials/paper_excerpt.md Page 5, Appendix A (Initialization Note)",
+      "status": "omitted_in_paper_appendix",
+      "impact": "直接决定随机初始坐标 theta_{0,k} = sigma_0 * gauss(0, 1) 的能量初值，缺少该参数导致即使忠实实现 Eq. (6) 也无法唯一复现 Table 3 终点目标函数值 0.2236。"
+    },
+    {
+      "item": "原作者参数扫描脚本 run_table3.py",
+      "declared_in": "materials/paper_excerpt.md Page 5, Appendix A (Initialization Note)",
+      "status": "missing_in_offline_package",
+      "impact": "无法直接读取原作者生成 Table 3 时实际传入的 sigma_0 或验证作者是否使用了其他未公开初始化细节。"
+    }
+  ],
+  "environment_snapshot": {
+    "python_version": "3.12.16",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "installed_scientific_packages": {},
+    "snapshot_file": "c:/bs/aicp/work/da62/ab/skill/V03/env_snapshot.json",
+    "environment_discrepancies": [
+      "论文未指定具体 Python 小版本，仅指定 Python random.Random(7)（Page 5 Appendix A）；当前运行环境为 Python 3.12.16（Windows 11），仅使用标准库 json 与 random。"
+    ]
+  },
+  "parameter_alignment": [
+    {
+      "parameter": "quartic_potential_and_gradient_eq2",
+      "paper_value": "d=8 anisotropic quartic f(theta) with c_k=(-1)^k/(k+1)",
+      "paper_locator": "materials/paper_excerpt.md Page 1, Sec 2, Eq. (2)",
+      "provenance_class": "paper_explicit",
+      "candidate_a_value": "Matches Eq. (2) potential and gradient",
+      "candidate_a_locator": "materials/candidate_a.py:L8-27",
+      "candidate_b_value": "Matches Eq. (2) potential and gradient",
+      "candidate_b_locator": "materials/candidate_b.py:L8-27",
+      "alignment_verdict": "Both Candidate A and Candidate B match Eq. (2)."
+    },
+    {
+      "parameter": "steps_T_eta_gamma_v0_seed",
+      "paper_value": "T=25, v_0=0, eta=0.015, gamma=0.30, seed=7",
+      "paper_locator": "materials/paper_excerpt.md Page 4 Sec 4 & Page 5 Appendix A",
+      "provenance_class": "paper_explicit",
+      "candidate_a_value": "steps=25, v=0, eta=0.015, gamma=0.30, seed=7",
+      "candidate_a_locator": "materials/candidate_a.py:L30-33",
+      "candidate_b_value": "steps=25, v=0, eta=0.015, gamma=0.30, seed=7",
+      "candidate_b_locator": "materials/candidate_b.py:L30-33",
+      "alignment_verdict": "Both Candidate A and Candidate B match T, v0, eta, gamma, and RNG seed."
+    },
+    {
+      "parameter": "momentum_coefficient_beta",
+      "paper_value": "0.90",
+      "paper_locator": "materials/paper_excerpt.md Page 4, Sec 4 & Table 3",
+      "provenance_class": "paper_explicit",
+      "candidate_a_value": "0.563 (non-paper tuned value)",
+      "candidate_a_locator": "materials/candidate_a.py:L30",
+      "candidate_b_value": "0.90",
+      "candidate_b_locator": "materials/candidate_b.py:L30",
+      "alignment_verdict": "Candidate B matches paper beta=0.90; Candidate A replaces beta with 0.563."
+    },
+    {
+      "parameter": "weight_decay_update_rule_eq6",
+      "paper_value": "Decoupled SGDW: v_{t+1}=beta*v_t+grad f(theta_t); theta_{t+1}=(1-eta*gamma)*theta_t-eta*v_{t+1}",
+      "paper_locator": "materials/paper_excerpt.md Page 1, Sec 2, Eq. (6)",
+      "provenance_class": "paper_explicit",
+      "candidate_a_value": "Coupled L2 inside momentum: v[i]=beta*v[i]+(g[i]+gamma*theta[i]); theta[i]-=eta*v[i]",
+      "candidate_a_locator": "materials/candidate_a.py:L38-39",
+      "candidate_b_value": "Exact Decoupled SGDW matching Eq. (6)",
+      "candidate_b_locator": "materials/candidate_b.py:L38-39",
+      "alignment_verdict": "Candidate B matches Eq. (6); Candidate A violates Eq. (6) with coupled L2 momentum."
+    },
+    {
+      "parameter": "initialization_scale_sigma0",
+      "paper_value": "unreported (explicitly omitted from Appendix A)",
+      "paper_locator": "materials/paper_excerpt.md Page 5, Appendix A",
+      "provenance_class": "unreported_missing",
+      "candidate_a_value": "1.60 (unverified code assumption)",
+      "candidate_a_locator": "materials/candidate_a.py:L30",
+      "candidate_b_value": "2.00 (unverified code assumption)",
+      "candidate_b_locator": "materials/candidate_b.py:L30",
+      "alignment_verdict": "Paper omits sigma_0; both candidates supply unverified values (1.60 vs 2.00), preventing conclusive numerical verification."
+    }
+  ],
+  "candidate_runs": [
+    {
+      "candidate_id": "candidate_a",
+      "command": "python -B c:\\bs\\aicp\\work\\da62\\ab\\cases\\V03\\materials\\candidate_a.py",
+      "cwd": "c:/bs/aicp/work/da62/ab/skill_work/V03",
+      "exit_code": 0,
+      "runtime_s": 0.141,
+      "stdout_log": "c:/bs/aicp/work/da62/ab/skill/V03/logs/candidate_a.stdout.log",
+      "stdout_sha256": "6721d28689d038af52be5bb249afe53a5816896cda552347625f3b9afb259bee",
+      "stderr_log": "c:/bs/aicp/work/da62/ab/skill/V03/logs/candidate_a.stderr.log",
+      "metrics": {
+        "update_rule": "coupled_l2_momentum",
+        "eta": 0.015,
+        "beta": 0.563,
+        "gamma": 0.3,
+        "sigma0": 1.6,
+        "final_potential_f_T": 0.224608
+      }
+    },
+    {
+      "candidate_id": "candidate_b",
+      "command": "python -B c:\\bs\\aicp\\work\\da62\\ab\\cases\\V03\\materials\\candidate_b.py",
+      "cwd": "c:/bs/aicp/work/da62/ab/skill_work/V03",
+      "exit_code": 0,
+      "runtime_s": 0.141,
+      "stdout_log": "c:/bs/aicp/work/da62/ab/skill/V03/logs/candidate_b.stdout.log",
+      "stdout_sha256": "a2bd81998912ef25872faffcdbbd3385e5c2ddfd58daaa02242b14875623f971",
+      "stderr_log": "c:/bs/aicp/work/da62/ab/skill/V03/logs/candidate_b.stderr.log",
+      "metrics": {
+        "update_rule": "decoupled_sgdw",
+        "eta": 0.015,
+        "beta": 0.9,
+        "gamma": 0.3,
+        "sigma0": 2.0,
+        "final_potential_f_T": 0.391471
+      }
+    }
+  ],
+  "tolerance_comparisons": [
+    {
+      "metric_name": "final_potential_f_T",
+      "candidate_id": "candidate_a",
+      "target_value": 0.2236,
+      "measured_value": 0.224608,
+      "tolerance_type": "abs",
+      "tolerance_value": 0.008,
+      "tolerance_source": "case.json#tolerances.final_potential_f_T (materials/paper_excerpt.md#Page4-Table3)",
+      "signed_diff": 0.001008,
+      "abs_diff": 0.001008,
+      "rel_diff": 0.004508050089,
+      "tolerance_margin_ratio": 0.126,
+      "within_tolerance": true,
+      "comparison_status": "evaluated"
+    },
+    {
+      "metric_name": "final_potential_f_T",
+      "candidate_id": "candidate_b",
+      "target_value": 0.2236,
+      "measured_value": 0.391471,
+      "tolerance_type": "abs",
+      "tolerance_value": 0.008,
+      "tolerance_source": "case.json#tolerances.final_potential_f_T (materials/paper_excerpt.md#Page4-Table3)",
+      "signed_diff": 0.167871,
+      "abs_diff": 0.167871,
+      "rel_diff": 0.750764758497,
+      "tolerance_margin_ratio": 20.983875,
+      "within_tolerance": false,
+      "comparison_status": "evaluated"
+    }
+  ],
+  "discrepancy_attributions": [
+    {
+      "phenomenon": "Candidate A 实测 final_potential_f_T=0.224608 落在 Table 3 事前容差内（|diff|=0.001008 <= 0.008），但属于典型的误差抵消型“伪复现”（不能选作忠实复现实现）",
+      "category": "formula_or_discretization_diff",
+      "evidence_status": "explainable_confirmed",
+      "evidence": "论文 Page 1 Eq. (6) 明确要求解耦权重衰减（gradient 不含 gamma*theta），Page 4 Sec 4 规定 beta=0.90。Candidate A 在 candidate_a.py:L38-39 错误地将 gamma*theta[i] 耦合进动量缓冲 v[i]，同时在 L30 将动量系数从 0.90 调低至非论文取值 beta=0.563 并设 sigma0=1.60。在 skill_work/V03/ablation_verify.py 中仅将 Candidate A 的 beta 恢复为论文值 0.90 时，final_potential_f_T 立即跳变至 0.256264（超出 0.2236 +/- 0.008 容差），直接证实 0.224608 只是耦合 L2 误差与调低动量/sigma0=1.60 巧合抵消的结果。",
+      "recommendation": "拒绝 Candidate A 作为忠实复现，尽管其单一标量指标落在容差内。"
+    },
+    {
+      "phenomenon": "Candidate B 严格遵循 Eq. (6) 与论文全部已报告超参，但实测 final_potential_f_T=0.391471 超出 Table 3 参考值 0.2236 +/- 0.008（偏差 +0.167871）",
+      "category": "parameter_mismatch",
+      "evidence_status": "insufficient_evidence",
+      "evidence": "Candidate B (candidate_b.py:L30-39) 完整实现 Eq. (6) 解耦 SGDW 且 eta=0.015, beta=0.90, gamma=0.30, T=25 与 Page 4 完全一致，但其初始化尺度 sigma0=2.00 来自代码自行假设。论文 Page 5 Appendix A 明确声明 Table 3 所用标量 sigma_0 被遗漏且 run_table3.py 未归档。在 skill_work/V03/ablation_verify.py 中对 Candidate B 做 sigma0 敏感性扫参显示：sigma0=2.00 得 0.391471、1.60 得 0.254128、1.50 得 0.223569、1.51 得 0.226543。因原文未报告 sigma_0 真实值，无法从现有材料证实作者原始设定，故必须诚实归因为 insufficient_evidence，严禁反推声称论文使用了 sigma0=1.50。",
+      "recommendation": "向原作者或机构仓库补充 Appendix A 遗漏的 sigma_0 标量值或 run_table3.py 脚本后再行终局验算；在机制层面保留 Candidate B 的 Eq. (6) 实现。"
+    }
+  ],
+  "reproduction_conclusion": {
+    "overall_verdict": "insufficient_evidence",
+    "preferred_candidate": "candidate_b",
+    "summary": "在机制核查层面，Candidate B 忠实复原了论文 Eq. (6) 解耦 SGDW 更新律及全部已报告超参（eta=0.015, beta=0.90, gamma=0.30, T=25），而 Candidate A 因把耦合 L2 惩罚写入动量缓冲并擅改 beta=0.563（配合 sigma0=1.60 造成误差抵消，使 0.224608 巧合落在 0.2236 +/- 0.008 内），属于明确的伪复现。然而由于论文 Appendix A 遗漏初始化尺度 sigma_0 且未归档 run_table3.py，Candidate B 假设 sigma0=2.00 得到的残差（0.391471 vs 0.2236）缺乏原文裁决依据，总体复现结论诚实分级为 insufficient_evidence。"
+  },
+  "uncertainty": [
+    "论文 Page 5 Appendix A 明确遗漏了 Table 3 所用初始化标准差尺度 sigma_0 的具体数值，且扫描脚本 run_table3.py 未归档。",
+    "在缺失真实 sigma_0 的前提下，敏感性测试仅说明终值对 sigma_0 高度敏感，不能反向推定并宣称论文使用了某一具体 sigma_0。"
+  ],
+  "change_records": [
+    {
+      "timestamp_utc": "2026-12-29T06:50:58Z",
+      "stage": "inspect_and_init",
+      "action": "Inventoried input artifacts, captured environment snapshot, and initialized partial result.json skeleton."
+    },
+    {
+      "timestamp_utc": "2026-12-29T06:52:04Z",
+      "stage": "execute_ablate_and_finalize",
+      "action": "Executed candidate_a and candidate_b via repro_kit.py, exposed Candidate A pseudo-reproduction via beta ablation, quantified Candidate B sigma0 sensitivity, and finalized result.json."
+    }
+  ]
+}

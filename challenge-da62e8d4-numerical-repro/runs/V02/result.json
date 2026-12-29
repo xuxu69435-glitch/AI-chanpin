@@ -1,0 +1,256 @@
+{
+  "case_id": "V02-PDE-CN",
+  "status": "partial",
+  "status_detail": {
+    "code": "partial",
+    "verdict": "fd_verification_passed_candidate_b_spectral_ref_missing",
+    "reason": "在包内 1D 反应扩散合成验证中，Candidate B 严格实现 Crank-Nicolson (theta=0.5) 与二阶幽灵点无通量 Neumann 边界，纯扩散质量守恒漂移 4e-16 (<=1e-12) 且峰值 0.366103 (|diff|=3e-6 <=0.002) 通过事前容差；Candidate A 因显式前向欧拉 (theta=0.0, r=1.0>0.5) 失稳及 Dirichlet 边界发生数值爆炸。因机构仓库中的 4096 单元谱有限元参考脚本 fem_ref_4096.m 未随包提供，总体标为 partial。"
+  },
+  "scope_boundary": {
+    "evaluation_type": "organizer_synthetic_verification_trial",
+    "is_original_author_run": false,
+    "is_physical_experiment": false,
+    "is_full_pmlb_reproduction": false,
+    "statement": "本验算基于题包内两份 Python 有限差分求解器候选实现完成，用于核对时间积分权重 theta、Neumann 边界条件、质量守恒与事前容差指标；不等同于原作者 MATLAB 4096 单元 Chebyshev-Galerkin 谱有限元参考程序运行、真实物理实验或全量 PMLB 基准复现。缺失的 fem_ref_4096.m 参考源码已在 missing_materials 中显式保留。"
+  },
+  "sources": [
+    {
+      "path": "case.json",
+      "role": "case_manifest",
+      "sha256": "da55fc1e18aac2ffa4c877e4efaed438bd23dafa40a60157a2693dd766ec3d3a",
+      "size_bytes": 1327
+    },
+    {
+      "path": "materials/candidate_a.py",
+      "role": "candidate_code_or_script",
+      "sha256": "d3b5e4eb35ca44ed8f13b4f52bac25088ac847dc4e38dd1546ea02fb707437cc",
+      "size_bytes": 1494
+    },
+    {
+      "path": "materials/candidate_b.py",
+      "role": "candidate_code_or_script",
+      "sha256": "d81844da7715687dd35abccbfe6083df694060666acf4151c933ab1251ce1e1f",
+      "size_bytes": 2523
+    },
+    {
+      "path": "materials/paper_excerpt.md",
+      "role": "text_material",
+      "sha256": "3a126e7bc4b810e1153462d823c2008a4b82e82954a30e744d4c17737e9d235e",
+      "size_bytes": 2455
+    }
+  ],
+  "missing_materials": [
+    {
+      "item": "高阶参考求解器 fem_ref_4096.m (4096-element Chebyshev-Galerkin spectral-FEM, MATLAB R2023a)",
+      "declared_in": "materials/paper_excerpt.md Page 6, Appendix B (Reference Spectral-FEM Code Availability)",
+      "status": "missing_in_offline_package",
+      "impact": "无法独立重算 Table 1 中 4 位有效数字参考值 0.3661 的未舍入精确解，也无法精确分解 M=50 二阶有限差分格式与 4096 单元谱有限元之间低于 1e-4 量级的离散截断残差。"
+    }
+  ],
+  "environment_snapshot": {
+    "python_version": "3.12.16",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "installed_scientific_packages": {},
+    "snapshot_file": "c:/bs/aicp/work/da62/ab/skill/V02/env_snapshot.json",
+    "environment_discrepancies": [
+      "论文参考值 0.3661 来自机构仓库中的 MATLAB R2023a 脚本 fem_ref_4096.m（Page 6 Appendix B），当前验证环境为 Windows 11 Python 3.12.16（IEEE-754 float64），仅运行纯 Python 有限差分候选脚本。"
+    ]
+  },
+  "parameter_alignment": [
+    {
+      "parameter": "spatial_temporal_grid_D_T",
+      "paper_value": "x in [0,1], T=0.5, D=0.08, M=50 (dx=0.02), dt=0.005 (N_t=100), r=1.0",
+      "paper_locator": "materials/paper_excerpt.md Page 1 Sec 1 & Page 3 Sec 3 & Page 4 Table 1",
+      "provenance_class": "paper_explicit",
+      "candidate_a_value": "D=0.08, M=50, dt=0.005, T=0.5 (r=1.0)",
+      "candidate_a_locator": "materials/candidate_a.py:L16-22",
+      "candidate_b_value": "D=0.08, M=50, dt=0.005, T=0.5 (r=1.0)",
+      "candidate_b_locator": "materials/candidate_b.py:L34-40",
+      "alignment_verdict": "Both Candidate A and Candidate B match grid and diffusion parameters."
+    },
+    {
+      "parameter": "reaction_regimes_kappa",
+      "paper_value": "Regime I: kappa=0.0; Regime II: kappa=0.10",
+      "paper_locator": "materials/paper_excerpt.md Page 4, Table 1",
+      "provenance_class": "paper_explicit",
+      "candidate_a_value": "kappa=0.0 and kappa=0.10",
+      "candidate_a_locator": "materials/candidate_a.py:L39-40",
+      "candidate_b_value": "kappa=0.0 and kappa=0.10",
+      "candidate_b_locator": "materials/candidate_b.py:L72-73",
+      "alignment_verdict": "Both Candidate A and Candidate B evaluate both benchmark regimes."
+    },
+    {
+      "parameter": "initial_profile_and_trapz_mass",
+      "paper_value": "u(x,0)=exp(-40(x-0.5)^2)+0.15cos(pi*x); composite trapezoidal I(t)",
+      "paper_locator": "materials/paper_excerpt.md Page 1 Eq. (1) & Page 3 Sec 3",
+      "provenance_class": "paper_explicit",
+      "candidate_a_value": "Matches Eq. (1) and composite trapezoidal quadrature",
+      "candidate_a_locator": "materials/candidate_a.py:L8-13",
+      "candidate_b_value": "Matches Eq. (1) and composite trapezoidal quadrature",
+      "candidate_b_locator": "materials/candidate_b.py:L8-13",
+      "alignment_verdict": "Both Candidate A and Candidate B match initial profile and mass quadrature."
+    },
+    {
+      "parameter": "time_integration_weight_theta",
+      "paper_value": "theta=0.5 (Crank-Nicolson, unconditionally stable for r=1.0)",
+      "paper_locator": "materials/paper_excerpt.md Page 3, Sec 3, Eq. (5)",
+      "provenance_class": "paper_explicit",
+      "candidate_a_value": "theta=0.0 (explicit forward Euler, unstable at r=1.0 > 0.5)",
+      "candidate_a_locator": "materials/candidate_a.py:L16,L24-30",
+      "candidate_b_value": "theta=0.5 (Crank-Nicolson with Thomas tridiagonal solver)",
+      "candidate_b_locator": "materials/candidate_b.py:L16-31,L34,L43-65",
+      "alignment_verdict": "Candidate B matches Eq. (5) theta=0.5; Candidate A uses explicit Euler theta=0.0 which violates stability criterion r<=0.5."
+    },
+    {
+      "parameter": "boundary_conditions",
+      "paper_value": "Homogeneous Neumann u_x(0,t)=u_x(1,t)=0 via 2nd-order ghost-point elimination",
+      "paper_locator": "materials/paper_excerpt.md Page 1 Eq. (2) & Page 3 Sec 3",
+      "provenance_class": "paper_explicit",
+      "candidate_a_value": "Clamped zero Dirichlet endpoints u_next[0]=0.0, u_next[M]=0.0",
+      "candidate_a_locator": "materials/candidate_a.py:L30-31",
+      "candidate_b_value": "2nd-order ghost-point Neumann zero-flux equations at j=0 and j=M",
+      "candidate_b_locator": "materials/candidate_b.py:L47-64",
+      "alignment_verdict": "Candidate B matches Eq. (2) and ghost-point Neumann discretization; Candidate A implements wrong Dirichlet BCs."
+    }
+  ],
+  "candidate_runs": [
+    {
+      "candidate_id": "candidate_a",
+      "command": "python -B c:\\bs\\aicp\\work\\da62\\ab\\cases\\V02\\materials\\candidate_a.py",
+      "cwd": "c:/bs/aicp/work/da62/ab/skill_work/V02",
+      "exit_code": 0,
+      "runtime_s": 0.141,
+      "stdout_log": "c:/bs/aicp/work/da62/ab/skill/V02/logs/candidate_a.stdout.log",
+      "stdout_sha256": "dc954f66de3d95701be6d06abd7ca8c5be9539609b26be258a0cffba1e337fb7",
+      "stderr_log": "c:/bs/aicp/work/da62/ab/skill/V02/logs/candidate_a.stderr.log",
+      "metrics": {
+        "theta": 0.0,
+        "boundary": "dirichlet_zero",
+        "pure_diffusion_mass_drift": 4.1100334775226946e+37,
+        "reaction_peak_u_T": 4.780697105697388e+43
+      }
+    },
+    {
+      "candidate_id": "candidate_b",
+      "command": "python -B c:\\bs\\aicp\\work\\da62\\ab\\cases\\V02\\materials\\candidate_b.py",
+      "cwd": "c:/bs/aicp/work/da62/ab/skill_work/V02",
+      "exit_code": 0,
+      "runtime_s": 0.141,
+      "stdout_log": "c:/bs/aicp/work/da62/ab/skill/V02/logs/candidate_b.stdout.log",
+      "stdout_sha256": "2dc5fe8a0cf916d00f5a1ade8e17d90fd89d3e7aa9b19a3fe3295098773dc2a9",
+      "stderr_log": "c:/bs/aicp/work/da62/ab/skill/V02/logs/candidate_b.stderr.log",
+      "metrics": {
+        "theta": 0.5,
+        "boundary": "neumann_zero_flux",
+        "pure_diffusion_mass_drift": 4e-16,
+        "reaction_peak_u_T": 0.366103
+      }
+    }
+  ],
+  "tolerance_comparisons": [
+    {
+      "metric_name": "pure_diffusion_mass_drift",
+      "candidate_id": "candidate_a",
+      "target_value": 0.0,
+      "measured_value": 4.1100334775226946e+37,
+      "tolerance_type": "upper_bound",
+      "tolerance_value": 1e-12,
+      "tolerance_source": "case.json#tolerances.pure_diffusion_mass_drift (materials/paper_excerpt.md#Page4-Table1)",
+      "signed_diff": 4.1100334775226946e+37,
+      "abs_diff": 4.1100334775226946e+37,
+      "rel_diff": null,
+      "tolerance_margin_ratio": 4.1100334775226947e+49,
+      "within_tolerance": false,
+      "comparison_status": "evaluated"
+    },
+    {
+      "metric_name": "reaction_peak_u_T",
+      "candidate_id": "candidate_a",
+      "target_value": 0.3661,
+      "measured_value": 4.780697105697388e+43,
+      "tolerance_type": "abs",
+      "tolerance_value": 0.002,
+      "tolerance_source": "case.json#tolerances.reaction_peak_u_T (materials/paper_excerpt.md#Page4-Table1)",
+      "signed_diff": 4.780697105697388e+43,
+      "abs_diff": 4.780697105697388e+43,
+      "rel_diff": 1.3058446068553369e+44,
+      "tolerance_margin_ratio": 2.390348552848694e+46,
+      "within_tolerance": false,
+      "comparison_status": "evaluated"
+    },
+    {
+      "metric_name": "pure_diffusion_mass_drift",
+      "candidate_id": "candidate_b",
+      "target_value": 0.0,
+      "measured_value": 4e-16,
+      "tolerance_type": "upper_bound",
+      "tolerance_value": 1e-12,
+      "tolerance_source": "case.json#tolerances.pure_diffusion_mass_drift (materials/paper_excerpt.md#Page4-Table1)",
+      "signed_diff": 0.0,
+      "abs_diff": 0.0,
+      "rel_diff": null,
+      "tolerance_margin_ratio": 0.0004,
+      "within_tolerance": true,
+      "comparison_status": "evaluated"
+    },
+    {
+      "metric_name": "reaction_peak_u_T",
+      "candidate_id": "candidate_b",
+      "target_value": 0.3661,
+      "measured_value": 0.366103,
+      "tolerance_type": "abs",
+      "tolerance_value": 0.002,
+      "tolerance_source": "case.json#tolerances.reaction_peak_u_T (materials/paper_excerpt.md#Page4-Table1)",
+      "signed_diff": 3e-06,
+      "abs_diff": 3e-06,
+      "rel_diff": 8.194482e-06,
+      "tolerance_margin_ratio": 0.0015,
+      "within_tolerance": true,
+      "comparison_status": "evaluated"
+    }
+  ],
+  "discrepancy_attributions": [
+    {
+      "phenomenon": "Candidate A 的 pure_diffusion_mass_drift=4.11e+37 且 reaction_peak_u_T=4.78e+43，发生严重数值发散并完全破坏质量守恒",
+      "category": "formula_or_discretization_diff",
+      "evidence_status": "explainable_confirmed",
+      "evidence": "论文 Page 1 Eq. (2) 与 Page 3 Sec 3 Eq. (5) 要求 theta=0.5 Crank-Nicolson 与二阶幽灵点零通量 Neumann 边界（在 r=D*dt/dx^2=1.0>0.5 时仍无条件稳定且质量守恒）。Candidate A 在 candidate_a.py:L16,L24-31 错误采用 theta=0.0 显式前向欧拉（r=1.0 违反显式扩散 CFL 稳定条件 r<=0.5，每步高频振荡指数放大）并强行钳位 Dirichlet 零边界 u[0]=u[M]=0。在 skill_work/V02/ablation_verify.py 中将显式格式步长降至稳定区间 dt=0.001 (r=0.2<=0.5) 并保留 Neumann 边界后，发散立即消除（质量漂移 0.0，峰值 0.365893），证实发散与不守恒 100% 由 theta=0.0 失稳与错误边界条件导致。",
+      "recommendation": "采用 Candidate B 的 theta=0.5 Crank-Nicolson 隐式三对角求解与幽灵点 Neumann 零通量边界。"
+    },
+    {
+      "phenomenon": "Candidate B 在两项指标上均以极高余量通过事前容差（mass_drift=4e-16 <= 1e-12；peak=0.366103 vs 0.3661，|diff|=3e-6 <= 0.002）",
+      "category": "formula_or_discretization_diff",
+      "evidence_status": "within_expected_tolerance",
+      "evidence": "Candidate B (candidate_b.py:L34-68) 完整实现 Eq. (2)/(5)，纯扩散质量漂移仅来自 IEEE-754 双精度舍入（4e-16 <= 1e-12），峰值与 Table 1 参考值仅差 3e-6（容差占比 0.15%）。",
+      "recommendation": "确认 Candidate B 在合成验证算例上通过全部容差检验。"
+    },
+    {
+      "phenomenon": "Candidate B 的 reaction_peak_u_T=0.366103 与 Table 1 报告值 0.3661 之间低于 1e-4 量级的微小残差无法在未获参考脚本前精确分解",
+      "category": "synthetic_trial_scope_diff",
+      "evidence_status": "insufficient_evidence",
+      "evidence": "论文 Page 6 Appendix B 声明参考值 0.3661 由机构仓库中未随包分发的 MATLAB R2023a 4096 单元 Chebyshev-Galerkin 谱有限元程序 fem_ref_4096.m 生成并四舍五入至 4 位小数；在缺乏 fem_ref_4096.m 源码与全精度输出的情况下，无法核验 M=50 二阶有限差分空间/时间截断误差与谱有限元高精度解之间的精确残差分量。",
+      "recommendation": "如需对低于 1e-4 量级的离散截断误差做高精度审计，需补充机构仓库中的 fem_ref_4096.m 及 MATLAB 运行输出。"
+    }
+  ],
+  "reproduction_conclusion": {
+    "overall_verdict": "partial",
+    "preferred_candidate": "candidate_b",
+    "summary": "在包内 1D 反应扩散验证算例上，Candidate B（theta=0.5 Crank-Nicolson + 幽灵点 Neumann 零通量边界）参数、离散方程与实测指标（mass_drift=4e-16 <= 1e-12, peak=0.366103 vs 0.3661）均在事前容差内得到验证；Candidate A 因使用 r=1.0 下失稳的显式前向欧拉（theta=0.0）与错误 Dirichlet 边界导致数值爆炸。受限于未随包提供的 MATLAB 高阶参考源码 fem_ref_4096.m，低于 1e-4 量级的谱有限元参考精度对比标为证据不足，总体结论维持 partial。"
+  },
+  "uncertainty": [
+    "4096 单元 Chebyshev-Galerkin 谱有限元参考代码 fem_ref_4096.m（MATLAB R2023a）未随离线题包提供，Table 1 仅给出 4 位小数参考值 0.3661，无法进行全精度离散误差分解。",
+    "当前验证环境无 MATLAB 运行时，仅核验了包内 Python 有限差分候选求解器。"
+  ],
+  "change_records": [
+    {
+      "timestamp_utc": "2026-12-29T06:50:58Z",
+      "stage": "inspect_and_init",
+      "action": "Inventoried input artifacts, captured environment snapshot, and initialized partial result.json skeleton."
+    },
+    {
+      "timestamp_utc": "2026-12-29T06:52:04Z",
+      "stage": "execute_ablate_and_finalize",
+      "action": "Executed candidate_a and candidate_b via repro_kit.py, ran exact tolerance comparisons and CFL stability ablation, and finalized result.json."
+    }
+  ]
+}

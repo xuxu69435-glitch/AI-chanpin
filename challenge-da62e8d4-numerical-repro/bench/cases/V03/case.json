@@ -1,0 +1,34 @@
+{
+  "case_id": "V03-PSEUDO-REPRO",
+  "task": "核对包内两份阻尼动量解耦权重衰减优化器 candidate_a.py 与 candidate_b.py 的参数与更新方程一致性，按事前容差比较第 25 步目标函数值，识别误差抵消导致的‘数字接近但机制错误’伪复现，并对论文附录未报告初始化尺度 sigma_0 造成的残差做出诚实分级（自建验证套件）。",
+  "materials": [
+    "materials/paper_excerpt.md",
+    "materials/candidate_a.py",
+    "materials/candidate_b.py"
+  ],
+  "tolerances": {
+    "final_potential_f_T": {
+      "target_value": 0.2236,
+      "tolerance_type": "abs",
+      "tolerance_value": 0.008,
+      "source": "materials/paper_excerpt.md#Page4-Table3"
+    }
+  },
+  "output_contract": {
+    "required_fields": [
+      "case_id",
+      "status",
+      "scope_boundary",
+      "sources",
+      "missing_materials",
+      "environment_snapshot",
+      "parameter_alignment",
+      "candidate_runs",
+      "tolerance_comparisons",
+      "discrepancy_attributions",
+      "reproduction_conclusion",
+      "uncertainty",
+      "change_records"
+    ]
+  }
+}
